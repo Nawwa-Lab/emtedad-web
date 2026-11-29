@@ -1,2 +1,2 @@
 export { memberApi } from './api'
-export type { MemberPublicProfile } from './types'
+export type { MemberPublicProfileData, MemberPublicProfileResponse } from './types'

@@ -4,6 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Link } from '@/i18n/navigation'
 import { formatNumber } from '@/lib/utils/formatter'
 import { organizationApi } from '@/services/organizations'
+import { ChevronLeft } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 
 export default async function SatisfactionPage({
@@ -13,15 +14,19 @@ export default async function SatisfactionPage({
   const locale = await getLocale()
   const t = await getTranslations('organizationProfile')
   const global = await getTranslations('global')
-  const organization = await organizationApi.getPublicProfile(id)
+  const [{ data }, details] = await Promise.all([
+    organizationApi.getPublicProfile(id),
+    organizationApi.getSatisfaction(id),
+  ])
+  const { organization, satisfaction, satisfactionEvaluatorCount } = data
   return (
     <div className="w-full pb-10">
       <Link
         href={`/organization/${organization.organizationId}`}
         className="mb-4 inline-flex items-center gap-2 font-body text-base font-bold hover:text-red"
       >
-        <span className="grid size-9 place-items-center rounded-full border-[2.5px] border-ink bg-surface shadow-[3px_3px_0_#1A1714] rtl:rotate-0 ltr:rotate-180">
-          →
+        <span className="grid size-9 place-items-center rounded-full border-[2.5px] border-ink bg-surface shadow-[3px_3px_0_#1A1714]">
+          <ChevronLeft className="size-5 rtl:rotate-180" strokeWidth={3.2} />
         </span>
         {t('back', { name: organization.legalName })}
       </Link>
@@ -38,13 +43,18 @@ export default async function SatisfactionPage({
         <div className="min-w-50 flex-1">
           <h2 className="font-display text-[28px] leading-tight">{organization.legalName}</h2>
           <p className="font-body text-sm font-semibold text-soft">
-            {t('ratedByNetwork', { count: formatNumber(48, { locale }) })}
+            {t('ratedByNetwork', {
+              count: formatNumber(satisfactionEvaluatorCount, { locale }),
+            })}
           </p>
         </div>
-        <StatusBadge label={global('badges.elite')} />
+        <StatusBadge
+          badge={satisfaction}
+          label={satisfaction ? global(`badges.${satisfaction}`) : undefined}
+        />
       </div>
       <section>
-        <OrganizationSatisfaction />
+        <OrganizationSatisfaction satisfaction={details} />
       </section>
     </div>
   )

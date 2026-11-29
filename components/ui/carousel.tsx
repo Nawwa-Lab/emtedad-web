@@ -8,6 +8,7 @@ type CarouselProps = {
   children: ReactNode
   className?: string
   itemClassName?: string
+  railClassName?: string
   scrollAmount?: number
   ariaLabel?: string
   previousLabel?: string
@@ -19,6 +20,7 @@ export function Carousel({
   children,
   className,
   itemClassName,
+  railClassName,
   scrollAmount = 360,
   ariaLabel = 'Carousel',
   previousLabel = 'Previous',
@@ -110,12 +112,15 @@ export function Carousel({
         ref={rail}
         aria-label={ariaLabel}
         onScroll={updateScrollState}
-        className="-mx-1 flex snap-x items-stretch gap-5 overflow-x-auto px-1 pb-4 pt-1 [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden"
+        className={cn(
+          '-mx-1 flex snap-x items-stretch gap-5 overflow-x-auto px-1 pb-4 pt-1 [-ms-overflow-style:none] scrollbar-none [&::-webkit-scrollbar]:hidden',
+          railClassName,
+        )}
       >
         {Children.toArray(children).map((child, index) => (
           <div
             key={index}
-            className={cn('flex shrink-0 snap-start `*:h-full `*:w-full', itemClassName)}
+            className={cn('flex shrink-0 snap-start *:h-full *:w-full', itemClassName)}
           >
             {child}
           </div>

@@ -36,11 +36,12 @@
       "contact": "Contact"
     },
     "mission": "Our mission",
-    "publishedOffers": "Published offers",
     "humanServices": "Human services",
-    "humanServicesCount": "{count} services — select the title to see all",
+    "humanServicesCount": "{count} services",
+    "noHumanServices": "No human services have been published yet.",
     "materialResources": "Material resources",
-    "materialResourcesCount": "{count} resources — select the title to see all",
+    "materialResourcesCount": "{count} resources",
+    "noMaterialResources": "No material resources have been published yet.",
     "humanServicesTitle": "All human services",
     "humanServicesDescription": "{name} — {count} human services, sorted by marketplace.",
     "materialResourcesTitle": "All material resources",
@@ -49,7 +50,7 @@
     "ratedByNetwork": "Rated by {count} network members",
     "team": "Team",
     "membersCount": "{count} members",
-    "itemsCount": "{count} items",
+    "noTeamMembers": "No team members have been listed yet.",
     "previous": "Previous",
     "next": "Next",
     "request": "Request",
@@ -66,12 +67,15 @@
       "close": "Close"
     },
     "reviews": "Written reviews",
+    "noReviews": "No written reviews yet.",
     "ratingSections": "Rating sections",
     "reviewsCount": "{shown} of {total} reviews",
-    "roles": {
-      "org_admin": "Organization admin",
-      "team_worker": "Team member"
-    }
+    "satisfactionOverall": "Overall rating",
+    "satisfactionCommunity": "Audience",
+    "satisfactionOverallSubtitle": "{count} evaluations across all sections",
+    "satisfactionHumanServicesSubtitle": "{count} evaluations on team services",
+    "satisfactionMaterialResourcesSubtitle": "{count} evaluations on equipment and spaces",
+    "satisfactionCommunitySubtitle": "{count} evaluations from audience members"
   },
   "memberProfile": {
     "back": "Back to {name}'s profile",
