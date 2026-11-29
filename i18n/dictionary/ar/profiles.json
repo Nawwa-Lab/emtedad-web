@@ -36,11 +36,12 @@
       "contact": "تواصل"
     },
     "mission": "رسالتنا",
-    "publishedOffers": "عروض منشورة",
     "humanServices": "خدمات بشرية",
-    "humanServicesCount": "{count} خدمة — اضغط العنوان تشوفها كلها",
+    "humanServicesCount": "{count} خدمة",
+    "noHumanServices": "لا توجد خدمات بشرية منشورة بعد.",
     "materialResources": "موارد مادية",
-    "materialResourcesCount": "{count} مورد — اضغط العنوان تشوفها كلها",
+    "materialResourcesCount": "{count} مورد",
+    "noMaterialResources": "لا توجد موارد مادية منشورة بعد.",
     "humanServicesTitle": "كل الخدمات البشرية",
     "humanServicesDescription": "{name} — {count} خدمة بشرية، مرتّبة حسب السوق.",
     "materialResourcesTitle": "كل الموارد المادية",
@@ -49,7 +50,7 @@
     "ratedByNetwork": "قيّمها {count} عضوًا في الشبكة",
     "team": "الفريق",
     "membersCount": "{count} أعضاء",
-    "itemsCount": "{count} عناصر",
+    "noTeamMembers": "لا يوجد أعضاء فريق معلنين بعد.",
     "previous": "السابق",
     "next": "التالي",
     "request": "اطلب",
@@ -66,12 +67,15 @@
       "close": "اقفل"
     },
     "reviews": "الآراء المكتوبة",
+    "noReviews": "لا توجد آراء مكتوبة بعد.",
     "ratingSections": "أقسام التقييم",
     "reviewsCount": "{shown} من {total} رأيًا",
-    "roles": {
-      "org_admin": "إدارة المؤسسة",
-      "team_worker": "عضو فريق"
-    }
+    "satisfactionOverall": "التقييم العام",
+    "satisfactionCommunity": "الجمهور",
+    "satisfactionOverallSubtitle": "{count} تقييمًا في كل الأقسام",
+    "satisfactionHumanServicesSubtitle": "{count} تقييمًا على خدمات الفريق",
+    "satisfactionMaterialResourcesSubtitle": "{count} تقييمًا على المعدات والمساحات",
+    "satisfactionCommunitySubtitle": "{count} تقييمًا من أفراد الجمهور"
   },
   "memberProfile": {
     "back": "رجوع لملف {name}",

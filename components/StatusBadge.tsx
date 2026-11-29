@@ -13,6 +13,10 @@ const BADGE_SEAL_CLASSES: Record<Badge, string> = {
   elite: 'bg-gold',
 }
 
+// An unrated (null) badge keeps the basic dashed shape but is dimmed and inert,
+// so it reads as a placeholder rather than an earned seal.
+const EMPTY_SEAL_CLASSES = 'border-dashed bg-transparent text-soft opacity-60 cursor-default'
+
 const statusBadgeVariants = cva(
   'rounded-full inline-flex items-center justify-center font-display shrink-0 whitespace-nowrap bg-gold border-2 border-ink text-ink',
   {
@@ -52,8 +56,9 @@ interface StatusBadgeProps
    * Raw API badge value (`'basic' | 'pro' | 'elite'`).
    * When provided, the badge value and seal background are used automatically.
    * Pass `label` as well to override with a translated string.
+   * `null`/`undefined` renders the dimmed unrated placeholder.
    */
-  badge?: Badge
+  badge?: Badge | null
   /**
    * Explicit display label. Takes priority over `badge` when both are set,
    * so you can pass a translated string from `useTranslations`/`getTranslations`.
@@ -69,8 +74,9 @@ export function StatusBadge({
   className,
   ...props
 }: StatusBadgeProps) {
-  const resolvedLabel = label?.trim() || badge || '-'
-  const fullLabel = resolvedLabel || '-'
+  const isEmpty = !badge && !label?.trim()
+  const resolvedLabel = label?.trim() || badge || '—'
+  const fullLabel = resolvedLabel || '—'
 
   // Circles are too tight for a full label, so show only the first character
   // (Array.from keeps Arabic/multi-byte characters from being cut mid-glyph).
@@ -78,15 +84,17 @@ export function StatusBadge({
 
   return (
     <div
+      aria-disabled={isEmpty || undefined}
       className={cn(
         'flex gap-2',
         statusBadgeVariants({ shape, size }),
         badge && BADGE_SEAL_CLASSES[badge],
+        isEmpty && EMPTY_SEAL_CLASSES,
         className,
       )}
       {...props}
     >
-      {shape === 'pill' && (
+      {shape === 'pill' && !isEmpty && (
         <Image src={StarIcon} alt="" width={19} height={19} className="w-4.75 h-4.75 shrink-0" />
       )}
       {displayLabel}

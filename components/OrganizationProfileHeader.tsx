@@ -3,22 +3,20 @@ import OrgCover from '@/icons/org-cover.svg'
 import { formatNumber } from '@/lib/utils/formatter'
 import type { OrganizationPublicProfile } from '@/services/organizations'
 import { cn } from 'cn'
+import { ChevronLeft } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 import { StatusBadge } from './StatusBadge'
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar'
 
 type Props = {
-  organization: OrganizationPublicProfile
+  profile: OrganizationPublicProfile
   section?: string
   sectionDescription?: string
 }
 
-export async function OrganizationProfileHeader({
-  organization,
-  section,
-  sectionDescription,
-}: Props) {
+export async function OrganizationProfileHeader({ profile, section, sectionDescription }: Props) {
+  const { organization, satisfaction, satisfactionEvaluatorCount } = profile
   const locale = await getLocale()
   const t = await getTranslations('organizationProfile')
   const global = await getTranslations('global')
@@ -32,8 +30,8 @@ export async function OrganizationProfileHeader({
           href={baseHref}
           className="mb-4 inline-flex items-center gap-2 font-body text-base font-bold text-ink hover:text-red"
         >
-          <span className="grid size-9 place-items-center rounded-full border-[2.5px] border-ink bg-surface shadow-[3px_3px_0_#1A1714] rtl:rotate-0 ltr:rotate-180">
-            →
+          <span className="grid size-9 place-items-center rounded-full border-[2.5px] border-ink bg-surface shadow-[3px_3px_0_#1A1714]">
+            <ChevronLeft className="size-5 rtl:rotate-180" strokeWidth={3.2} />
           </span>
           {t('back', { name: organization.legalName })}
         </Link>
@@ -107,12 +105,17 @@ export async function OrganizationProfileHeader({
             {organization.description || t('defaults.description')}
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <StatusBadge label={global('badges.elite')} shape="pill" size="lg" />
+            <StatusBadge
+              badge={satisfaction}
+              label={satisfaction ? global(`badges.${satisfaction}`) : undefined}
+              shape="pill"
+              size="lg"
+            />
             <Link
               href={`${baseHref}/satisfaction`}
               className="border-b-[2.5px] border-red font-body text-[15px] font-bold hover:text-red"
             >
-              {t('ratingSummary', { count: formatNumber(48, { locale }) })}
+              {t('ratingSummary', { count: formatNumber(satisfactionEvaluatorCount, { locale }) })}
             </Link>
           </div>
         </div>
