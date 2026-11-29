@@ -19,11 +19,7 @@ export async function toCommunityWishCards(wishes: Wish[]) {
     ownerIds.map(async (ownerId) => {
       try {
         const profile = await memberApi.getPublicProfile(ownerId)
-        const name =
-          profile.name?.trim() ||
-          [profile.firstName ?? profile.first, profile.lastName ?? profile.last]
-            .filter(Boolean)
-            .join(' ')
+        const name = profile.data.member.name?.trim()
         if (name) ownerNames.set(ownerId, name)
       } catch {
         // A removed or unavailable profile must not prevent the wish board from loading.

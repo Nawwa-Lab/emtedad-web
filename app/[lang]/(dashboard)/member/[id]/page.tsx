@@ -1,4 +1,4 @@
-import type { OrganizationListing } from '@/app/[lang]/(dashboard)/organization/[id]/data'
+import type { OrganizationListing } from '@/app/[lang]/(dashboard)/organization/[id]/catalog-listings'
 import { MemberSatisfactionDialog } from '@/components/MemberSatisfactionDialog'
 import { OrganizationOfferCarousel } from '@/components/OrganizationOfferCarousel'
 import { StatusBadge } from '@/components/StatusBadge'
@@ -11,6 +11,7 @@ import MessageIcon from '@/icons/message.svg'
 import { formatNumber } from '@/lib/utils/formatter'
 import { memberApi } from '@/services/members'
 import type { Offer } from '@/services/members/types'
+import { ChevronLeft } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 
 /** Convert an API Offer to the OrganizationListing shape consumed by OrganizationOfferCarousel. */
@@ -58,8 +59,8 @@ export default async function MemberProfilePage({ params }: PageProps<'/[lang]/m
           href={`/organization/${organization.organizationId}`}
           className="mb-4 inline-flex items-center gap-2.5 font-body text-[15.5px] font-bold hover:text-red"
         >
-          <span className="grid size-11.5 place-items-center rounded-full border-[2.5px] border-ink bg-surface shadow-[3px_3px_0_#1A1714] rtl:rotate-0 ltr:rotate-180">
-            →
+          <span className="grid size-11.5 place-items-center rounded-full border-[2.5px] border-ink bg-surface shadow-[3px_3px_0_#1A1714]">
+            <ChevronLeft className="size-5.5 rtl:rotate-180" strokeWidth={3.2} />
           </span>
           {t('back', { name: organization.legalName })}
         </Link>

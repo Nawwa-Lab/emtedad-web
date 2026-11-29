@@ -1,4 +1,4 @@
-import type { OrganizationListing } from '@/app/[lang]/(dashboard)/organization/[id]/data'
+import type { OrganizationListing } from '@/app/[lang]/(dashboard)/organization/[id]/catalog-listings'
 import CirclesIcon from '@/icons/circles.svg'
 import PlantIcon from '@/icons/plant.svg'
 import TargetIcon from '@/icons/target.svg'

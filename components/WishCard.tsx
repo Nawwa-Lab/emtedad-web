@@ -12,7 +12,7 @@ import {
 import { Link } from '@/i18n/navigation'
 import { formatNumber, formatRelativeDate } from '@/lib/utils'
 import { request } from '@/services/http'
-import type { Badge as ApiBadge, MemberPublicProfile } from '@/services/members/types'
+import type { Badge as ApiBadge, MemberPublicProfileResponse } from '@/services/members/types'
 import { wishApi } from '@/services/wishes'
 import { cn } from 'cn'
 import { useLocale, useNow, useTranslations } from 'next-intl'
@@ -268,19 +268,19 @@ function SupportersDialog({
     const profiles = await Promise.all(
       endorsers.map(async (endorser) => {
         if (endorser.actorType === 'organization') {
-          const profile = await request<{ legalName?: string }>(
-            `/api/v1/organizations/${encodeURIComponent(endorser.actorId)}/public`,
-          )
-          return { key: endorser.actorId, type: 'organization' as const, name: profile.legalName }
+          const { data } = await request<{
+            data: { organization: { legalName?: string } }
+          }>(`/api/v1/organizations/${encodeURIComponent(endorser.actorId)}`)
+          return {
+            key: endorser.actorId,
+            type: 'organization' as const,
+            name: data.organization.legalName,
+          }
         }
-        const profile = await request<MemberPublicProfile>(
+        const profile = await request<MemberPublicProfileResponse>(
           `/api/v1/users/${encodeURIComponent(endorser.actorId)}`,
         )
-        const name =
-          profile.name?.trim() ||
-          [profile.firstName ?? profile.first, profile.lastName ?? profile.last]
-            .filter(Boolean)
-            .join(' ')
+        const name = profile.data.member.name?.trim() || undefined
         return { key: endorser.actorId, type: 'member' as const, name }
       }),
     )
