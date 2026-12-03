@@ -303,6 +303,52 @@
         "name": "The Big Night Troupe",
         "detail": "Scheduled for December"
       }
-    }
+    },
+    "meetingHost": {
+      "back": "Back to Maktab",
+      "title": "Network meeting",
+      "description": "{org}’s hosting turn",
+      "turnBadge": "Your turn · #4 in the 2025 order",
+      "turnTitle": "You are invited to host the October meeting",
+      "turnBody": "The system drew the order at random at the start of the year, and your turn has come. If you accept, <strong>you publish the announcement</strong> to the whole network and set the date, place and agenda. If you defer, the system invites the next organization right away and you move to the end of the order — with no effect on you.",
+      "accept": "Accept hosting",
+      "defer": "Defer our turn",
+      "daysLeft": "3 days left to respond",
+      "howTitle": "How it works",
+      "chain": {
+        "invite": {
+          "title": "The system invites",
+          "body": "One organization each month, following an order drawn once at random at the start of the year"
+        },
+        "decide": {
+          "title": "The organization decides",
+          "body": "Accept or defer. Deferring moves its turn to the end of the order, it does not remove it"
+        },
+        "publish": {
+          "title": "The host publishes",
+          "body": "The announcement reaches the whole network from the organization’s account — the Emtedad team does not publish meetings"
+        }
+      },
+      "publishTitle": "Publish the meeting announcement",
+      "publishSub": "This announcement reaches the whole network in {org}’s name. You are the hosts, so all the details are yours.",
+      "titleLabel": "Meeting title",
+      "titlePlaceholder": "Example: October meeting — on shared documentation",
+      "dateLabel": "Date",
+      "datePlaceholder": "October 22 · 6:00 PM",
+      "placeLabel": "Place",
+      "placePlaceholder": "Mishkah office — Dokki",
+      "agendaLabel": "Agenda",
+      "agendaPlaceholder": "What will be discussed, and who should attend",
+      "capacityLabel": "How many attendees the space can take",
+      "capacityPlaceholder": "Example: 40",
+      "notExchange": "The meeting is <strong>not an exchange</strong> — no Shahamham moves in it, and nobody is rated on it.",
+      "publishAction": "Publish to the network",
+      "backAction": "Back",
+      "invalidTitle": "Fill in the meeting title, date, place and agenda first",
+      "publishedToast": "The meeting announcement was published to the network",
+      "deferredTitle": "Your turn was deferred",
+      "deferredBody": "The system invited <org>Workshop Studio</org> to host the October meeting, and your turn moved to the end of the 2025 order. There is no effect on your membership or your balance."
+    },
+    "meetingHostEntry": "Open the hosting turn"
   }
 }
