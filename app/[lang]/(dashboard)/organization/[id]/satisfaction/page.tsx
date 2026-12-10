@@ -13,7 +13,6 @@ export default async function SatisfactionPage({
   const { id } = await params
   const locale = await getLocale()
   const t = await getTranslations('organizationProfile')
-  const global = await getTranslations('global')
   const [{ data }, details] = await Promise.all([
     organizationApi.getPublicProfile(id),
     organizationApi.getSatisfaction(id),
@@ -48,10 +47,7 @@ export default async function SatisfactionPage({
             })}
           </p>
         </div>
-        <StatusBadge
-          badge={satisfaction}
-          label={satisfaction ? global(`badges.${satisfaction}`) : undefined}
-        />
+        <StatusBadge rating={satisfaction} />
       </div>
       <section>
         <OrganizationSatisfaction satisfaction={details} />

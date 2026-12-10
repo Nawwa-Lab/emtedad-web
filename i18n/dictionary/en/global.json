@@ -32,7 +32,13 @@
     "badges": {
       "basic": "basic",
       "pro": "pro",
-      "elite": "elite"
+      "elite": "elite",
+      "unrated": "unrated"
+    },
+    "durationUnits": {
+      "hours": "hours",
+      "days": "days",
+      "sessions": "sessions"
     }
   }
 }

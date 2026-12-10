@@ -1,16 +1,17 @@
 'use client'
 import { Dialog, DialogTrigger } from '@/components/ui/dialog'
+import { useFavouriteToggle } from '@/hooks/useFavouriteToggle'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import ExpandIcon from '@/icons/expand.svg'
 import StarIcon from '@/icons/star.svg'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
-import { Heart, MoveDiagonal2 } from 'lucide-react'
+import { Heart, Loader2, MoveDiagonal2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Fragment, useState } from 'react'
 import { CardDetails, type ServiceDetail } from './CardDetail'
-import { StatusBadge } from './StatusBadge'
+import { StatusBadge, type Rating } from './StatusBadge'
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar'
 import { Badge } from './ui/badge'
 import { Button, buttonVariants } from './ui/button'
@@ -56,7 +57,7 @@ type ServiceCardProps = VariantProps<typeof cardStyles> & {
   title: string
   desc: string
   providerName: string
-  providerRate?: string
+  providerRate?: Rating | null
   price: number | string
   spotsLeft?: string
   ctaHref?: string
@@ -65,6 +66,12 @@ type ServiceCardProps = VariantProps<typeof cardStyles> & {
   saved?: boolean
   defaultSaved?: boolean
   onSaveChange?: (saved: boolean) => void
+  /**
+   * When set, the save button toggles the offer in the backend favourites list.
+   * `initialSaved` seeds the heart state from the offer's own `saved` flag.
+   */
+  offerId?: string
+  initialSaved?: boolean
   showStatusBadge?: boolean
   badgeVariant?: 'blue' | 'gold'
   animated?: boolean
@@ -97,6 +104,8 @@ export function ServiceCard({
   saved,
   defaultSaved = false,
   onSaveChange,
+  offerId,
+  initialSaved,
   showStatusBadge = false,
   badgeVariant,
   animated = true,
@@ -111,8 +120,14 @@ export function ServiceCard({
   statePill,
 }: ServiceCardProps) {
   const [internalSaved, setInternalSaved] = useState(defaultSaved)
+  const favouriteToggle = useFavouriteToggle({
+    offerId: offerId ?? '',
+    initialSaved,
+  })
+  const wiredToApi = Boolean(offerId)
   const isControlled = saved !== undefined
-  const isSaved = isControlled ? saved : internalSaved
+  const isSaved = wiredToApi ? favouriteToggle.saved : isControlled ? saved : internalSaved
+  const savePending = wiredToApi && favouriteToggle.pending
   const router = useRouter()
   const pathname = usePathname()
   const t = useTranslations('namliyaBrowse')
@@ -124,6 +139,10 @@ export function ServiceCard({
   const providerBadgeClassName = pathname.startsWith('/khalli-khales') ? 'text-soft' : undefined
 
   const handleSaveClick = () => {
+    if (wiredToApi) {
+      favouriteToggle.toggle()
+      return
+    }
     const next = !isSaved
     if (!isControlled) setInternalSaved(next)
     onSaveChange?.(next)
@@ -159,15 +178,18 @@ export function ServiceCard({
       ) : (
         <div className="absolute top-3.5 inset-e-3.5 flex items-center gap-2">
           {showSaveButton && (
-            <>
-              <Toggle
-                size="icon"
-                shape="square"
-                onClick={handleSaveClick}
-                aria-pressed={isSaved}
-                aria-label={isSaved ? 'Remove from saved' : 'Save'}
-                className="group bg-paper hover:bg-gold"
-              >
+            <Toggle
+              size="icon"
+              shape="square"
+              pressed={isSaved}
+              onClick={handleSaveClick}
+              disabled={savePending}
+              aria-label={isSaved ? 'Remove from saved' : 'Save'}
+              className="group bg-paper hover:bg-gold"
+            >
+              {savePending ? (
+                <Loader2 size={15} strokeWidth={2} className="animate-spin text-red" />
+              ) : (
                 <Heart
                   size={15}
                   strokeWidth={2}
@@ -176,8 +198,8 @@ export function ServiceCard({
                     isSaved ? 'fill-paper text-red' : 'fill-paper text-red group-hover:fill-gold'
                   }
                 />
-              </Toggle>
-            </>
+              )}
+            </Toggle>
           )}
 
           <Dialog>
@@ -300,7 +322,7 @@ export function ServiceCard({
                 </span>
                 <StatusBadge
                   shape="pill"
-                  label={providerRate}
+                  rating={providerRate}
                   size="default"
                   className={providerBadgeClassName}
                 />
@@ -319,7 +341,7 @@ export function ServiceCard({
           <span className="font-body font-bold text-[13px] text-soft">{providerName}</span>
           <StatusBadge
             shape="pill"
-            label={providerRate}
+            rating={providerRate}
             size="default"
             className={providerBadgeClassName}
           />

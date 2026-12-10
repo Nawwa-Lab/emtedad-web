@@ -32,7 +32,6 @@ export default async function MemberProfilePage({ params }: PageProps<'/[lang]/m
   const { id } = await params
   const locale = await getLocale()
   const t = await getTranslations('memberProfile')
-  const global = await getTranslations('global')
 
   const response = await memberApi.getPublicProfile(id)
   const { member, reviews, offers, satisfaction } = response.data
@@ -174,11 +173,7 @@ export default async function MemberProfilePage({ params }: PageProps<'/[lang]/m
                     <strong className="min-w-30 flex-1 font-display text-[21px] leading-none">
                       {review.evaluatorName}
                     </strong>
-                    <StatusBadge
-                      badge={review.badge}
-                      label={global(`badges.${review.badge}`)}
-                      shape="pill"
-                    />
+                    <StatusBadge rating={review.badge} shape="pill" />
                     <p className="w-full font-body text-[13.5px] font-semibold text-soft">
                       {review.exchangeTitle
                         ? t('reviewAfter', {

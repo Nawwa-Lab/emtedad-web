@@ -46,10 +46,12 @@ export default async function OrganizationPage({ params }: PageProps<'/[lang]/or
   const { data } = await organizationApi.getPublicProfile(id)
   const { organization, offers, members } = data
 
-  const humanServices = offers.humanServices.items.map((offer) =>
+  const humanServicesSection = offers?.humanServices ?? null
+  const materialResourcesSection = offers?.materialResources ?? null
+  const humanServices = (humanServicesSection?.items ?? []).map((offer) =>
     toListing(offer, organization, 'service'),
   )
-  const materialResources = offers.materialResources.items.map((offer) =>
+  const materialResources = (materialResourcesSection?.items ?? []).map((offer) =>
     toListing(offer, organization, 'resource'),
   )
 
@@ -61,7 +63,7 @@ export default async function OrganizationPage({ params }: PageProps<'/[lang]/or
           <OrganizationOfferCarousel
             title={t('humanServices')}
             countLabel={t('humanServicesCount', {
-              count: formatNumber(offers.humanServices.total, { locale }),
+              count: formatNumber(humanServicesSection?.total ?? humanServices.length, { locale }),
             })}
             href={`/organization/${id}/human-services`}
             listings={humanServices.slice(0, 5)}
@@ -81,7 +83,9 @@ export default async function OrganizationPage({ params }: PageProps<'/[lang]/or
           <OrganizationOfferCarousel
             title={t('materialResources')}
             countLabel={t('materialResourcesCount', {
-              count: formatNumber(offers.materialResources.total, { locale }),
+              count: formatNumber(materialResourcesSection?.total ?? materialResources.length, {
+                locale,
+              }),
             })}
             href={`/organization/${id}/material-resources`}
             listings={materialResources.slice(0, 4)}

@@ -2,20 +2,27 @@ import StarIcon from '@/icons/star.svg'
 import type { Badge } from '@/services/members/types'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import type { HTMLAttributes } from 'react'
 
-// Background/border treatment for each badge seal as drawn in the designs:
-// basic = dashed outline, pro = surface, elite = gold.
-const BADGE_SEAL_CLASSES: Record<Badge, string> = {
+/**
+ * The four seal states a rating can produce in the UI:
+ * `basic` / `pro` / `elite` are earned seals; `unrated` is the placeholder shown
+ * before the network has rated the subject. `null` / `undefined` is treated as
+ * `unrated`.
+ */
+export type Rating = Badge | 'unrated'
+
+// Background/border treatment for each seal as drawn in the designs.
+// `unrated` keeps the basic dashed shape but is dimmed and inert, so it reads
+// as a placeholder rather than an earned seal.
+const SEAL_CLASSES: Record<Rating, string> = {
   basic: 'border-dashed bg-transparent text-soft',
   pro: 'bg-surface',
   elite: 'bg-gold',
+  unrated: 'border-dashed bg-transparent text-soft opacity-60 cursor-default',
 }
-
-// An unrated (null) badge keeps the basic dashed shape but is dimmed and inert,
-// so it reads as a placeholder rather than an earned seal.
-const EMPTY_SEAL_CLASSES = 'border-dashed bg-transparent text-soft opacity-60 cursor-default'
 
 const statusBadgeVariants = cva(
   'rounded-full inline-flex items-center justify-center font-display shrink-0 whitespace-nowrap bg-gold border-2 border-ink text-ink',
@@ -53,30 +60,26 @@ interface StatusBadgeProps
     Omit<HTMLAttributes<HTMLDivElement>, 'children'>,
     VariantProps<typeof statusBadgeVariants> {
   /**
-   * Raw API badge value (`'basic' | 'pro' | 'elite'`).
-   * When provided, the badge value and seal background are used automatically.
-   * Pass `label` as well to override with a translated string.
-   * `null`/`undefined` renders the dimmed unrated placeholder.
+   * The subject's rating. One of four states: `'basic' | 'pro' | 'elite' | 'unrated'`.
+   * `null` / `undefined` is treated as `'unrated'`.
+   * The seal style and the displayed label are both derived from this value
+   * (label looked up under `global.badges.<rating>`).
    */
-  badge?: Badge | null
-  /**
-   * Explicit display label. Takes priority over `badge` when both are set,
-   * so you can pass a translated string from `useTranslations`/`getTranslations`.
-   */
-  label?: string | null
+  rating?: Rating | null
 }
 
 export function StatusBadge({
   shape = 'circle',
   size = 'default',
-  badge,
-  label,
+  rating,
   className,
   ...props
 }: StatusBadgeProps) {
-  const isEmpty = !badge && !label?.trim()
-  const resolvedLabel = label?.trim() || badge || '—'
-  const fullLabel = resolvedLabel || '—'
+  const tBadges = useTranslations('global.badges')
+  const resolved: Rating = rating ?? 'unrated'
+  const isUnrated = resolved === 'unrated'
+
+  const fullLabel = tBadges(resolved)
 
   // Circles are too tight for a full label, so show only the first character
   // (Array.from keeps Arabic/multi-byte characters from being cut mid-glyph).
@@ -84,17 +87,16 @@ export function StatusBadge({
 
   return (
     <div
-      aria-disabled={isEmpty || undefined}
+      aria-disabled={isUnrated || undefined}
       className={cn(
         'flex gap-2',
         statusBadgeVariants({ shape, size }),
-        badge && BADGE_SEAL_CLASSES[badge],
-        isEmpty && EMPTY_SEAL_CLASSES,
+        SEAL_CLASSES[resolved],
         className,
       )}
       {...props}
     >
-      {shape === 'pill' && !isEmpty && (
+      {shape === 'pill' && !isUnrated && (
         <Image src={StarIcon} alt="" width={19} height={19} className="w-4.75 h-4.75 shrink-0" />
       )}
       {displayLabel}

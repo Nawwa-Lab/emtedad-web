@@ -25,7 +25,6 @@ export function MemberSatisfactionDialog({
   satisfactionHref?: string
 }) {
   const t = useTranslations('memberProfile')
-  const global = useTranslations('global')
   const locale = useLocale()
 
   const renderSide = (title: string, weight: string, subtitle: string, counts: BadgeCounts) => (
@@ -44,8 +43,7 @@ export function MemberSatisfactionDialog({
             className="flex items-center border-b-[2.5px] border-dashed border-ink/26 py-2.75 last:border-0"
           >
             <StatusBadge
-              badge={badge}
-              label={global(`badges.${badge}`)}
+              rating={badge}
               shape="pill"
               className="text-[17px] py-1 ps-3.5 pe-2.5 [&_img]:size-5.25"
             />
@@ -63,10 +61,7 @@ export function MemberSatisfactionDialog({
     <Dialog>
       <DialogTrigger className="cursor-pointer">
         <StatusBadge
-          badge={satisfaction.overallIndex}
-          label={
-            satisfaction.overallIndex ? global(`badges.${satisfaction.overallIndex}`) : undefined
-          }
+          rating={satisfaction.overallIndex}
           shape="pill"
           className="gap-2.25 border-3 ps-2 pe-4.5 py-1.5 text-[20px] shadow-[3px_3px_0_#1A1714] transition-[transform,box-shadow] hover:translate-x-px hover:translate-y-px hover:shadow-[1px_1px_0_#1A1714] [&_img]:size-6.75"
         />
@@ -89,10 +84,7 @@ export function MemberSatisfactionDialog({
 
         <div className="mt-4.5 flex flex-wrap items-center gap-4 rounded-card border-3 border-ink bg-gold px-5.5 py-4.5">
           <StatusBadge
-            badge={satisfaction.overallIndex}
-            label={
-              satisfaction.overallIndex ? global(`badges.${satisfaction.overallIndex}`) : undefined
-            }
+            rating={satisfaction.overallIndex}
             shape="pill"
             className="gap-2.5 border-0 bg-transparent p-0 text-[30px] leading-none [&_img]:size-8.5"
           />

@@ -25,7 +25,6 @@ export function OrganizationSatisfaction({
   const [activeIndex, setActiveIndex] = useState(0)
   const locale = useLocale()
   const t = useTranslations('organizationProfile')
-  const global = useTranslations('global')
   const reviews = satisfaction.reviews.items
 
   const sections: Section[] = [
@@ -98,7 +97,7 @@ export function OrganizationSatisfaction({
                 key={badge}
                 className="flex items-center border-b-[2.5px] border-dashed border-ink/30 py-3.5 last:border-0"
               >
-                <StatusBadge badge={badge} label={global(`badges.${badge}`)} shape="pill" />
+                <StatusBadge rating={badge} shape="pill" />
                 <span className="mx-4 mb-2 min-w-8 flex-1 border-b-4 border-dotted border-ink/35" />
                 <strong className="min-w-15 text-end font-display text-[42px] leading-none">
                   {formatNumber(section.counts[badge], { locale })}
@@ -137,11 +136,7 @@ export function OrganizationSatisfaction({
                     <strong className="min-w-30 flex-1 font-display text-xl">
                       {review.evaluatorName}
                     </strong>
-                    <StatusBadge
-                      badge={review.badge}
-                      label={review.badge ? global(`badges.${review.badge}`) : undefined}
-                      shape="pill"
-                    />
+                    <StatusBadge rating={review.badge} shape="pill" />
                     <p className="w-full font-body text-[13.5px] font-semibold text-soft">
                       {formatReviewDate(review.createdAt)}
                     </p>
