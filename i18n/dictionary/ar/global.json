@@ -32,7 +32,13 @@
     "badges": {
       "basic": "عندك أحسن",
       "pro": "كريم",
-      "elite": "عامر"
+      "elite": "عامر",
+      "unrated": "غير مقيَّم"
+    },
+    "durationUnits": {
+      "hours": "ساعات",
+      "days": "أيام",
+      "sessions": "جلسات"
     }
   }
 }

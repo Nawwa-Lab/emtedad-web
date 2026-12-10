@@ -33,13 +33,13 @@ export function RequestActionCard({
       <div className="flex flex-row gap-2.5 lg:flex-col">
         <Link
           href={requestHref}
-          className="text-center text-[14px] py-3 px-4 sm:px-5 flex-1 lg:flex-none lg:w-full bg-green text-ink border-0 rounded-[999px] cursor-pointer font-cairo font-extrabold inline-block"
+          className="text-center text-[14px] py-3 px-4 sm:px-5 flex-1 lg:flex-none lg:w-full bg-green text-ink border-0 rounded-[999px] cursor-pointer font-body font-extrabold inline-block"
         >
           {requestLabel}
         </Link>
         <Link
           href={saveHref}
-          className="text-center text-[13px] py-2.75 px-4 sm:px-5 flex-1 lg:flex-none lg:w-full text-green-deep border border-green-deep hover:bg-green rounded-[999px] cursor-pointer font-cairo font-extrabold inline-block"
+          className="text-center text-[13px] py-2.75 px-4 sm:px-5 flex-1 lg:flex-none lg:w-full text-green-deep border border-green-deep hover:bg-green rounded-[999px] cursor-pointer font-body font-extrabold inline-block"
         >
           {saveLabel}
         </Link>

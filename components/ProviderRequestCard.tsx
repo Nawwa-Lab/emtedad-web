@@ -1,14 +1,18 @@
 'use client'
-import { useState, type ReactNode } from 'react'
-import { Heart } from 'lucide-react'
-import { StatusBadge } from '@/components/StatusBadge'
+import { StatusBadge, type Rating } from '@/components/StatusBadge'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Card } from '@/components/ui/card'
+import { useFavouriteToggle } from '@/hooks/useFavouriteToggle'
 import { Link } from '@/i18n/navigation'
 import { cn } from 'cn'
+import { Heart, Loader2 } from 'lucide-react'
+import { useState } from 'react'
 import { Toggle } from './ui/toggle'
-import { Dialog, DialogTrigger } from './ui/dialog'
-import { SatisfactionIndex } from './Satisfaction Index'
+
+export type RatingInput = {
+  status: 'rated' | 'unrated'
+  badge: 'basic' | 'pro' | 'elite' | null
+} | null
 
 type ProviderInfo = {
   name: string
@@ -21,10 +25,9 @@ type ProviderInfo = {
 type SatisfactionInfo = {
   title: string
   subtitle?: string
-  badge: string
+  badge?: Rating | null
+  /** Where the satisfaction badge links to — the org's satisfaction index page. */
   href?: string
-  /** Dialog opened by the badge. Defaults to <SatisfactionIndex />. Pass null for a plain badge. */
-  dialog?: ReactNode
   badgeClassName?: string
 }
 
@@ -34,7 +37,7 @@ type MemberInfo = {
   initial?: string
   imageSrc?: string
   href: string
-  badge?: string
+  badge?: Rating | null
 }
 
 type NoteInfo = {
@@ -53,6 +56,12 @@ type SaveAction = {
   showIcon?: boolean
   defaultSaved?: boolean
   className?: string
+  /**
+   * When set, the save toggle calls the favourites API. Pair with
+   * `initialSaved` so an already-saved offer starts pressed.
+   */
+  offerId?: string
+  initialSaved?: boolean
 }
 
 interface ProviderRequestCardProps {
@@ -64,6 +73,10 @@ interface ProviderRequestCardProps {
   save?: SaveAction
   actionsClassName?: string
   className?: string
+  /** Rating of the organization behind `satisfaction`. When set, it supersedes `satisfaction.badge`. */
+  rating?: RatingInput
+  /** Rating of the member behind `member`. When set, it supersedes `member.badge`. */
+  assignedWorkerRating?: RatingInput
 }
 
 const firstLetter = (text: string) => Array.from(text.trim())[0] ?? '-'
@@ -84,9 +97,38 @@ export function ProviderRequestCard({
   save,
   actionsClassName,
   className,
+  rating,
+  assignedWorkerRating,
 }: ProviderRequestCardProps) {
-  const [saved, setSaved] = useState(save?.defaultSaved ?? false)
+  const [localSaved, setLocalSaved] = useState(save?.defaultSaved ?? false)
+  const favouriteToggle = useFavouriteToggle({
+    offerId: save?.offerId ?? '',
+    initialSaved: save?.initialSaved,
+  })
+  const wiredToApi = Boolean(save?.offerId)
+  const saved = wiredToApi ? favouriteToggle.saved : localSaved
+  const savePending = wiredToApi && favouriteToggle.pending
   const hasActions = Boolean(request || save)
+
+  const resolveRating = (r: RatingInput, fallback?: Rating | null): Rating | null | undefined => {
+    if (r === undefined) return fallback
+    if (r === null) return fallback
+    if (r.status === 'unrated') return 'unrated'
+    return r.badge ?? fallback
+  }
+
+  const satisfactionRating =
+    rating !== undefined ? resolveRating(rating, satisfaction?.badge) : satisfaction?.badge
+  const memberRating =
+    assignedWorkerRating !== undefined
+      ? resolveRating(assignedWorkerRating, member?.badge)
+      : member?.badge
+
+  // The satisfaction badge is always a link to the org's satisfaction index page.
+  // Prefer an explicit href; otherwise derive from the provider's profile href.
+  const satisfactionHref =
+    satisfaction?.href ??
+    (provider?.profileHref ? `${provider.profileHref}/satisfaction` : undefined)
 
   return (
     <Card className={cn('min-w-0', className)}>
@@ -119,18 +161,9 @@ export function ProviderRequestCard({
       {satisfaction && (
         <div className={rowStyles}>
           <div className="min-w-0 flex-1">
-            {satisfaction.href ? (
-              <Link
-                href={satisfaction.href}
-                className="font-display text-[18px] sm:text-[20px] leading-tight wrap-break-word"
-              >
-                {satisfaction.title}
-              </Link>
-            ) : (
-              <div className="font-display text-[18px] sm:text-[20px] leading-tight wrap-break-word">
-                {satisfaction.title}
-              </div>
-            )}
+            <div className="font-display text-[18px] sm:text-[20px] leading-tight wrap-break-word">
+              {satisfaction.title}
+            </div>
             {satisfaction.subtitle && (
               <p className="font-semibold font-body text-[13px] sm:text-[14px] text-soft wrap-break-word">
                 {satisfaction.subtitle}
@@ -138,31 +171,14 @@ export function ProviderRequestCard({
             )}
           </div>
 
-          {satisfaction.href ? (
-            <Link href={satisfaction.href} className="shrink-0">
+          {satisfactionRating && satisfactionHref && (
+            <Link href={satisfactionHref} className="shrink-0">
               <StatusBadge
-                label={satisfaction.badge}
+                rating={satisfactionRating}
                 shape="pill"
-                className={cn('text-blue!', satisfaction.badgeClassName)}
+                className={cn(satisfaction.badgeClassName)}
               />
             </Link>
-          ) : satisfaction.dialog === null ? (
-            <StatusBadge
-              label={satisfaction.badge}
-              shape="pill"
-              className={cn('text-blue! shrink-0', satisfaction.badgeClassName)}
-            />
-          ) : (
-            <Dialog>
-              <DialogTrigger className="shrink-0 cursor-pointer">
-                <StatusBadge
-                  label={satisfaction.badge}
-                  shape="pill"
-                  className={cn('text-blue!', satisfaction.badgeClassName)}
-                />
-              </DialogTrigger>
-              {satisfaction.dialog ?? <SatisfactionIndex />}
-            </Dialog>
           )}
         </div>
       )}
@@ -205,8 +221,8 @@ export function ProviderRequestCard({
               </p>
             )}
           </div>
-          {member.badge && (
-            <StatusBadge label={member.badge} shape="pill" className="text-ink! shrink-0" />
+          {memberRating && (
+            <StatusBadge rating={memberRating} shape="pill" className="text-ink! shrink-0" />
           )}
         </div>
       )}
@@ -228,7 +244,8 @@ export function ProviderRequestCard({
           {save && (
             <Toggle
               pressed={saved}
-              onPressedChange={setSaved}
+              onPressedChange={wiredToApi ? favouriteToggle.toggle : setLocalSaved}
+              disabled={savePending}
               aria-label={save.label}
               className={cn(
                 'flex-1 min-w-32 sm:min-w-37.5 h-auto py-3.25 px-4 sm:px-6 text-[16px] sm:text-[17px] font-extrabold font-body',
@@ -237,8 +254,12 @@ export function ProviderRequestCard({
               )}
             >
               {saved && save.savedLabel ? save.savedLabel : save.label}
-              {save.showIcon !== false && (
-                <Heart className={cn('size-5', saved && 'fill-current')} />
+              {savePending ? (
+                <Loader2 className="size-5 animate-spin" />
+              ) : (
+                save.showIcon !== false && (
+                  <Heart className={cn('size-5', saved && 'fill-current')} />
+                )
               )}
             </Toggle>
           )}

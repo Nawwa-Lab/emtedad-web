@@ -19,7 +19,6 @@ export async function OrganizationProfileHeader({ profile, section, sectionDescr
   const { organization, satisfaction, satisfactionEvaluatorCount } = profile
   const locale = await getLocale()
   const t = await getTranslations('organizationProfile')
-  const global = await getTranslations('global')
   const location = [organization.city, organization.country].filter(Boolean).join(' — ')
   const baseHref = `/organization/${organization.organizationId}`
 
@@ -105,12 +104,7 @@ export async function OrganizationProfileHeader({ profile, section, sectionDescr
             {organization.description || t('defaults.description')}
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-3">
-            <StatusBadge
-              badge={satisfaction}
-              label={satisfaction ? global(`badges.${satisfaction}`) : undefined}
-              shape="pill"
-              size="lg"
-            />
+            <StatusBadge rating={satisfaction} shape="pill" size="lg" />
             <Link
               href={`${baseHref}/satisfaction`}
               className="border-b-[2.5px] border-red font-body text-[15px] font-bold hover:text-red"

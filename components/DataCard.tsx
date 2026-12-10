@@ -194,7 +194,7 @@ export function DataCard({
                 info: resolvedListTitle,
                 data: listItems,
                 providerName: org.name,
-                providerRate: org.seal ? 'عامر' : '',
+                providerRate: org.seal ? 'elite' : null,
                 request: openChatLabel,
                 save: '',
                 close: closeLabel,

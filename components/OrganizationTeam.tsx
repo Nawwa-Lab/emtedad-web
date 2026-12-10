@@ -11,7 +11,6 @@ import { getLocale, getTranslations } from 'next-intl/server'
 export async function OrganizationTeam({ members }: { members: OrganizationMember[] }) {
   const locale = await getLocale()
   const t = await getTranslations('organizationProfile')
-  const global = await getTranslations('global')
 
   if (!members.length) {
     return (
@@ -59,11 +58,7 @@ export async function OrganizationTeam({ members }: { members: OrganizationMembe
                 {member.headline}
               </p>
             )}
-            <StatusBadge
-              badge={member.rating}
-              label={member.rating ? global(`badges.${member.rating}`) : undefined}
-              shape="pill"
-            />
+            <StatusBadge rating={member.rating} shape="pill" />
           </Link>
         ))}
       </Carousel>

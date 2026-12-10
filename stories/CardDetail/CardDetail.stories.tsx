@@ -17,7 +17,7 @@ const detail: ServiceDetail = {
   info: 'إيه اللي هتستلمه',
   data: ['مادة خام منظمة في مجلدات', 'مقطع ملخّص ٩٠ ثانية', 'ملف صوت منفصل من المنصة'],
   providerName: 'مشكاة .',
-  providerRate: 'عامر',
+  providerRate: 'elite',
   request: 'اطلب الخدمة',
   save: 'احفظ في المحفوظات',
   close: 'اقفل',

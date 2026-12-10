@@ -2,7 +2,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { NextIntlClientProvider } from 'next-intl'
 import { expect, userEvent, within } from 'storybook/test'
-import { DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { ProviderRequestCard } from '@/components/ProviderRequestCard'
 
 // Replace with your real messages file if you have one, e.g. import messages from '@/messages/ar.json'
@@ -17,7 +16,7 @@ const messages = {
       {
         reviewerName: 'سارة',
         exchangeText: 'تبادل تصوير',
-        badge: 'عامر',
+        badge: 'elite',
         reviewText: 'تعامل ممتاز وتسليم في الميعاد.',
       },
     ],
@@ -49,7 +48,7 @@ const meta = {
     },
     satisfaction: {
       description:
-        'Rating row. `title` and `badge` are required. `dialog` defaults to `<SatisfactionIndex />`; pass `null` for a plain badge, or your own dialog content.',
+        'Rating row. `title` is required. The badge, when present, is always a link to the org’s satisfaction index page — pass `href`, or let the component derive it from `provider.profileHref`.',
       table: { type: { summary: 'SatisfactionInfo' } },
     },
     member: {
@@ -77,13 +76,13 @@ const meta = {
     satisfaction: {
       title: 'مؤشر الرضا',
       subtitle: 'قيّمها ٤٨ عضوًا',
-      badge: 'عامر',
+      badge: 'elite',
     },
     member: {
       name: 'كريم فوزي',
       href: '/members/karim',
       role: 'العضو المنفِّذ · مصوّر ومدير إنتاج',
-      badge: 'عامر',
+      badge: 'elite',
     },
     request: { label: 'اطلب', href: '/request' },
     save: { label: 'احفظ' },
@@ -137,32 +136,20 @@ export const SavedByDefault: Story = {
   },
 }
 
-export const PlainSatisfactionBadge: Story = {
-  args: {
-    satisfaction: { title: 'مؤشر الرضا', subtitle: 'قيّمها ٤٨ عضوًا', badge: 'عامر', dialog: null },
-  },
-  parameters: {
-    docs: { description: { story: '`dialog: null` renders the badge without opening anything.' } },
-  },
-}
-
-export const CustomDialog: Story = {
+export const ExplicitSatisfactionHref: Story = {
   args: {
     satisfaction: {
       title: 'مؤشر الرضا',
-      badge: 'عامر',
-      dialog: (
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>محتوى مخصص</DialogTitle>
-          </DialogHeader>
-        </DialogContent>
-      ),
+      subtitle: 'قيّمها ٤٨ عضوًا',
+      badge: 'elite',
+      href: '/providers/sawt/satisfaction',
     },
   },
   parameters: {
     docs: {
-      description: { story: 'Pass your own dialog content in place of `SatisfactionIndex`.' },
+      description: {
+        story: 'The satisfaction badge always links to the org’s satisfaction index page.',
+      },
     },
   },
 }

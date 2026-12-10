@@ -12,17 +12,23 @@ import {
 } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { toast } from '@/components/ui/toast'
+import { useUser } from '@/contexts/UserContext'
 import { Link, useRouter } from '@/i18n/navigation'
 import { useLoginMutation } from '@/services/auth'
 import { createLoginSchema, type LoginFormValues } from '@/types/schemas'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 
 export default function LoginPage() {
   const t = useTranslations('login')
   const router = useRouter()
   const login = useLoginMutation()
+  const { user } = useUser()
+
+  useEffect(() => {
+    if (user) router.push('/')
+  }, [router, user])
 
   const schema = useMemo(
     () =>

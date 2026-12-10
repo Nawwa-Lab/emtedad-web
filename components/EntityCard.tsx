@@ -1,4 +1,4 @@
-import { StatusBadge } from '@/components/StatusBadge'
+import { StatusBadge, type Rating } from '@/components/StatusBadge'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Link } from '@/i18n/navigation'
@@ -9,7 +9,7 @@ interface EntityCardProps {
   entityFirstLetter: string
   viewProfileHref: string
   viewProfileLabel: string
-  viewProfileBadge?: string
+  viewProfileRating?: Rating | null
   className?: string
 }
 
@@ -19,7 +19,7 @@ export function EntityCard({
   entityFirstLetter,
   viewProfileHref,
   viewProfileLabel,
-  viewProfileBadge,
+  viewProfileRating,
   className,
 }: EntityCardProps) {
   return (
@@ -32,16 +32,16 @@ export function EntityCard({
           <AvatarFallback className="font-bold text-[17px]">{entityFirstLetter}</AvatarFallback>
         </Avatar>
         <div>
-          <span className="block font-extrabold text-[13.5px] font-cairo">{entity}</span>
+          <span className="block font-extrabold text-[13.5px] font-body">{entity}</span>
           <Link
             href={viewProfileHref}
-            className="font-bold text-[11.5px] font-cairo hover:underline text-green-deep"
+            className="font-bold text-[11.5px] font-body hover:underline text-green-deep"
           >
             {viewProfileLabel}
           </Link>
         </div>
-        {viewProfileBadge && (
-          <StatusBadge label={viewProfileBadge} shape="pill" className="text-ink! ms-auto" />
+        {viewProfileRating && (
+          <StatusBadge rating={viewProfileRating} shape="pill" className="text-ink! ms-auto" />
         )}
       </CardContent>
     </Card>

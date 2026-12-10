@@ -17,14 +17,15 @@ const meta = {
       control: 'radio',
       options: ['default', 'small'],
     },
-    label: {
-      control: 'text',
+    rating: {
+      control: 'radio',
+      options: ['basic', 'pro', 'elite', 'unrated'],
     },
   },
   args: {
     shape: 'circle',
     size: 'default',
-    label: 'عامر',
+    rating: 'elite',
   },
 } satisfies Meta<typeof StatusBadge>
 
@@ -36,8 +37,8 @@ export const Default: Story = {}
 export const Shapes: Story = {
   render: (args) => (
     <div className="flex items-center gap-4">
-      <StatusBadge {...args} shape="circle" label="عامر" />
-      <StatusBadge {...args} shape="pill" label="عامر" />
+      <StatusBadge {...args} shape="circle" rating="elite" />
+      <StatusBadge {...args} shape="pill" rating="elite" />
     </div>
   ),
 }
@@ -45,30 +46,30 @@ export const Shapes: Story = {
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex items-center gap-4">
-      <StatusBadge {...args} size="default" label="عامر" />
-      <StatusBadge {...args} size="small" label="عامر" />
+      <StatusBadge {...args} size="default" rating="elite" />
+      <StatusBadge {...args} size="small" rating="elite" />
     </div>
   ),
 }
 
-export const Labels: Story = {
+export const Ratings: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-4">
-      <StatusBadge {...args} label="عامر" />
-      <StatusBadge {...args} label="كريم" />
-      <StatusBadge {...args} label="أحسن عندك" />
-      <StatusBadge {...args} label={null} />
+      <StatusBadge {...args} rating="elite" />
+      <StatusBadge {...args} rating="pro" />
+      <StatusBadge {...args} rating="basic" />
+      <StatusBadge {...args} rating="unrated" />
     </div>
   ),
 }
 
-export const PillLabels: Story = {
+export const PillRatings: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-4">
-      <StatusBadge {...args} shape="pill" label="عامر" />
-      <StatusBadge {...args} shape="pill" label="كريم" />
-      <StatusBadge {...args} shape="pill" label="أحسن عندك" />
-      <StatusBadge {...args} shape="pill" label={null} />
+      <StatusBadge {...args} shape="pill" rating="elite" />
+      <StatusBadge {...args} shape="pill" rating="pro" />
+      <StatusBadge {...args} shape="pill" rating="basic" />
+      <StatusBadge {...args} shape="pill" rating="unrated" />
     </div>
   ),
 }
@@ -77,16 +78,16 @@ export const AllVariants: Story = {
   render: (args) => (
     <div className="flex flex-col gap-6">
       <div className="flex items-center gap-4">
-        <StatusBadge {...args} shape="circle" size="default" label="عامر" />
-        <StatusBadge {...args} shape="pill" size="default" label="عامر" />
-        <StatusBadge {...args} shape="circle" size="small" label="عامر" />
-        <StatusBadge {...args} shape="pill" size="small" label="عامر" />
+        <StatusBadge {...args} shape="circle" size="default" rating="elite" />
+        <StatusBadge {...args} shape="pill" size="default" rating="elite" />
+        <StatusBadge {...args} shape="circle" size="small" rating="elite" />
+        <StatusBadge {...args} shape="pill" size="small" rating="elite" />
       </div>
       <div className="flex items-center gap-4">
-        <StatusBadge {...args} shape="circle" size="default" label={null} />
-        <StatusBadge {...args} shape="pill" size="default" label={null} />
-        <StatusBadge {...args} shape="circle" size="small" label={null} />
-        <StatusBadge {...args} shape="pill" size="small" label={null} />
+        <StatusBadge {...args} shape="circle" size="default" rating="unrated" />
+        <StatusBadge {...args} shape="pill" size="default" rating="unrated" />
+        <StatusBadge {...args} shape="circle" size="small" rating="unrated" />
+        <StatusBadge {...args} shape="pill" size="small" rating="unrated" />
       </div>
     </div>
   ),
