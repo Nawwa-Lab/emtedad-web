@@ -7,6 +7,7 @@ import { Button, buttonVariants } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Link } from '@/i18n/navigation'
 import { formatNumber } from '@/lib/utils'
 import { createNamliyaRequestSchema, type NamliyaRequestFormValues } from '@/types/schemas'
@@ -219,7 +220,7 @@ export default function CreateNamliyaRequestPage() {
                   {t('organizationRole')}
                 </span>
               </div>
-              <StatusBadge label={global('badges.elite')} shape="pill" className="ms-auto" />
+              <StatusBadge rating="elite" shape="pill" className="ms-auto" />
             </div>
 
             <div className="font-display text-[22px] leading-[1.35] mt-3.5 mb-4">
@@ -268,23 +269,17 @@ function DurationUnitPills({
   const unit = watch('unit')
 
   return (
-    <div role="radiogroup" aria-label={ariaLabel} className="flex flex-wrap gap-2.5">
+    <ToggleGroup
+      aria-label={ariaLabel}
+      value={unit ? [unit] : []}
+      onValueChange={(value) => value[0] && setValue('unit', value[0] as 'hours' | 'days')}
+    >
       {(['hours', 'days'] as const).map((option) => (
-        <button
-          key={option}
-          type="button"
-          role="radio"
-          aria-checked={unit === option}
-          onClick={() => setValue('unit', option)}
-          className={cn(
-            'block cursor-pointer rounded-[999px] border-[2.5px] border-ink px-5.5 py-2.75 font-body font-extrabold text-[15.5px] transition-colors',
-            unit === option ? 'bg-ink text-surface' : 'bg-paper text-ink hover:bg-gold',
-          )}
-        >
+        <ToggleGroupItem key={option} value={option}>
           {labels[option]}
-        </button>
+        </ToggleGroupItem>
       ))}
-    </div>
+    </ToggleGroup>
   )
 }
 

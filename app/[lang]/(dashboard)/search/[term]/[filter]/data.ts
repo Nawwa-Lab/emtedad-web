@@ -81,7 +81,7 @@ export const searchResults: SearchResult[] = [
       { key: 'deliverables', items: ['raw', 'summary', 'audio'] },
       { key: 'specialTerms', items: ['arrival', 'power'] },
     ],
-    href: '/namliya/service-offers/detail/video',
+    href: '/namliya/service-offers/video',
   },
   {
     id: 'event-identity',
@@ -95,7 +95,7 @@ export const searchResults: SearchResult[] = [
     taxPercent: 14,
     factKeys: ['value', 'duration', 'reviews'],
     sections: [{ key: 'deliverables', items: ['poster', 'social', 'sourceFiles'] }],
-    href: '/namliya/service-offers/detail/event-identity',
+    href: '/namliya/service-offers/event-identity',
   },
   {
     id: 'educational-print',
@@ -109,7 +109,7 @@ export const searchResults: SearchResult[] = [
     taxPercent: 14,
     factKeys: ['value', 'availability', 'duration'],
     sections: [{ key: 'deliverables', items: ['guide', 'digital', 'illustrations'] }],
-    href: '/namliya/service-offers/detail/educational-print',
+    href: '/namliya/service-offers/educational-print',
   },
   {
     id: 'cinema-camera',
@@ -123,7 +123,7 @@ export const searchResults: SearchResult[] = [
     taxPercent: 14,
     factKeys: ['value', 'availability', 'deposit'],
     sections: [{ key: 'usageTerms', items: ['supervision', 'return', 'damage'] }],
-    href: '/namliya/resource-offers/detail/cinema-camera',
+    href: '/namliya/resource-offers/cinema-camera',
   },
   {
     id: 'social-campaign',
@@ -135,7 +135,7 @@ export const searchResults: SearchResult[] = [
     rating: 'elite',
     price: 28,
     taxPercent: 14,
-    href: '/namliya/service-offers/detail/social-campaign',
+    href: '/namliya/service-offers/social-campaign',
   },
   {
     id: 'annual-report',
@@ -147,7 +147,7 @@ export const searchResults: SearchResult[] = [
     rating: 'pro',
     price: 65,
     taxPercent: 14,
-    href: '/namliya/service-offers/detail/annual-report',
+    href: '/namliya/service-offers/annual-report',
   },
   {
     id: 'podcast-cover',
@@ -159,7 +159,7 @@ export const searchResults: SearchResult[] = [
     rating: 'pro',
     price: 22,
     taxPercent: 14,
-    href: '/namliya/service-offers/detail/podcast-cover',
+    href: '/namliya/service-offers/podcast-cover',
   },
   {
     id: 'exhibition-kit',
@@ -171,7 +171,7 @@ export const searchResults: SearchResult[] = [
     rating: 'elite',
     price: 45,
     taxPercent: 14,
-    href: '/namliya/resource-offers/detail/exhibition-kit',
+    href: '/namliya/resource-offers/exhibition-kit',
   },
   {
     id: 'motion-request',

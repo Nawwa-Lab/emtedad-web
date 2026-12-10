@@ -1,12 +1,12 @@
-import { UserProvider } from '@/contexts/UserContext'
-import { alexandriaFont, cairoFont, lalezarFont, rubikFont } from '@/lib/fonts'
-import { QueryProvider } from '@/services/query'
 import { Toaster } from '@/components/ui/toast'
+import { UserProvider } from '@/contexts/UserContext'
+import { lalezarFont, rubikFont } from '@/lib/fonts'
+import { QueryProvider } from '@/services/query'
 import type { Locale } from '@/types'
+import { DirectionProvider } from '@base-ui/react'
 import type { Metadata, Viewport } from 'next'
 import { getTranslations } from 'next-intl/server'
 import './globals.css'
-import { DirectionProvider } from '@base-ui/react'
 
 export const metadata: Metadata = {
   title: 'Shahamham',
@@ -40,7 +40,7 @@ export default async function RootLayout({
   return (
     <html lang={lang} dir={dir}>
       <body
-        className={`flex flex-col relative ${rubikFont.variable} ${lalezarFont.variable} ${cairoFont.variable} ${alexandriaFont.variable} bg-paper`}
+        className={`flex flex-col relative ${rubikFont.variable} ${lalezarFont.variable} bg-paper`}
       >
         <QueryProvider>
           <DirectionProvider direction={dir}>

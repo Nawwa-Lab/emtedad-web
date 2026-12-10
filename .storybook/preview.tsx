@@ -5,16 +5,11 @@ import { cn } from 'cn'
 import type { ReactNode } from 'react'
 import { useEffect } from 'react'
 import '../app/[lang]/globals.css'
-import { alexandriaFont, cairoFont, lalezarFont, rubikFont } from '../lib/fonts'
+import { lalezarFont, rubikFont } from '../lib/fonts'
 import type { Locale } from '../types'
 import { DEFAULT_LOCALE, LANGUAGES_READONLY } from '../types/constants'
 
-const fontVariables = [
-  rubikFont.variable,
-  lalezarFont.variable,
-  cairoFont.variable,
-  alexandriaFont.variable,
-].join(' ')
+const fontVariables = [rubikFont.variable, lalezarFont.variable].join(' ')
 
 function StoryFrame({ children, locale }: { children: ReactNode; locale: Locale }) {
   const language = LANGUAGES_READONLY.find(({ code }) => code === locale)

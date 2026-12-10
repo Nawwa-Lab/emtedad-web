@@ -21,7 +21,7 @@ export function SubLinks({ links, className, linkClassName, separatorAfter }: Su
   const pathname = usePathname()
 
   return (
-    <div className={cn('mt-4 mb-6 flex w-fit flex-wrap items-center font-body gap-2', className)}>
+    <div className={cn('mt-4 mb-6 flex w-fit flex-wrap items-center gap-2', className)}>
       {links.map(({ href, label }, i) => {
         const isActive = pathname === href
 
@@ -35,6 +35,7 @@ export function SubLinks({ links, className, linkClassName, separatorAfter }: Su
                 toggleVariants({ size: 'sm' }),
                 'data-active:bg-red data-active:text-surface',
                 'not-data-active:hover:bg-gold',
+                'font-display',
                 linkClassName,
               )}
             >

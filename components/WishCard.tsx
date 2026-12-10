@@ -336,9 +336,7 @@ function SupportersDialog({
                     {t(supporter.type === 'organization' ? 'organizationRole' : 'memberRole')}
                   </small>
                 </p>
-                {supporter.badge && (
-                  <StatusBadge label={global(`badges.${supporter.badge}`)} shape="pill" />
-                )}
+                {supporter.badge && <StatusBadge rating={supporter.badge} shape="pill" />}
               </div>
             )
           })}

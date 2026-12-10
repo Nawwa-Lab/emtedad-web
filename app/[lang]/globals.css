@@ -12,12 +12,6 @@
   --color-paper-dark: #e8dfc8;
   --color-surface: #faf4e5;
 
-  /**
-   * TODO: REMOVE AFTER DESIGN SYSTEM MIGRATION
-   * Sage is a soft, muted green color.
-   */
-  --color-sage: #e5e7d6;
-
   --color-ink: #1a1714;
   --color-soft: #6b5e4e;
 
@@ -30,17 +24,6 @@
   --color-blue: #1f4fa3;
   --color-gold: #f2c230;
   --color-tint: #f4d3cb;
-
-  /**
-     * TODO: REMOVE AFTER DESIGN SYSTEM MIGRATION
-     * Sage is a soft, muted green color.
-     */
-  --color-green: #c6d3bb;
-  --color-green-deep: #3f6b4e;
-  /* --color-gold: #d9b87a; */
-  --color-gold-deep: #8a6b33;
-  --color-brick: #c4907c;
-  --color-brick-deep: #8f5644;
 
   /* radius*/
 
@@ -91,12 +74,6 @@
 
   --font-display: var(--lalezar-font), var(--rubik-font), sans-serif;
   --font-body: var(--rubik-font), system-ui, sans-serif;
-
-  /**
-   * TODO: REMOVE AFTER DESIGN SYSTEM MIGRATION
-   */
-  --font-cairo: var(--cairo-font), sans-serif;
-  --font-alex: var(--alex-font), sans-serif;
 }
 
 body {

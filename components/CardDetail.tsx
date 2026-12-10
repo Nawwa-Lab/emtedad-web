@@ -2,7 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { DialogContent, DialogDescription, DialogHeader, DialogClose } from '@/components/ui/dialog'
 import { usePathname } from '@/i18n/navigation'
-import { StatusBadge } from './StatusBadge'
+import { StatusBadge, type Rating } from './StatusBadge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from './ui/card'
 
@@ -34,7 +34,7 @@ export type ServiceDetail = {
     statePill?: string
   }
   providerName: string
-  providerRate: string
+  providerRate: Rating | null
   request: string
   save?: string
   close: string
@@ -71,7 +71,7 @@ export function CardDetails({ detail, badgeVariant }: CardDetailsProps) {
         {detail.title}
       </DialogHeader>
 
-      <DialogDescription className="font-medium font-cairo text-[17px] text-soft leading-loose mt-3.5">
+      <DialogDescription className="font-medium font-body text-[17px] text-soft leading-loose mt-3.5">
         {detail.desc}
       </DialogDescription>
 
@@ -98,7 +98,7 @@ export function CardDetails({ detail, badgeVariant }: CardDetailsProps) {
             {detail.data.map((item) => (
               <li
                 key={item}
-                className="flex items-center gap-2.5 font-medium font-cairo text-[16px] text-soft leading-[1.95]"
+                className="flex items-center gap-2.5 font-medium font-body text-[16px] text-soft leading-[1.95]"
               >
                 <span className="size-2.5 shrink-0 rounded-full border-2 border-ink bg-gold" />
                 <span>{item}</span>
@@ -115,7 +115,7 @@ export function CardDetails({ detail, badgeVariant }: CardDetailsProps) {
             {detail.extra.data.map((item) => (
               <li
                 key={item}
-                className="flex items-center gap-2.5 font-medium font-cairo text-[16px] text-soft leading-[1.95]"
+                className="flex items-center gap-2.5 font-medium font-body text-[16px] text-soft leading-[1.95]"
               >
                 <span className="size-2.5 shrink-0 rounded-full border-2 border-ink bg-gold" />
                 <span>{item}</span>
@@ -141,7 +141,7 @@ export function CardDetails({ detail, badgeVariant }: CardDetailsProps) {
                 <StatusBadge
                   className="text-ink!"
                   shape="pill"
-                  label={detail.providerRate}
+                  rating={detail.providerRate}
                   size="default"
                 />
               )}
