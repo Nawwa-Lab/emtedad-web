@@ -11,6 +11,7 @@ import landing from './landing.json'
 import management from './management.json'
 import namliya from './namliya.json'
 import profiles from './profiles.json'
+import ratings from './ratings.json'
 import shbeik from './shbeik.json'
 import shared from './shared.json'
 import team from './team.json'
@@ -28,6 +29,7 @@ const messages = {
   ...khalliKhales,
   ...shared,
   ...profiles,
+  ...ratings,
   ...namliya,
   ...genny,
   ...shbeik,

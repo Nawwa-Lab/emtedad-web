@@ -1,0 +1,60 @@
+{
+  "exchangeRating": {
+    "back": "Back",
+    "titles": {
+      "provider": "Rate the provider",
+      "recipient": "Rate the recipient"
+    },
+    "sessions": "{count} sessions",
+    "closedOn": "closed {date}",
+    "exchanges": {
+      "documentaryWorkshop": "Documentary photography workshop"
+    },
+    "rateLabels": {
+      "provider": "You're rating the service provider",
+      "recipient": "You're rating the service recipient"
+    },
+    "counterparties": {
+      "workshopStudio": "Workshop Studio",
+      "mishkatCulture": "Mishkat for Culture"
+    },
+    "summary": "{value} {currency} · {hours} hours × {rate} · delivered in {milestones} milestones",
+    "overallTitle": "Your overall rating",
+    "overallSubtitle": "One seal sums up the experience. That's all that's required — the rest is entirely optional.",
+    "sealDescriptions": {
+      "elite": "Beyond expectations — I'd repeat it without thinking twice",
+      "pro": "Good — they did what we agreed",
+      "basic": "Some things need fixing"
+    },
+    "breakdownTitle": "Breakdown",
+    "breakdownSubtitle": "If you open it, you must answer everything — a half rating gives a misleading picture. You can close it anytime and go back to the overall rating only.",
+    "criteria": {
+      "deliverables": "Deliverables as agreed",
+      "quality": "Deliverable quality and meeting the need",
+      "ethics": "Conduct and professional ethics",
+      "punctuality": "Sticking to deadlines",
+      "communication": "Communication and sharing information"
+    },
+    "toggleTitle": "Want to break it down?",
+    "toggleBody": "If you have time, the breakdown gives the organization a clearer picture of what worked and what didn't.",
+    "openBreakdown": "Open the breakdown",
+    "closeBreakdown": "Close the breakdown",
+    "clearBreakdown": "Close the breakdown and clear my answers",
+    "missingNote": "You have <b>{count}</b> {count, plural, one {item} other {items}} left. Either complete them all, or close the breakdown and keep only the overall rating.",
+    "promptsTitle": "Want to write something?",
+    "promptsSubtitle": "All optional. What you write appears on the other party's profile under your name.",
+    "prompts": {
+      "gains": "What was the biggest gain from this collaboration?",
+      "advice": "What should anyone working with them know first?",
+      "smooth": "What 3 things went smoothly?",
+      "challenges": "What were the 3 biggest challenges?",
+      "recommend": "What would you advise the other party?"
+    },
+    "optional": "Optional",
+    "submit": "Send the rating",
+    "notNow": "Not now",
+    "hintSelectOverall": "Pick an overall seal first.",
+    "hintCompleteBreakdown": "Complete the breakdown or close it.",
+    "submitted": "Rating sent"
+  }
+}
