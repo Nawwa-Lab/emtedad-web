@@ -48,6 +48,9 @@ type NoteInfo = {
 type RequestAction = {
   label: string
   href?: string
+  onClick?: () => void
+  loading?: boolean
+  variant?: 'primary' | 'ghost'
 }
 
 type SaveAction = {
@@ -235,11 +238,33 @@ export function ProviderRequestCard({
             actionsClassName,
           )}
         >
-          {request && (
-            <Link href={request.href ?? '#'} className={requestStyles}>
-              {request.label}
-            </Link>
-          )}
+          {request &&
+            (request.onClick ? (
+              <button
+                type="button"
+                onClick={request.onClick}
+                disabled={request.loading}
+                className={cn(
+                  requestStyles,
+                  request.variant === 'ghost' &&
+                    'bg-surface text-ink shadow-[3px_3px_0] hover:bg-gold',
+                  request.loading && 'opacity-60 pointer-events-none',
+                )}
+              >
+                {request.label}
+              </button>
+            ) : (
+              <Link
+                href={request.href ?? '#'}
+                className={cn(
+                  requestStyles,
+                  request.variant === 'ghost' &&
+                    'bg-surface text-ink shadow-[3px_3px_0] hover:bg-gold',
+                )}
+              >
+                {request.label}
+              </Link>
+            ))}
 
           {save && (
             <Toggle

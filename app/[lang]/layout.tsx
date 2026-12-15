@@ -5,6 +5,7 @@ import { QueryProvider } from '@/services/query'
 import type { Locale } from '@/types'
 import { DirectionProvider } from '@base-ui/react'
 import type { Metadata, Viewport } from 'next'
+import { NextIntlClientProvider } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import './globals.css'
 
@@ -44,13 +45,15 @@ export default async function RootLayout({
       >
         <QueryProvider>
           <DirectionProvider direction={dir}>
-            <UserProvider
-              loaderDescription={loaderT('description')}
-              locale={lang}
-              sessionWsUrl={sessionWsUrl}
-            >
-              {children}
-            </UserProvider>
+            <NextIntlClientProvider>
+              <UserProvider
+                loaderDescription={loaderT('description')}
+                locale={lang}
+                sessionWsUrl={sessionWsUrl}
+              >
+                {children}
+              </UserProvider>
+            </NextIntlClientProvider>
           </DirectionProvider>
         </QueryProvider>
         <Toaster dismissLabel={toastT('dismiss')} />

@@ -24,7 +24,10 @@
     "next": "Next",
     "expandAria": "Open full details",
     "link4": "My registrations",
-    "link5": "My history"
+    "link5": "My history",
+    "section1Empty": "No public-to-organization offers yet",
+    "section2Empty": "No public-to-member offers yet",
+    "section3Empty": "No gift shop offers yet"
   },
   "khalliKhalesPublicToOrganizations": {
     "title": "Khalli Khales",
@@ -51,7 +54,7 @@
     "searchAria": "Search",
     "noResults": "No results",
     "back": "Back to Khalli Khales",
-    "actionShare": "Share with team",
+    "actionDetails": "View details",
     "expandAria": "Open full details",
     "capTitle": "Public spending cap: 25 Shahamham monthly",
     "capBody": " and an individual can spend from future months if they want to book something more expensive — this cap applies to public individuals, not your organization."
@@ -73,7 +76,7 @@
     "capBody": " and an individual can spend from future months if they want to book something more expensive — this cap applies to public individuals, not your organization."
   },
   "khalliKhalesActivity": {
-    "back": "Back to the gift shop",
+    "back": "Back to Khalli Khales",
     "sourceTag": "From an organization to the public",
     "seatsLeft": "{count} seats left",
     "facts": {
@@ -87,12 +90,15 @@
     "program": "Program",
     "audience": "Who is this workshop for",
     "formulaTitle": "How was the seat price calculated?",
+    "seatFormula": "(Instructor hours × hourly rate) ÷ number of seats = ({hours} hours × {rate}) ÷ {seats} seats = {total} Shahamham.",
+    "serviceFormula": "Service hours × hourly rate = {hours} hours × {rate} Shahamham = {total} Shahamham.",
     "priceLabel": "Seat price",
     "vatNote": "+ 14% VAT on the barter value",
     "profileLink": "Open public profile",
     "ratingTitle": "Satisfaction index",
     "ratingSubtitle": "Rated by {count} members",
     "register": "Register",
+    "cancelRegistration": "Cancel registration",
     "save": "Save ♡",
     "saved": "Saved ♥",
     "allowanceTitle": "Your monthly allowance",
@@ -129,7 +135,11 @@
     "doneBodyWithin": "Your seat is booked for <b>{title}</b> — {schedule}, {place}. {price} {currency} was deducted from the September allowance, leaving you {remaining} for the rest of the month.",
     "doneReminder": "You'll get a reminder a day before the workshop, and {provider} can reach you in the conversation if there are any details.",
     "openConversation": "Open the conversation",
-    "backToGiftShop": "Back to the gift shop"
+    "backToGiftShop": "Back to the gift shop",
+    "doneBodySimple": "Your seat is booked for <b>{title}</b>. {price} {currency} has been reserved from your balance.",
+    "backToBrowse": "Browse activities",
+    "backToActivity": "Back to activity",
+    "alertBodyInsufficient": "This activity costs <b>{price} {currency}</b> but your spendable balance is only <b>{total} {currency}</b>. You cannot register at this time."
   },
   "khalliKhalesOffer": {
     "back": "Back to Khalli Khales",
@@ -144,6 +154,8 @@
     },
     "deliverablesTitle": "What you'll receive",
     "formulaTitle": "How was the value calculated?",
+    "serviceFormula": "Service hours × hourly rate = {hours} hours × {rate} Shahamham = {total} Shahamham.",
+    "seatFormula": "(Instructor hours × hourly rate) ÷ seats = ({hours} hours × {rate}) ÷ {seats} seats = {total} Shahamham.",
     "priceLabel": "Service value",
     "vatNote": "+ 14% VAT on the barter value",
     "profileLink": "Open profile",
@@ -233,6 +245,9 @@
       "You can publish <b>for free</b> — it's recorded at zero value and isn't deducted from your cap."
     ],
     "publish": "Publish on Khalli Khales",
+    "editPageTitle": "Edit offer",
+    "editPageDesc": "Edit the offer details and save your changes.",
+    "editSubmit": "Save changes",
     "summary": {
       "title": "Offer summary",
       "type": "Type",
@@ -389,7 +404,13 @@
     "attended": "Attended",
     "closeTitle": "Registration is still open.",
     "closeBody": "If you close it now, the waitlist will not get in and the free seats will stay empty.",
-    "closeRegistration": "Close registration"
+    "closeRegistration": "Close registration",
+    "tagRegistered": "Registered",
+    "tagWaitlisted": "Waitlist",
+    "tagAttended": "Attended",
+    "tagAbsent": "Absent",
+    "tagCancelled": "Cancelled",
+    "emptyRoster": "No participants yet"
   },
   "khalliKhalesMyAsksOrg": {
     "subtitle": "My requests · What you asked of the public",
@@ -444,5 +465,42 @@
     "kindAttended": "Activity you attended",
     "kindBorrowed": "Resource you borrowed",
     "withLabel": "with"
+  },
+  "khalliOfferCard": {
+    "free": "Free",
+    "defaultCategory": "Service",
+    "value": "Value",
+    "seats": "Seats",
+    "seatsFull": "seats · Full",
+    "seatsAvailable": "seats ·",
+    "duration": "Duration",
+    "availability": "Availability",
+    "available": "Available",
+    "unavailable": "Unavailable",
+    "market": "Khalli Khales",
+    "whatYouGet": "What you get",
+    "request": "Request",
+    "save": "Save",
+    "close": "Close"
+  },
+  "myOfferCard": {
+    "registeredOf": "registered of",
+    "seatsFull": "Full",
+    "seatsLeft": "left",
+    "waitlist": "Waitlist:",
+    "registrationClosed": "Registration closed",
+    "pendingRequests": "pending requests",
+    "activeExchanges": "in progress",
+    "completedExchanges": "completed",
+    "noActivity": "No requests yet"
+  },
+  "myAskCard": {
+    "pending": "Pending",
+    "inProgress": "In progress",
+    "completed": "Completed"
+  },
+  "registrationCard": {
+    "date": "Date",
+    "viewActivity": "See activity"
   }
 }

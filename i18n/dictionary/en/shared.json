@@ -67,8 +67,14 @@
   "unauthorized": {
     "eyebrow": "403 · Access denied",
     "title": "You don't have access to this page",
-    "description": "This page needs a permission your account doesn't have. Head back to the home page and continue from there.",
-    "home": "Back to the home page"
+    "description": "This page needs a permission your account doesn't have.",
+    "goBack": "Go back"
+  },
+  "notFound": {
+    "eyebrow": "404 · Not found",
+    "title": "We couldn't find what you're looking for",
+    "description": "This page doesn't exist or the resource has been removed.",
+    "goBack": "Go back"
   },
   "dialog": {
     "close": "Close"

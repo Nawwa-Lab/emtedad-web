@@ -141,7 +141,7 @@ function SectionHeading({
 export function LandingPage({ copy }: { copy: LandingCopy }) {
   const { user } = useUser()
   const signedIn = Boolean(user)
-  const heroHref = signedIn ? '/' : '/login'
+  const heroHref = signedIn ? '/maktab' : '/login'
   const heroLabel = signedIn ? copy.enterOffice : copy.enterNetwork
 
   return (

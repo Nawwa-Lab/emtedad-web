@@ -40,5 +40,11 @@
       "days": "days",
       "sessions": "sessions"
     }
+  },
+  "contextConflict": {
+    "title": "This page needs a different context",
+    "description": "You're currently in organization mode. Switch to your personal community context to access this page.",
+    "switchContext": "Switch context",
+    "goBack": "Go back"
   }
 }

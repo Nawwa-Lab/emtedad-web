@@ -1,9 +1,10 @@
 'use client'
 
+import { Loader } from '@/components/ui/loader'
+import { useRouter } from '@/i18n/navigation'
 import { type CurrentUserProfile, useCurrentUserQuery } from '@/services/auth'
 import { useSessionStream } from '@/services/auth/session-stream'
 import { useUnreadCountQuery } from '@/services/notifications'
-import { Loader } from '@/components/ui/loader'
 import { type ReactNode, createContext, useCallback, useContext, useMemo } from 'react'
 
 export type Role = CurrentUserProfile['account']['role']
@@ -31,7 +32,6 @@ export function useUser(): UserContextValue {
 export function UserProvider({
   children,
   loaderDescription,
-  locale,
   sessionWsUrl,
 }: {
   children: ReactNode
@@ -40,10 +40,11 @@ export function UserProvider({
   sessionWsUrl: string
 }) {
   const { data } = useCurrentUserQuery()
-  const handleSessionEnded = useCallback(
-    () => window.location.replace(`/${locale}/login`),
-    [locale],
-  )
+  const router = useRouter()
+  const handleSessionEnded = useCallback(() => {
+    router.refresh()
+    router.replace('/login')
+  }, [router])
   const { isLoading } = useSessionStream(sessionWsUrl, handleSessionEnded)
   const user = useMemo(() => toUser(data), [data])
   const notificationScope = user

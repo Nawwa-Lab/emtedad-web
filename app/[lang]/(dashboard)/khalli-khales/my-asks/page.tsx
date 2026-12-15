@@ -1,23 +1,36 @@
-'use client'
+import { toMyAskCard, type MyAskCardLabels } from '@/services/khalli'
+import { khalliServerApi } from '@/services/khalli/server'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { MyAsksWrapper } from './wrapper'
 
-import { RoleRouteGuard } from '@/components/RoleRouteGuard'
-import { useUser } from '@/contexts/UserContext'
-import { CommunityAsksView } from './community-view'
-import { OrgAsksView } from './org-view'
+export default async function MyAsksPage() {
+  const [locale, tGlobal, tCard, tAskCard, page] = await Promise.all([
+    getLocale(),
+    getTranslations('global'),
+    getTranslations('khalliOfferCard'),
+    getTranslations('myAskCard'),
+    khalliServerApi.myAsks({ limit: 50 }),
+  ])
 
-/**
- * Khalli Khales my-asks page. Organization roles see the requests their
- * organization made to the public (panel 40); community members, and any
- * account whose active context is `community`, see their own requests to
- * organizations (panel 42).
- */
-export default function MyAsksPage() {
-  const { user } = useUser()
-  const isCommunity = user?.role === 'community_member' || user?.activeContext === 'community'
+  const currency = tGlobal('currency')
+  const labels: MyAskCardLabels = {
+    value: tCard('value'),
+    market: tCard('market'),
+    close: tCard('close'),
+    free: tCard('free'),
+    defaultCategory: tCard('defaultCategory'),
+    pending: tAskCard('pending'),
+    inProgress: tAskCard('inProgress'),
+    completed: tAskCard('completed'),
+    durationUnits: {
+      hours: tGlobal('durationUnits.hours'),
+      days: tGlobal('durationUnits.days'),
+      sessions: tGlobal('durationUnits.sessions'),
+    },
+  }
 
-  return (
-    <RoleRouteGuard roles={['org_admin', 'team_worker', 'community_member']}>
-      {isCommunity ? <CommunityAsksView /> : <OrgAsksView />}
-    </RoleRouteGuard>
-  )
+  const orgAsks = page.data.items.map((a) => toMyAskCard(a, locale, currency, labels, true))
+  const communityAsks = page.data.items.map((a) => toMyAskCard(a, locale, currency, labels, false))
+
+  return <MyAsksWrapper orgAsks={orgAsks} communityAsks={communityAsks} />
 }
