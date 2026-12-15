@@ -65,7 +65,7 @@ export function Header() {
       ((user?.role === 'org_admin' || user?.role === 'team_worker') &&
         user.activeContext === 'community') ? (
         <Link
-          href="/khalli-khales/posts/create"
+          href="/khalli-khales/offers/create"
           className={buttonVariants({ className: 'h-auto px-5 py-2.5 text-[15px]' })}
         >
           {t('addFavour')}

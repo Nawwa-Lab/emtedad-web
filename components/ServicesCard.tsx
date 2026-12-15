@@ -159,7 +159,31 @@ export function ServiceCard({
       )}
     >
       {browse ? (
-        <div className="absolute top-3.5 inset-e-3.5 z-10">
+        <div className="absolute top-3.5 inset-e-3.5 z-10 flex items-center gap-2">
+          {wiredToApi && (
+            <Toggle
+              size="icon"
+              shape="square"
+              pressed={isSaved}
+              onClick={handleSaveClick}
+              disabled={savePending}
+              aria-label={isSaved ? 'Remove from saved' : 'Save'}
+              className="group bg-paper hover:bg-gold"
+            >
+              {savePending ? (
+                <Loader2 size={15} strokeWidth={2} className="animate-spin text-red" />
+              ) : (
+                <Heart
+                  size={15}
+                  strokeWidth={2}
+                  fill={isSaved ? 'currentColor' : 'none'}
+                  className={
+                    isSaved ? 'fill-paper text-red' : 'fill-paper text-red group-hover:fill-gold'
+                  }
+                />
+              )}
+            </Toggle>
+          )}
           <Dialog>
             <DialogTrigger
               render={

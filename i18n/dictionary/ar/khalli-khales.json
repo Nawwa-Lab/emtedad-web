@@ -24,7 +24,10 @@
     "next": "التالي",
     "expandAria": "افتح التفاصيل الكاملة",
     "link4": "تسجيلاتي",
-    "link5": "تاريخي"
+    "link5": "تاريخي",
+    "section1Empty": "مفيش عروض من الجمهور للمؤسسات لسه",
+    "section2Empty": "مفيش عروض من الجمهور لأعضاء الفرق لسه",
+    "section3Empty": "مفيش عروض في الجيفت شوب لسه"
   },
   "khalliKhalesPublicToOrganizations": {
     "title": "خلي خالص",
@@ -51,7 +54,7 @@
     "searchAria": "بحث",
     "noResults": "لا توجد نتائج",
     "back": "رجوع لخلي خالص",
-    "actionShare": "شارك مع الفريق",
+    "actionDetails": "شوف التفاصيل",
     "expandAria": "افتح التفاصيل الكاملة",
     "capTitle": "حدّ صرف الجمهور: ٢٥ شهمهم شهريًّا",
     "capBody": " وينفع الفرد يصرف من شهور جاية لو حابب يحجز حاجة أغلى — الحد ده بيخص أفراد الجمهور، مش مؤسستكم."
@@ -73,7 +76,7 @@
     "capBody": " وينفع الفرد يصرف من شهور جاية لو حابب يحجز حاجة أغلى — الحد ده بيخص أفراد الجمهور، مش مؤسستكم."
   },
   "khalliKhalesActivity": {
-    "back": "رجوع للجيفت شوب",
+    "back": "رجوع لخلي خالص",
     "sourceTag": "من مؤسسة للجمهور",
     "seatsLeft": "فاضل {count} مقاعد",
     "facts": {
@@ -87,12 +90,15 @@
     "program": "البرنامج",
     "audience": "لمين الورشة دي",
     "formulaTitle": "إزاي اتحسب سعر المقعد؟",
+    "seatFormula": "(ساعات المقدم × سعر الساعة) ÷ عدد المقاعد = ({hours} ساعات × {rate}) ÷ {seats} مقاعد = {total} شهمهم.",
+    "serviceFormula": "عدد ساعات الخدمة × سعر الساعة = {hours} ساعات × {rate} شهمهم = {total} شهمهم.",
     "priceLabel": "سعر المقعد",
     "vatNote": "+ ١٤٪ ض.ق.م على قيمة المقايضة",
     "profileLink": "افتح الملف العام",
     "ratingTitle": "مؤشر الرضا",
     "ratingSubtitle": "قيّمها {count} عضوًا",
     "register": "سجّل",
+    "cancelRegistration": "إلغاء التسجيل",
     "save": "احفظ ♡",
     "saved": "محفوظ ♥",
     "allowanceTitle": "مخصصك الشهري",
@@ -129,7 +135,11 @@
     "doneBodyWithin": "مقعدك اتحجز في <b>{title}</b> — {schedule}، {place}. اتخصم {price} {currency} من مخصص سبتمبر، وفاضلك {remaining} لباقي الشهر.",
     "doneReminder": "هيوصلك تذكير قبل الورشة بيوم، و{provider} هتقدر تكلّمك من المحادثة لو فيه أي تفاصيل.",
     "openConversation": "افتح المحادثة",
-    "backToGiftShop": "رجوع للجيفت شوب"
+    "backToGiftShop": "رجوع للجيفت شوب",
+    "doneBodySimple": "مقعدك اتحجز في <b>{title}</b>. اتحجز {price} {currency} من رصيدك.",
+    "backToBrowse": "تصفّح الأنشطة",
+    "backToActivity": "رجوع للنشاط",
+    "alertBodyInsufficient": "النشاط ده بـ <b>{price} {currency}</b> لكن رصيدك المتاح <b>{total} {currency}</b> بس. مش هتقدر تسجّل دلوقتي."
   },
   "khalliKhalesOffer": {
     "back": "رجوع لخلي خالص",
@@ -144,6 +154,8 @@
     },
     "deliverablesTitle": "إيه اللي هتستلمه",
     "formulaTitle": "إزاي اتحسبت القيمة؟",
+    "serviceFormula": "عدد ساعات الخدمة × سعر الساعة = {hours} ساعات × {rate} شهمهم = {total} شهمهم.",
+    "seatFormula": "(ساعات المقدم × سعر الساعة) ÷ عدد المقاعد = ({hours} ساعات × {rate}) ÷ {seats} مقاعد = {total} شهمهم.",
     "priceLabel": "قيمة الخدمة",
     "vatNote": "+ ١٤٪ ض.ق.م على قيمة المقايضة",
     "profileLink": "افتح الملف الشخصي",
@@ -233,6 +245,9 @@
       "تقدر تنشر <b>مجانًا</b> — بتتسجّل بقيمة صفر وما بتتخصمش من سقفكم."
     ],
     "publish": "انشر على خلي خالص",
+    "editPageTitle": "تعديل العرض",
+    "editPageDesc": "عدّل بيانات العرض واحفظ التغييرات.",
+    "editSubmit": "احفظ التعديلات",
     "summary": {
       "title": "ملخّص العرض",
       "type": "النوع",
@@ -280,7 +295,7 @@
   "khalliKhalesPostCreate": {
     "back": "رجوع لخلي خالص",
     "pageTitle": "خلي خالص",
-    "pageDesc": "اعرض خدمة · نادية كمال",
+    "pageDesc": "اعرض خدمة",
     "audienceTitle": "بتعرض الخدمة لمين؟",
     "audienceSub": "النوع بيحدد مين هيشوف عرضك ومين يقدر يطلبه.",
     "audienceAria": "نوع الخدمة",
@@ -389,7 +404,13 @@
     "attended": "حضر",
     "closeTitle": "التسجيل لسه مفتوح.",
     "closeBody": "لو قفلته دلوقتي، اللي على قائمة الانتظار مش هيدخلوا، والمقاعد الفاضية هتفضل فاضية.",
-    "closeRegistration": "اقفل التسجيل"
+    "closeRegistration": "اقفل التسجيل",
+    "tagRegistered": "مسجّل",
+    "tagWaitlisted": "قائمة انتظار",
+    "tagAttended": "حضر",
+    "tagAbsent": "غائب",
+    "tagCancelled": "ملغي",
+    "emptyRoster": "مفيش مشاركين لسه"
   },
   "khalliKhalesMyAsksOrg": {
     "subtitle": "طلباتي · اللي طلبتوه من الجمهور",
@@ -444,5 +465,42 @@
     "kindAttended": "نشاط حضرتيه",
     "kindBorrowed": "مورد استعرتيه",
     "withLabel": "مع"
+  },
+  "khalliOfferCard": {
+    "free": "مجانًا",
+    "defaultCategory": "خدمة",
+    "value": "القيمة",
+    "seats": "المقاعد",
+    "seatsFull": "مقعدًا · مكتمل",
+    "seatsAvailable": "مقعدًا · فاضل",
+    "duration": "المدة",
+    "availability": "الإتاحة",
+    "available": "متاح",
+    "unavailable": "غير متاح",
+    "market": "خلي خالص",
+    "whatYouGet": "إيه اللي هتستلمه",
+    "request": "اطلب الخدمة",
+    "save": "احفظ في المحفوظات",
+    "close": "اقفل"
+  },
+  "myOfferCard": {
+    "registeredOf": "مسجَّلين من",
+    "seatsFull": "مكتمل",
+    "seatsLeft": "فاضل",
+    "waitlist": "قائمة الانتظار:",
+    "registrationClosed": "التسجيل مقفول",
+    "pendingRequests": "طلبات معلّقة",
+    "activeExchanges": "جاري التنفيذ",
+    "completedExchanges": "مكتملة",
+    "noActivity": "مفيش طلبات لسه"
+  },
+  "myAskCard": {
+    "pending": "معلّق",
+    "inProgress": "جاري التنفيذ",
+    "completed": "مكتمل"
+  },
+  "registrationCard": {
+    "date": "التاريخ",
+    "viewActivity": "شوف النشاط"
   }
 }

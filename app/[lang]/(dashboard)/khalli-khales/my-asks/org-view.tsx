@@ -3,6 +3,7 @@
 import { ServiceCard } from '@/components/ServicesCard'
 import CirclesIcon from '@/icons/circles.svg'
 import { formatNumber } from '@/lib/utils'
+import type { MyAskCard, MyAskStatus } from '@/services/khalli'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 import {
@@ -14,26 +15,25 @@ import {
   reslineBold,
   useCardActionLabels,
 } from '../components'
-import { type AskStatus, myAsksOrg } from '../data'
 
-const statuses: AskStatus[] = ['ask', 'doing', 'done']
+const statuses: MyAskStatus[] = ['ask', 'doing', 'done']
 
-export function OrgAsksView() {
+export function OrgAsksView({ asks }: { asks: MyAskCard[] }) {
   const t = useTranslations('khalliKhalesMyAsksOrg')
   const browse = useTranslations('khalliKhalesBrowse')
   const shared = useTranslations('khalliKhalesShared')
   const locale = useLocale()
   const actionLabels = useCardActionLabels()
 
-  const [status, setStatus] = useState<AskStatus>('ask')
+  const [status, setStatus] = useState<MyAskStatus>('ask')
 
-  const statusLabels: Record<AskStatus, string> = {
+  const statusLabels: Record<MyAskStatus, string> = {
     ask: shared('statusAsk'),
     doing: shared('statusDoing'),
     done: shared('statusDone'),
   }
 
-  const displayedAsks = myAsksOrg.filter((ask) => ask.status === status)
+  const displayedAsks = asks.filter((ask) => ask.askStatus === status)
   const statusLabel = statusLabels[status]
   const count = formatNumber(displayedAsks.length, { locale })
 
@@ -54,7 +54,7 @@ export function OrgAsksView() {
             label: shared('filterStatus'),
             options: statuses.map((key) => ({ key, label: statusLabels[key] })),
             value: status,
-            onChange: (key) => setStatus(key as AskStatus),
+            onChange: (key) => setStatus(key as MyAskStatus),
           },
         ]}
       />
@@ -77,14 +77,15 @@ export function OrgAsksView() {
               category={ask.category}
               title={ask.title}
               desc={ask.desc}
-              providerName={ask.detail.providerName}
+              providerName={ask.providerName}
+              providerRate={ask.providerRate}
               price={ask.price}
               detail={ask.detail}
               badgeVariant={ask.badgeVariant ?? 'blue'}
               expandAriaLabel={shared('expandAria')}
               infoRows={ask.infoRows}
               actions={ask.actions.map((action) => ({
-                label: actionLabels[action.key],
+                label: actionLabels[action.key as keyof typeof actionLabels],
                 variant: action.variant,
                 href: action.href,
               }))}

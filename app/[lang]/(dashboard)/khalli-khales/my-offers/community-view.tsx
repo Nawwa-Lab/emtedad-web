@@ -3,7 +3,10 @@
 import { ServiceCard } from '@/components/ServicesCard'
 import PlantIcon from '@/icons/plant.svg'
 import { formatNumber } from '@/lib/utils'
+import { khalliApi } from '@/services/khalli'
+import type { MyOfferCard, MyOfferTxStatus } from '@/services/khalli'
 import { useLocale, useTranslations } from 'next-intl'
+import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import {
   EmptyState,
@@ -14,33 +17,49 @@ import {
   reslineBold,
   useCardActionLabels,
 } from '../components'
-import { type CommunityAudience, type CommunityOfferStatus, myOffersCommunity } from '../data'
 
-const statuses: CommunityOfferStatus[] = ['none', 'ask', 'doing', 'done']
+type CommunityAudience = 'org' | 'mem'
+const statuses: MyOfferTxStatus[] = ['none', 'ask', 'doing', 'done']
 
-export function CommunityOffersView() {
+export function CommunityOffersView({ offers }: { offers: MyOfferCard[] }) {
   const t = useTranslations('khalliKhalesMyOffers')
   const browse = useTranslations('khalliKhalesBrowse')
   const shared = useTranslations('khalliKhalesShared')
   const locale = useLocale()
   const actionLabels = useCardActionLabels()
+  const router = useRouter()
 
   const [audience, setAudience] = useState<CommunityAudience>('org')
-  const [status, setStatus] = useState<CommunityOfferStatus>('none')
+  const [status, setStatus] = useState<MyOfferTxStatus>('none')
+  const [unpublishing, setUnpublishing] = useState<string | null>(null)
+  const [removedIds, setRemovedIds] = useState<Set<string>>(new Set())
+
+  const handleUnpublish = async (offerId: string) => {
+    if (unpublishing) return
+    setUnpublishing(offerId)
+    try {
+      await khalliApi.unpublishOffer(offerId)
+      setRemovedIds((prev) => new Set(prev).add(offerId))
+      router.refresh()
+    } finally {
+      setUnpublishing(null)
+    }
+  }
 
   const audienceLabels: Record<CommunityAudience, string> = {
     org: t('typeOrgs'),
     mem: t('typeMembers'),
   }
-  const statusLabels: Record<CommunityOfferStatus, string> = {
+  const statusLabels: Record<MyOfferTxStatus, string> = {
     none: shared('statusNone'),
     ask: shared('statusAsk'),
     doing: shared('statusDoing'),
     done: shared('statusDone'),
   }
 
-  const displayedOffers = myOffersCommunity.filter(
-    (offer) => offer.audience === audience && offer.status === status,
+  const displayedOffers = offers.filter(
+    (offer) =>
+      offer.audience === audience && offer.offerStatus === status && !removedIds.has(offer.id),
   )
   const statusLabel = statusLabels[status]
   const audienceLabel = audienceLabels[audience]
@@ -74,7 +93,7 @@ export function CommunityOffersView() {
             label: shared('filterStatus'),
             options: statuses.map((key) => ({ key, label: statusLabels[key] })),
             value: status,
-            onChange: (key) => setStatus(key as CommunityOfferStatus),
+            onChange: (key) => setStatus(key as MyOfferTxStatus),
           },
         ]}
       />
@@ -98,7 +117,8 @@ export function CommunityOffersView() {
               category={offer.category}
               title={offer.title}
               desc={offer.desc}
-              providerName={offer.detail.providerName}
+              providerName={offer.providerName}
+              providerRate={offer.providerRate}
               price={offer.price}
               detail={offer.detail}
               badgeVariant={offer.badgeVariant ?? 'blue'}
@@ -107,9 +127,14 @@ export function CommunityOffersView() {
               hidePriceNote={offer.free}
               infoRows={offer.infoRows}
               actions={offer.actions.map((action) => ({
-                label: actionLabels[action.key],
+                label: actionLabels[action.key as keyof typeof actionLabels],
                 variant: action.variant,
-                href: action.href,
+                href:
+                  action.key === 'edit' ? `/khalli-khales/offers/${offer.id}/edit` : action.href,
+                onClick:
+                  action.key === 'delete' || action.key === 'unpublish'
+                    ? () => handleUnpublish(offer.id)
+                    : undefined,
               }))}
             />
           ))}

@@ -1,7 +1,7 @@
 'use client'
 
 import { type ActiveContext, type Role, useUser } from '@/contexts/UserContext'
-import { Link, usePathname } from '@/i18n/navigation'
+import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import HakimaIcon from '@/icons/balance.svg'
 import NamliyaIcon from '@/icons/circles.svg'
 import MaktabIcon from '@/icons/gate.svg'
@@ -109,6 +109,7 @@ const labelClass =
 export function SidebarNavMenu({ requireUser = false }: { requireUser?: boolean }) {
   const pathname = usePathname()
   const { user } = useUser()
+  const router = useRouter()
   const logout = useLogoutMutation()
   const tNav = useTranslations('navigation')
   const tSidebar = useTranslations('sidebar')
@@ -169,14 +170,21 @@ export function SidebarNavMenu({ requireUser = false }: { requireUser?: boolean 
         <span className="flex size-8.5 shrink-0 items-center justify-center">
           <Image src={HomeIcon} alt="" className="size-full" />
         </span>
-        <span className={labelClass}>{tLanding('brand')}</span>
+        <span className={labelClass}>{tLanding('emtedad')}</span>
       </Link>
       {!isEmpty(user) && (
         <Button
           className="border-red text-red border-dashed bg-paper max-[820px]:ms-auto max-[820px]:mt-0"
           shape="square"
           effect="flat"
-          onClick={() => logout.mutate(undefined, { onSuccess: () => window.location.reload() })}
+          onClick={() =>
+            logout.mutate(undefined, {
+              onSuccess: () => {
+                router.refresh()
+                router.replace('/login')
+              },
+            })
+          }
         >
           <LogOutIcon />
           <span className={labelClass}>{tNav('logout')}</span>

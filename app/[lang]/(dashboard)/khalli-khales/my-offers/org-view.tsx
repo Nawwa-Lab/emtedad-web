@@ -3,7 +3,15 @@
 import { ServiceCard } from '@/components/ServicesCard'
 import PlantIcon from '@/icons/plant.svg'
 import { formatNumber } from '@/lib/utils'
+import { khalliApi } from '@/services/khalli'
+import type {
+  MyOfferActivityStatus,
+  MyOfferCard,
+  MyOfferTxStatus,
+  MyOfferType,
+} from '@/services/khalli'
 import { useLocale, useTranslations } from 'next-intl'
+import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import {
   EmptyState,
@@ -14,26 +22,41 @@ import {
   reslineBold,
   useCardActionLabels,
 } from '../components'
-import { type OrgOfferStatus, type OrgOfferType, myOffersOrg } from '../data'
 
-/** Design panel-38: the status options each offer type can be in. */
-const statusSets: Record<OrgOfferType, OrgOfferStatus[]> = {
+type OrgOfferStatus = MyOfferActivityStatus | MyOfferTxStatus
+
+const statusSets: Record<MyOfferType, OrgOfferStatus[]> = {
   act: ['open', 'closed', 'done'],
   svc: ['none', 'ask', 'doing', 'done'],
   res: ['none', 'ask', 'doing', 'done'],
 }
 
-export function OrgOffersView() {
+export function OrgOffersView({ offers }: { offers: MyOfferCard[] }) {
   const t = useTranslations('khalliKhalesMyOffersOrg')
   const browse = useTranslations('khalliKhalesBrowse')
   const shared = useTranslations('khalliKhalesShared')
   const locale = useLocale()
   const actionLabels = useCardActionLabels()
+  const router = useRouter()
 
-  const [type, setType] = useState<OrgOfferType>('act')
+  const [type, setType] = useState<MyOfferType>('act')
   const [status, setStatus] = useState<OrgOfferStatus>('open')
+  const [unpublishing, setUnpublishing] = useState<string | null>(null)
+  const [removedIds, setRemovedIds] = useState<Set<string>>(new Set())
 
-  const typeLabels: Record<OrgOfferType, string> = {
+  const handleUnpublish = async (offerId: string) => {
+    if (unpublishing) return
+    setUnpublishing(offerId)
+    try {
+      await khalliApi.unpublishOffer(offerId)
+      setRemovedIds((prev) => new Set(prev).add(offerId))
+      router.refresh()
+    } finally {
+      setUnpublishing(null)
+    }
+  }
+
+  const typeLabels: Record<MyOfferType, string> = {
     act: t('typeActivities'),
     svc: t('typeServices'),
     res: t('typeResources'),
@@ -47,14 +70,15 @@ export function OrgOffersView() {
     doing: shared('statusDoing'),
   }
 
-  const displayedOffers = myOffersOrg.filter(
-    (offer) => offer.type === type && offer.status === status,
+  const displayedOffers = offers.filter(
+    (offer) =>
+      offer.offerType === type && offer.offerStatus === status && !removedIds.has(offer.id),
   )
   const statusLabel = statusLabels[status]
   const typeLabel = typeLabels[type]
   const count = formatNumber(displayedOffers.length, { locale })
 
-  const changeType = (nextType: OrgOfferType) => {
+  const changeType = (nextType: MyOfferType) => {
     setType(nextType)
     setStatus(statusSets[nextType][0])
   }
@@ -74,12 +98,12 @@ export function OrgOffersView() {
         rows={[
           {
             label: shared('filterType'),
-            options: (Object.keys(typeLabels) as OrgOfferType[]).map((key) => ({
+            options: (Object.keys(typeLabels) as MyOfferType[]).map((key) => ({
               key,
               label: typeLabels[key],
             })),
             value: type,
-            onChange: (key) => changeType(key as OrgOfferType),
+            onChange: (key) => changeType(key as MyOfferType),
           },
           {
             label: shared('filterStatus'),
@@ -109,7 +133,8 @@ export function OrgOffersView() {
               category={offer.category}
               title={offer.title}
               desc={offer.desc}
-              providerName={offer.detail.providerName}
+              providerName={offer.providerName}
+              providerRate={offer.providerRate}
               price={offer.price}
               detail={offer.detail}
               badgeVariant={offer.badgeVariant ?? 'blue'}
@@ -118,9 +143,14 @@ export function OrgOffersView() {
               hidePriceNote={offer.free}
               infoRows={offer.infoRows}
               actions={offer.actions.map((action) => ({
-                label: actionLabels[action.key],
+                label: actionLabels[action.key as keyof typeof actionLabels],
                 variant: action.variant,
-                href: action.href,
+                href:
+                  action.key === 'edit' ? `/khalli-khales/offers/${offer.id}/edit` : action.href,
+                onClick:
+                  action.key === 'delete' || action.key === 'unpublish'
+                    ? () => handleUnpublish(offer.id)
+                    : undefined,
               }))}
             />
           ))}

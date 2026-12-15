@@ -3,6 +3,7 @@
 import { type Role, useUser } from '@/contexts/UserContext'
 import { useRouter } from '@/i18n/navigation'
 import { useEffect } from 'react'
+import { UnauthorizedDialog } from './UnauthorizedDialog'
 
 export function RoleRouteGuard({ roles, children }: { roles: Role[]; children: React.ReactNode }) {
   const { user, isLoading } = useUser()
@@ -10,8 +11,10 @@ export function RoleRouteGuard({ roles, children }: { roles: Role[]; children: R
   const allowed = Boolean(user && roles.includes(user.role))
 
   useEffect(() => {
-    if (!isLoading && !allowed) router.replace(user ? '/unauthorized' : '/login')
-  }, [allowed, isLoading, router, user])
+    if (!isLoading && !user) router.replace('/login')
+  }, [isLoading, router, user])
 
-  return isLoading || !allowed ? null : children
+  if (isLoading || !user) return null
+  if (!allowed) return <UnauthorizedDialog />
+  return children
 }

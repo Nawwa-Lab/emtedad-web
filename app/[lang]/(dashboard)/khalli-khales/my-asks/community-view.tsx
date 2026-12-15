@@ -4,6 +4,7 @@ import { ServiceCard } from '@/components/ServicesCard'
 import CirclesIcon from '@/icons/circles.svg'
 import PlantIcon from '@/icons/plant.svg'
 import { formatNumber } from '@/lib/utils'
+import type { MyAskCard, MyAskStatus, MyAskType } from '@/services/khalli'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useState } from 'react'
@@ -16,34 +17,33 @@ import {
   reslineBold,
   useCardActionLabels,
 } from '../components'
-import { type AskStatus, type AskType, myAsksCommunity } from '../data'
 
-const types: AskType[] = ['svc', 'res']
-const statuses: AskStatus[] = ['ask', 'doing', 'done']
+const types: MyAskType[] = ['svc', 'res']
+const statuses: MyAskStatus[] = ['ask', 'doing', 'done']
 
-export function CommunityAsksView() {
+export function CommunityAsksView({ asks }: { asks: MyAskCard[] }) {
   const t = useTranslations('khalliKhalesMyAsks')
   const browse = useTranslations('khalliKhalesBrowse')
   const shared = useTranslations('khalliKhalesShared')
   const locale = useLocale()
   const actionLabels = useCardActionLabels()
 
-  const [type, setType] = useState<AskType>('svc')
-  const [status, setStatus] = useState<AskStatus>('ask')
+  const [type, setType] = useState<MyAskType>('svc')
+  const [status, setStatus] = useState<MyAskStatus>('ask')
 
   const fmt = (value: number | string) => formatNumber(value, { locale })
 
-  const typeLabels: Record<AskType, string> = {
+  const typeLabels: Record<MyAskType, string> = {
     svc: t('typeServices'),
     res: t('typeResources'),
   }
-  const statusLabels: Record<AskStatus, string> = {
+  const statusLabels: Record<MyAskStatus, string> = {
     ask: shared('statusAsk'),
     doing: shared('statusDoing'),
     done: shared('statusDone'),
   }
 
-  const displayedAsks = myAsksCommunity.filter((ask) => ask.type === type && ask.status === status)
+  const displayedAsks = asks.filter((ask) => ask.askType === type && ask.askStatus === status)
   const typeLabel = typeLabels[type]
   const statusLabel = statusLabels[status]
   const count = formatNumber(displayedAsks.length, { locale })
@@ -82,13 +82,13 @@ export function CommunityAsksView() {
             label: shared('filterType'),
             options: types.map((key) => ({ key, label: typeLabels[key] })),
             value: type,
-            onChange: (key) => setType(key as AskType),
+            onChange: (key) => setType(key as MyAskType),
           },
           {
             label: shared('filterStatus'),
             options: statuses.map((key) => ({ key, label: statusLabels[key] })),
             value: status,
-            onChange: (key) => setStatus(key as AskStatus),
+            onChange: (key) => setStatus(key as MyAskStatus),
           },
         ]}
       />
@@ -112,14 +112,14 @@ export function CommunityAsksView() {
               category={ask.category}
               title={ask.title}
               desc={ask.desc}
-              providerName={ask.detail.providerName}
+              providerName={ask.providerName}
               price={ask.price}
               detail={ask.detail}
               badgeVariant={ask.badgeVariant ?? 'blue'}
               expandAriaLabel={shared('expandAria')}
               infoRows={ask.infoRows}
               actions={ask.actions.map((action) => ({
-                label: actionLabels[action.key],
+                label: actionLabels[action.key as keyof typeof actionLabels],
                 variant: action.variant,
                 href: action.href,
               }))}
