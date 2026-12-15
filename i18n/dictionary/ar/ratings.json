@@ -1,0 +1,60 @@
+{
+  "exchangeRating": {
+    "back": "رجوع",
+    "titles": {
+      "provider": "تقييم المقدّم",
+      "recipient": "تقييم المتلقّي"
+    },
+    "sessions": "{count} جلسات",
+    "closedOn": "اتقفلت {date}",
+    "exchanges": {
+      "documentaryWorkshop": "ورشة تصوير وثائقي"
+    },
+    "rateLabels": {
+      "provider": "بتقيّم مقدّم الخدمة",
+      "recipient": "بتقيّم متلقّي الخدمة"
+    },
+    "counterparties": {
+      "workshopStudio": "استوديو الورشة",
+      "mishkatCulture": "مشكاة للثقافة"
+    },
+    "summary": "{value} {currency} · {hours} ساعة × {rate} · اتسلّمت على {milestones} مراحل",
+    "overallTitle": "تقييمك العام",
+    "overallSubtitle": "ختم واحد بيلخّص التجربة. ده كل المطلوب — والباقي اختياري بالكامل.",
+    "sealDescriptions": {
+      "elite": "فوق التوقّع — هكرّرها من غير تفكير",
+      "pro": "تمام — عملوا اللي اتفقنا عليه",
+      "basic": "فيه حاجات محتاجة تتظبط"
+    },
+    "breakdownTitle": "التفصيص",
+    "breakdownSubtitle": "لو فتحته، لازم تجاوب على الكل — تقييم نص ونص بيدّي صورة مغلوطة. تقدر تقفله في أي وقت وترجع للتقييم العام بس.",
+    "criteria": {
+      "deliverables": "التسليمات كما اتفقنا",
+      "quality": "جودة التسليمات وتلبية الحاجة",
+      "ethics": "التعامل والأخلاق المهنية",
+      "punctuality": "الالتزام بالمواعيد",
+      "communication": "التواصل ومشاركة المعلومات"
+    },
+    "toggleTitle": "تحب تفصّص؟",
+    "toggleBody": "لو عندك وقت، التفصيص بيدّي المؤسسة صورة أدق عن اللي اشتغل واللي لأ.",
+    "openBreakdown": "افتح التفصيص",
+    "closeBreakdown": "اقفل التفصيص",
+    "clearBreakdown": "اقفل التفصيص وامسح اللي اخترته",
+    "missingNote": "فاضل عليك <b>{count}</b> {count, plural, one {بند} other {بنود}}. يا تكمّلهم كلهم، يا تقفل التفصيص وتسيب التقييم العام بس.",
+    "promptsTitle": "تكتب حاجة؟",
+    "promptsSubtitle": "كله اختياري. اللي بتكتبه بيظهر على ملف الطرف التاني باسمك.",
+    "prompts": {
+      "gains": "إيه أهم مكسب من التعاون ده؟",
+      "advice": "حد هيشتغل معاهم يعرف إيه الأول؟",
+      "smooth": "إيه ٣ حاجات مشيت بسلاسة؟",
+      "challenges": "إيه أكبر ٣ تحديات؟",
+      "recommend": "تنصح الطرف التاني بإيه؟"
+    },
+    "optional": "اختياري",
+    "submit": "ابعت التقييم",
+    "notNow": "دلوقتي لأ",
+    "hintSelectOverall": "اختار ختم التقييم العام الأول.",
+    "hintCompleteBreakdown": "كمّل التفصيص أو اقفله.",
+    "submitted": "تم إرسال التقييم"
+  }
+}
