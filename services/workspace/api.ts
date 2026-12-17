@@ -6,6 +6,7 @@ import type {
   ManagementMembersResponse,
   ManagementOrganizationsResponse,
   OfficeResponse,
+  ShahamhamDetailsResponse,
   TeamResponse,
 } from './types'
 
@@ -26,6 +27,8 @@ export const workspaceApi = {
 
   getOffice: (kind: string) =>
     request<OfficeResponse>(`${VIEWS_PREFIX}/offices/${encodeURIComponent(kind)}`),
+
+  getShahamhamDetails: () => request<ShahamhamDetailsResponse>(`${VIEWS_PREFIX}/offices/shahamham`),
 
   getManagementOrganizations: (query?: QueryParams) =>
     request<ManagementOrganizationsResponse>(`${VIEWS_PREFIX}/management/organizations`, { query }),

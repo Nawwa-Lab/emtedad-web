@@ -26,7 +26,9 @@
     "hakima": {
       "label": "رصيد حكيمة",
       "notePrimary": "رمزًا للحوكمة",
-      "noteSecondary": "تناقص متوقّع لعدم المشاركة: {percent}"
+      "noteSecondary": "تناقص متوقّع لعدم المشاركة: {percent}",
+      "comingSoon": "قريبًا",
+      "comingSoonNote": "ميزة حكيمة قيد التطوير"
     },
     "cap": {
       "title": "سقف الخدمات لكل عضو",
@@ -42,24 +44,27 @@
     "back": "رجوع للمكتب",
     "title": "تفاصيل رصيد الشهمهم",
     "description": "{organization} · {period}",
-    "when": {
-      "yesterday": "إمبارح"
-    },
     "summary": {
       "current": "الرصيد الحالي",
       "lastMovement": "آخر حركة: تحويل {amount} شهمهم ل{organization} — {when}",
+      "noMovement": "مفيش حركات لسه",
       "earnedThisMonth": "كسب هذا الشهر",
       "earnedThisMonthNote": "من {count} تبادلات مكتملة على نملية وخلي خالص.",
+      "noEarningsYet": "مفيش كسب لسه الشهر ده.",
       "totalEarned": "إجمالي الكسب",
       "totalEarnedNote": "من انضمامكم في {period}."
     },
     "monthly": {
       "title": "الكسب شهريًّا",
-      "description": "إيه اللي كسبتوه كل شهر من التبادلات المكتملة — ده اللي بيتحسب في نشاطكم على الشبكة."
+      "description": "إيه اللي كسبتوه كل شهر من التبادلات المكتملة — ده اللي بيتحسب في نشاطكم على الشبكة.",
+      "emptyTitle": "مفيش بيانات كسب لسه",
+      "emptyDescription": "لما يبدأ الكسب، هتلاقي الرسم البياني الشهري هنا."
     },
     "decay": {
       "title": "التآكل",
       "description": "الشهمهم اللي يقعد سنة كاملة من غير ما يتصرف بيتآكل ٥٪ كل شهر — عشان الفائض يفضل يدور مش يتخزّن.",
+      "emptyTitle": "مفيش تآكل حاليًّا",
+      "emptyDescription": "لما يكون عندكم شهمهم معرّض للتآكل، هتلاقي التفاصيل هنا.",
       "rows": {
         "due": {
           "title": "مستحق هذا الشهر",
@@ -76,17 +81,24 @@
       },
       "tags": {
         "noDecay": "مفيش تآكل",
+        "hasDue": "مستحق",
         "inSevenMonths": "بعد ٧ شهور",
-        "sixPerMonth": "٦ شهمهم/شهر"
+        "inMonths": "بعد {count, plural, one {شهر} two {شهرين} few {{count} شهور} other {{count} شهر}}",
+        "sixPerMonth": "٦ شهمهم/شهر",
+        "ratePerMonth": "{rate} شهمهم/شهر"
       }
     },
     "activity": {
       "title": "الحد الأدنى للنشاط",
       "description": "عشان مؤسستكم تحتفظ بحقوق الحوكمة في حكيمة، لازم كل عضو فريق يقدّم <b>ساعة واحدة</b> من الخدمة على الأقل خلال الدورة.",
       "ofMembers": "من {total} أعضاء",
-      "remaining": "فاضل عضو واحد",
+      "remaining": "فاضل {count, plural, one {عضو واحد} two {عضوين} few {{count} أعضاء} other {{count} عضو}}",
       "presented": "{gender, select, f {قدّمت} other {قدّم}} {count, plural, two {ساعتين} few {{count} ساعات} other {{count} ساعة}}",
-      "notYet": "{gender, select, f {لسه ما قدّمتش} other {لسه ما قدّمش}}"
+      "notYet": "{gender, select, f {لسه ما قدّمتش} other {لسه ما قدّمش}}",
+      "hours": "{count, plural, two {ساعتين} few {{count} ساعات} other {{count} ساعة}}",
+      "notStarted": "لسه ما بدأ",
+      "emptyTitle": "مفيش نشاط لسه",
+      "emptyDescription": "لما أعضاء الفريق يبدأوا يقدّموا خدمات، هتلاقي تقدّمهم هنا."
     }
   },
   "maktabHakima": {

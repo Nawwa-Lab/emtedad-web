@@ -4,13 +4,13 @@
 
 ## Migration progress
 
-**Status: In progress** — `█████████████████░░░` **89% (96/108)**
+**Status: In progress** — `██████████████████░░` **92% (99/108)**
 
 | Work status                         | Rows |
 | ----------------------------------- | ---: |
-| Completed (`migrated` + `done`)     |   96 |
+| Completed (`migrated` + `done`)     |   99 |
 | Awaiting visual review (`existing`) |    0 |
-| Not started (`proposed`)            |   12 |
+| Not started (`proposed`)            |    9 |
 
 | Family          | Progress          | Complete | Review | Proposed | Total |
 | --------------- | ----------------- | -------: | -----: | -------: | ----: |
@@ -18,7 +18,7 @@
 | agreements      | `██████████` 100% |        2 |      0 |        0 |     2 |
 | alaesh          | `██████████` 100% |        4 |      0 |        0 |     4 |
 | announcements   | `█████░░░░░` 50%  |        1 |      0 |        1 |     2 |
-| balances        | `░░░░░░░░░░` 0%   |        0 |      0 |        3 |     3 |
+| balances        | `██████████` 100% |        3 |      0 |        0 |     3 |
 | communication   | `██████████` 100% |        4 |      0 |        0 |     4 |
 | dashboard shell | `██████████` 100% |        2 |      0 |        0 |     2 |
 | entry           | `██████████` 100% |        5 |      0 |        0 |     5 |
@@ -134,23 +134,23 @@ For one migration batch, read only the selected entries and their source HTML. C
 - **Reuse first:** `components/OrganizationOfferCarousel.tsx`, `components/StatusBadge.tsx`, `components/ui/*`
 - **Notes:** Public member API drives identity, bio, skills, and organization; service and review content remains typed mock data.
 
-**`designs/panel-11-maktab-balances.html`** — balances · ![proposed](https://img.shields.io/badge/proposed-yellow)
+**`designs/panel-11-maktab-balances.html`** — balances · ![migrated](https://img.shields.io/badge/migrated-green)
 
 - **Target:** `app/[lang]/(dashboard)/maktab/balances/page.tsx`
 - **Reuse first:** `components/MaktabOfficeNav.tsx`, `components/AnimatedNumber.tsx`, `components/ProgressMeter.tsx`, `components/RoleRouteGuard.tsx`
-- **Notes:** Not implemented: no balances page exists. Balance totals, credit and services meters, per-member caps, and the low-cap nudge need typed fixtures; balances await an API endpoint. `maktab.json` carries the copy.
+- **Notes:** API-integrated: fetches `workspaceApi.getOffice('organization')` and `workspaceApi.getTeam(orgId)` in parallel. Shahamham, credit, and services cards use real balance data; hakima card disabled pending endpoint. Member caps derived from team API. No `data.ts`.
 
-**`designs/panel-12-shahamham-balance-details.html`** — balances · ![proposed](https://img.shields.io/badge/proposed-yellow)
+**`designs/panel-12-shahamham-balance-details.html`** — balances · ![migrated](https://img.shields.io/badge/migrated-green)
 
 - **Target:** `app/[lang]/(dashboard)/maktab/balances/shahamham/page.tsx`
-- **Reuse first:** `components/AnimatedNumber.tsx`, `components/ProgressMeter.tsx`, `components/RoleRouteGuard.tsx`, `icons/wave.svg`, `icons/dna.svg`
-- **Notes:** Not implemented: no shahamham balance page exists. Balance summary, monthly earnings chart, decay rows, and the governance activity list need typed fixtures; the last-movement row awaits the ledger API.
+- **Reuse first:** `components/AnimatedNumber.tsx`, `components/ProgressMeter.tsx`, `components/RoleRouteGuard.tsx`, `components/ui/empty-state.tsx`, `icons/wave.svg`, `icons/dna.svg`
+- **Notes:** API-integrated: fetches `getOffice`, `getTeam`, and `getShahamhamDetails` in parallel. Summary strip, monthly chart, decay rows, and activity list all from API with `EmptyState` fallbacks. Backend endpoint `GET /views/offices/shahamham` added to identity service. `data.ts` retains only `lastMovementFixture` and `joinedAtFixture` (no ledger API yet).
 
-**`designs/panel-13-hakima-balance.html`** — balances · ![proposed](https://img.shields.io/badge/proposed-yellow)
+**`designs/panel-13-hakima-balance.html`** — balances · ![migrated](https://img.shields.io/badge/migrated-green)
 
 - **Target:** `app/[lang]/(dashboard)/maktab/balances/hakima/page.tsx`
 - **Reuse first:** `components/AnimatedNumber.tsx`, `components/ProgressMeter.tsx`, `components/RoleRouteGuard.tsx`
-- **Notes:** Not implemented: no hakima balance page exists. Point pools, share and decay figures, and the cycle history need typed fixtures; Hakima endpoints are not wired yet.
+- **Notes:** Implemented with typed fixture data (`data.ts`). Point pools, share/decay figures, and cycle history all render from fixtures. Hakima card on the balances overview is disabled pending a backend endpoint. The page itself is fully functional and navigable.
 
 **`designs/panel-14-favourites.html`** — account · ![proposed](https://img.shields.io/badge/proposed-yellow)
 

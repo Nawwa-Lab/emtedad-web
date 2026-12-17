@@ -83,6 +83,36 @@ export type OfficeSummary = {
 
 export type OfficeResponse = ScreenResponse<OfficeSummary>
 
+/* ---------- Shahamham Details ---------- */
+
+export type ShahamhamMonthlyEarning = {
+  month: string
+  earned: number
+}
+
+export type ShahamhamDecayDetails = {
+  dueAmount: number
+  firstDecayAmount: number
+  firstDecayMonths: number
+  closestDecayAmount: number
+  closestDecayRate: number
+}
+
+export type ShahamhamLastTransaction = {
+  amount: number
+  counterpartyName: string
+  date: string
+}
+
+export type ShahamhamDetailsData = {
+  monthly: ShahamhamMonthlyEarning[] | null
+  decay: ShahamhamDecayDetails | null
+  lastTransaction: ShahamhamLastTransaction | null
+  joinedAt: string | null
+}
+
+export type ShahamhamDetailsResponse = ScreenResponse<ShahamhamDetailsData>
+
 /* ---------- Management: Organizations ---------- */
 
 export type ManagedOrganizationBalance = Record<string, unknown> | null

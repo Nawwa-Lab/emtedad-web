@@ -26,7 +26,9 @@
     "hakima": {
       "label": "Hakima balance",
       "notePrimary": "Governance points",
-      "noteSecondary": "Expected decay for not taking part: {percent}"
+      "noteSecondary": "Expected decay for not taking part: {percent}",
+      "comingSoon": "Coming soon",
+      "comingSoonNote": "Hakima feature is under development"
     },
     "cap": {
       "title": "Services cap per member",
@@ -42,24 +44,27 @@
     "back": "Back to the office",
     "title": "Shahamham balance details",
     "description": "{organization} · {period}",
-    "when": {
-      "yesterday": "yesterday"
-    },
     "summary": {
       "current": "Current balance",
       "lastMovement": "Last movement: {amount} Shahamham transferred to {organization} — {when}",
+      "noMovement": "No movements yet",
       "earnedThisMonth": "Earned this month",
       "earnedThisMonthNote": "From {count} completed exchanges on Namliya and Khalli Khales.",
+      "noEarningsYet": "No earnings this month yet.",
       "totalEarned": "Total earned",
       "totalEarnedNote": "Since you joined in {period}."
     },
     "monthly": {
       "title": "Monthly earnings",
-      "description": "What you earned each month from completed exchanges — this is what counts towards your activity on the network."
+      "description": "What you earned each month from completed exchanges — this is what counts towards your activity on the network.",
+      "emptyTitle": "No earnings data yet",
+      "emptyDescription": "Once earnings start coming in, you'll see the monthly chart here."
     },
     "decay": {
       "title": "Decay",
       "description": "Shahamham that sits for a full year unused decays 5% every month — so the surplus keeps circulating instead of being stored.",
+      "emptyTitle": "No decay at the moment",
+      "emptyDescription": "When you have Shahamham subject to decay, the details will appear here.",
       "rows": {
         "due": {
           "title": "Due this month",
@@ -76,17 +81,24 @@
       },
       "tags": {
         "noDecay": "No decay",
+        "hasDue": "Due",
         "inSevenMonths": "In 7 months",
-        "sixPerMonth": "6 Shahamham/month"
+        "inMonths": "In {count, plural, one {{count} month} other {{count} months}}",
+        "sixPerMonth": "6 Shahamham/month",
+        "ratePerMonth": "{rate} Shahamham/month"
       }
     },
     "activity": {
       "title": "Minimum activity",
       "description": "For your organization to keep its governance rights on Hakima, every team member must provide <b>one hour</b> of service at least once per cycle.",
       "ofMembers": "of {total} members",
-      "remaining": "One member left",
+      "remaining": "{count, plural, one {One member left} other {{count} members left}}",
       "presented": "{gender, select, f {Provided} other {Provided}} {count, plural, one {{count} hour} other {{count} hours}}",
-      "notYet": "Not yet"
+      "notYet": "Not yet",
+      "hours": "{count, plural, one {{count} hour} other {{count} hours}}",
+      "notStarted": "Not started",
+      "emptyTitle": "No activity yet",
+      "emptyDescription": "Once team members start providing services, their progress will appear here."
     }
   },
   "maktabHakima": {

@@ -1,0 +1,25 @@
+import { workspaceServerApi } from '@/services/workspace/server'
+import { hakimaDetails } from './data'
+import HakimaView from './view'
+
+export default async function HakimaBalancePage() {
+  const officeRes = await workspaceServerApi.getOffice('organization').catch(() => null)
+  const organization = officeRes?.data?.organization?.name ?? ''
+
+  return (
+    <HakimaView
+      organization={organization}
+      period={hakimaDetails.period}
+      balance={hakimaDetails.balance}
+      sharePercent={hakimaDetails.sharePercent}
+      circulating={hakimaDetails.circulating}
+      maxSharePercent={hakimaDetails.maxSharePercent}
+      decayPercent={hakimaDetails.decayPercent}
+      maxDecayPercent={hakimaDetails.maxDecayPercent}
+      cycle={hakimaDetails.cycle}
+      cycleBonus={hakimaDetails.cycleBonus}
+      pools={hakimaDetails.pools}
+      cycles={hakimaDetails.cycles}
+    />
+  )
+}
