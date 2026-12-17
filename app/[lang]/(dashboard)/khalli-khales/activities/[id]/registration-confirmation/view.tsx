@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import { Link } from '@/i18n/navigation'
-import { useRouter } from '@/i18n/navigation'
 import HandIcon from '@/icons/hand.svg'
 import PlantIcon from '@/icons/plant.svg'
 import { formatNumber } from '@/lib/utils'
@@ -45,7 +44,6 @@ export function RegistrationConfirmationView({
 }) {
   const t = useTranslations('khalliKhalesRegistration')
   const locale = useLocale()
-  const router = useRouter()
   const [confirmed, setConfirmed] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 

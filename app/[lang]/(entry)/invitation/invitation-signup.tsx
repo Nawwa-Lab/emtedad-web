@@ -1,6 +1,8 @@
 'use client'
 
+import { AreasInput } from '@/components/AreasInput'
 import { Form } from '@/components/Form'
+import { UsernameField } from '@/components/UsernameField'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -26,7 +28,7 @@ import {
 } from '@/types/schemas'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
-import { useEffect, useMemo, useState, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 type ValidPreview = Extract<InvitationPreview, { valid: true }>
 type PreviewState =
@@ -141,56 +143,6 @@ function TermsField({
   )
 }
 
-function AreasInput({ value, onChange }: { value: string[]; onChange: (value: string[]) => void }) {
-  const t = useTranslations('inviteSignup')
-  const [draft, setDraft] = useState('')
-
-  const add = () => {
-    const area = draft.trim()
-    if (!area || value.includes(area)) return
-    onChange([...value, area])
-    setDraft('')
-  }
-
-  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key !== 'Enter') return
-    event.preventDefault()
-    add()
-  }
-
-  return (
-    <>
-      <Input
-        value={draft}
-        onChange={(event) => setDraft(event.target.value)}
-        onKeyDown={onKeyDown}
-        onBlur={add}
-        placeholder={t('areasPlaceholder')}
-      />
-      {value.length > 0 && (
-        <div className="mt-2.5 flex flex-wrap gap-2">
-          {value.map((area) => (
-            <span
-              key={area}
-              className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-gold px-3 py-1 text-sm font-bold"
-            >
-              {area}
-              <button
-                type="button"
-                onClick={() => onChange(value.filter((item) => item !== area))}
-                aria-label={t('removeArea', { area })}
-                className="cursor-pointer"
-              >
-                ×
-              </button>
-            </span>
-          ))}
-        </div>
-      )}
-    </>
-  )
-}
-
 function MemberForm({
   token,
   preview,
@@ -205,6 +157,10 @@ function MemberForm({
   const [submitError, setSubmitError] = useState<string>()
   const [submitting, setSubmitting] = useState(false)
   const names = splitInviteeName(preview.invitee.fullName)
+  const suggestedUsername = preview.invitee.email
+    .split('@')[0]
+    .toLowerCase()
+    .replace(/[^a-z0-9._]/g, '')
   const schema = useMemo(
     () =>
       createMemberInvitationSchema({
@@ -214,6 +170,7 @@ function MemberForm({
         passwordMax: t('passwordMax'),
         passwordMismatch: t('passwordMismatch'),
         consentRequired: t('consentRequired'),
+        usernameInvalid: t('usernameInvalid'),
       }),
     [t],
   )
@@ -227,6 +184,7 @@ function MemberForm({
         password: values.password,
         firstName: values.firstName,
         lastName: values.lastName,
+        username: values.username || undefined,
       })
       router.replace('/login')
     } catch (error) {
@@ -258,7 +216,13 @@ function MemberForm({
         </CardHeader>
         <Form<MemberInvitationValues>
           resolver={zodResolver(schema)}
-          defaultValues={{ ...names, password: '', confirmPassword: '', acceptTerms: false }}
+          defaultValues={{
+            ...names,
+            username: suggestedUsername,
+            password: '',
+            confirmPassword: '',
+            acceptTerms: false,
+          }}
           onSubmit={submit}
         >
           <CardContent>
@@ -285,6 +249,21 @@ function MemberForm({
               </Form.Control>
             </div>
             <LockedEmail email={preview.invitee.email} />
+            <Form.Control name="username" label="">
+              {(field) => (
+                <UsernameField
+                  value={field.value}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
+                  label={t('username')}
+                  placeholder={t('usernamePlaceholder')}
+                  hintText={t('usernameHint')}
+                  availableText={t('usernameAvailable')}
+                  takenText={t('usernameTaken')}
+                  inputId="member-username"
+                />
+              )}
+            </Form.Control>
             <Form.Control name="password" label={t('password')} labelFor="member-password">
               {(field, state) => (
                 <Input
@@ -366,6 +345,10 @@ function OrganizationForm({
   const t = useTranslations('inviteSignup')
   const [submitError, setSubmitError] = useState<string>()
   const names = splitInviteeName(preview.invitee.fullName)
+  const suggestedUsername = preview.invitee.email
+    .split('@')[0]
+    .toLowerCase()
+    .replace(/[^a-z0-9._]/g, '')
   const schema = useMemo(
     () =>
       createOrganizationInvitationSchema({
@@ -376,6 +359,7 @@ function OrganizationForm({
         passwordMismatch: t('passwordMismatch'),
         consentRequired: t('consentRequired'),
         legalNameMax: t('legalNameMax'),
+        usernameInvalid: t('usernameInvalid'),
       }),
     [t],
   )
@@ -398,9 +382,14 @@ function OrganizationForm({
       {
         id: 'account',
         title: t('accountStep'),
-        fields: ['firstName', 'lastName', 'password', 'confirmPassword', 'acceptTerms'] as Array<
-          keyof OrganizationInvitationValues
-        >,
+        fields: [
+          'firstName',
+          'lastName',
+          'username',
+          'password',
+          'confirmPassword',
+          'acceptTerms',
+        ] as Array<keyof OrganizationInvitationValues>,
       },
     ],
     [t],
@@ -414,6 +403,7 @@ function OrganizationForm({
         password: values.password,
         firstName: values.firstName,
         lastName: values.lastName,
+        username: values.username || undefined,
         legalName: values.legalName,
         mission: optional(values.mission),
         description: optional(values.description),
@@ -440,6 +430,7 @@ function OrganizationForm({
           steps={steps}
           defaultValues={{
             ...names,
+            username: suggestedUsername,
             password: '',
             confirmPassword: '',
             acceptTerms: false,
@@ -479,7 +470,14 @@ function OrganizationForm({
               </Form.Control>
               <h2 className="mb-4 mt-7 font-display text-xl">{t('areasSection')}</h2>
               <Form.Control name="areasOfWork" label={t('areas')}>
-                {(field) => <AreasInput value={field.value} onChange={field.onChange} />}
+                {(field) => (
+                  <AreasInput
+                    value={field.value}
+                    onChange={field.onChange}
+                    placeholder={t('areasPlaceholder')}
+                    removeLabel={(area) => t('removeArea', { area })}
+                  />
+                )}
               </Form.Control>
               <h2 className="mb-4 mt-7 font-display text-xl">{t('contactSection')}</h2>
               <div className="grid gap-x-4 sm:grid-cols-2">
@@ -550,6 +548,21 @@ function OrganizationForm({
                 </Form.Control>
               </div>
               <LockedEmail email={preview.invitee.email} />
+              <Form.Control name="username" label="">
+                {(field) => (
+                  <UsernameField
+                    value={field.value}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                    label={t('username')}
+                    placeholder={t('usernamePlaceholder')}
+                    hintText={t('usernameHint')}
+                    availableText={t('usernameAvailable')}
+                    takenText={t('usernameTaken')}
+                    inputId="org-username"
+                  />
+                )}
+              </Form.Control>
               <div className="grid gap-x-4 sm:grid-cols-2">
                 <Form.Control name="password" label={t('password')} labelFor="org-password">
                   {(field, state) => (

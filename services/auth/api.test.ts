@@ -1,7 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { authApi } from './api'
 
-afterEach(() => vi.unstubAllGlobals())
+const originalFetch = globalThis.fetch
+
+afterEach(() => {
+  globalThis.fetch = originalFetch
+})
 
 function jsonResponse(body: unknown) {
   return new Response(JSON.stringify(body), {
@@ -25,7 +29,7 @@ describe('invitation API', () => {
         ),
       ),
     )
-    vi.stubGlobal('fetch', fetch)
+    globalThis.fetch = fetch as unknown as typeof fetch
 
     await authApi.inviteTeamWorker({ name: 'Nour Ali', email: 'worker@example.org' })
     await authApi.inviteOrganization({
@@ -60,7 +64,7 @@ describe('invitation API', () => {
       void init
       return Promise.resolve(jsonResponse({ valid: false, reason: 'INVALID_OR_UNAVAILABLE' }))
     })
-    vi.stubGlobal('fetch', fetch)
+    globalThis.fetch = fetch as unknown as typeof fetch
 
     await authApi.previewInvitation('member', 'secret-token')
 
@@ -80,7 +84,7 @@ describe('invitation API', () => {
       void init
       return Promise.resolve(jsonResponse({ accountId: 'a', orgId: 'o' }))
     })
-    vi.stubGlobal('fetch', fetch)
+    globalThis.fetch = fetch as unknown as typeof fetch
 
     await authApi.acceptInvitation({
       token: 'secret-token',
@@ -109,7 +113,7 @@ describe('password reset API', () => {
       void init
       return Promise.resolve(jsonResponse({ valid: true, expiresAt: '2026-11-03T12:30:00.000Z' }))
     })
-    vi.stubGlobal('fetch', fetch)
+    globalThis.fetch = fetch as unknown as typeof fetch
 
     await authApi.previewResetPassword('secret-token')
 

@@ -13,6 +13,7 @@ const errors = {
   passwordMismatch: 'passwordMismatch',
   consentRequired: 'consentRequired',
   legalNameMax: 'legalNameMax',
+  usernameInvalid: 'usernameInvalid',
 }
 
 const account = {

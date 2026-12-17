@@ -1,4 +1,9 @@
 {
+  "managementNav": {
+    "label": "Management navigation",
+    "organizations": "Organizations",
+    "members": "Members"
+  },
   "management": {
     "organizations": {
       "title": "Organization management",
@@ -57,8 +62,21 @@
         "activate": "Activate account",
         "decision": "Arbitration decision"
       },
+      "emptyTitle": "No organizations here",
       "empty": "No organizations match this view.",
       "note": "Suspending an account stops publishing and voting, but <strong>does not cancel existing obligations</strong> — ongoing exchanges continue and open cases remain open.",
+      "resent": "Invitation resent.",
+      "withdrawn": "Invitation withdrawn.",
+      "suspendedSuccess": "Organization suspended.",
+      "reactivatedSuccess": "Organization reactivated.",
+      "error": "Something went wrong. Please try again.",
+      "dialogClose": "Close",
+      "suspendDialog": {
+        "title": "Suspend organization",
+        "description": "You are about to suspend {name}. Suspending stops publishing and voting but does not cancel existing obligations.",
+        "cancel": "Cancel",
+        "confirm": "Suspend organization"
+      },
       "mockFeedback": "Updated for this preview. Reloading restores the fixture data."
     },
     "members": {
@@ -97,7 +115,21 @@
         "activate": "Activate account",
         "decision": "Arbitration decision"
       },
+      "emptyTitle": "No members here",
       "empty": "No members match this view.",
+      "suspended": "Account suspended.",
+      "reactivated": "Account reactivated.",
+      "reactivateReason": "Account reactivated",
+      "error": "Something went wrong. Please try again.",
+      "dialogClose": "Close",
+      "suspendDialog": {
+        "title": "Suspend account",
+        "description": "You are about to suspend {name}'s account. Suspending stops publishing and requests but does not cancel existing obligations.",
+        "reasonLabel": "Reason for suspension",
+        "reasonPlaceholder": "Enter the reason for suspension…",
+        "cancel": "Cancel",
+        "confirm": "Suspend account"
+      },
       "note": "Suspending an individual stops requests, offers, mediation invitations, and arbitration invitations under their name — <strong>without affecting their organization account</strong>. Suspend the organization itself from <organizations>organization management</organizations>.",
       "supportNote": "Technical support reports and feedback are <strong>not managed here</strong> — find them in the <office>team office</office> inbox, assigned to their responsible person.",
       "mockFeedback": "Updated for this preview. Reloading restores the fixture data."

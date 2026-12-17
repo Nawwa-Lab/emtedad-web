@@ -23,6 +23,7 @@ export type {
   InviteOrganizationInput,
   IssuedInvitation,
   InviteTeamWorkerInput,
+  PendingInvitationItem,
   LoginInput,
   RegisterOrganizationInput,
   ResetPasswordInput,
