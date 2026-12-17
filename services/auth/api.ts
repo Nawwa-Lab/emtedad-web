@@ -1,21 +1,24 @@
 import { request } from '@/services/http'
 import type {
-  AuthMessage,
   AcceptInvitationInput,
+  AuthMessage,
+  ChangePasswordInput,
   ContextSwitchInput,
   ContextSwitchResult,
   CurrentUserProfile,
   ForgotPasswordInput,
-  InviteOrganizationInput,
-  IssuedInvitation,
-  InviteTeamWorkerInput,
   InvitationPreview,
   InvitationRegistrationResult,
   InvitationType,
+  InviteOrganizationInput,
+  InviteTeamWorkerInput,
+  IssuedInvitation,
   LoginInput,
+  PendingInvitationItem,
   RegisterOrganizationInput,
   ResetPasswordInput,
   ResetPasswordPreview,
+  UpdateProfileInput,
 } from './types'
 
 const ENDPOINT_PREFIX = '/api/v1/auth'
@@ -117,4 +120,28 @@ export const authApi = {
       method: 'PUT',
       body: data,
     }),
+  updateProfile: (data: UpdateProfileInput) =>
+    request<AuthMessage>('/api/v1/users/me', { method: 'PUT', body: data }),
+  uploadProfilePhoto: (file: File) => {
+    const form = new FormData()
+    form.append('file', file)
+    return request<{ profilePhotoUrl: string }>('/api/v1/users/me/photo', {
+      method: 'POST',
+      body: form,
+    })
+  },
+  changePassword: (data: ChangePasswordInput) =>
+    request<AuthMessage>('/api/v1/users/password/change', { method: 'POST', body: data }),
+  listTeamInvitations: () =>
+    request<{ items: PendingInvitationItem[] }>('/api/v1/invitations/team'),
+  withdrawTeamInvitation: (invitationId: string) =>
+    request<{ message: string }>(`/api/v1/invitations/team/${invitationId}`, { method: 'DELETE' }),
+  resendTeamInvitation: (invitationId: string) =>
+    request<IssuedInvitation>(`/api/v1/invitations/team/${invitationId}/resend`, {
+      method: 'POST',
+    }),
+  validateUsername: (username: string) =>
+    request<{ available: boolean; username: string }>(
+      `/api/v1/users/username/validate?username=${encodeURIComponent(username)}`,
+    ),
 }

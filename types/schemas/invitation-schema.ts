@@ -7,11 +7,17 @@ type AccountErrors = {
   passwordMax: string
   passwordMismatch: string
   consentRequired: string
+  usernameInvalid: string
 }
 
 const accountFields = (err: AccountErrors) => ({
   firstName: z.string().trim().min(1, err.required).max(100, err.nameMax),
   lastName: z.string().trim().min(1, err.required).max(100, err.nameMax),
+  username: z
+    .string()
+    .regex(/^[a-z][a-z0-9._]{1,28}[a-z0-9]$/, err.usernameInvalid)
+    .optional()
+    .or(z.literal('')),
   password: z.string().min(8, err.passwordMin).max(128, err.passwordMax),
   confirmPassword: z.string().min(1, err.required),
   acceptTerms: z.boolean().refine(Boolean, err.consentRequired),

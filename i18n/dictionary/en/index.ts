@@ -8,6 +8,7 @@ import global from './global.json'
 import hakima from './hakima.json'
 import khalliKhales from './khalli-khales.json'
 import landing from './landing.json'
+import maktab from './maktab.json'
 import management from './management.json'
 import namliya from './namliya.json'
 import profiles from './profiles.json'
@@ -20,6 +21,7 @@ import communication from './communication.json'
 const messages = {
   ...agreements,
   ...landing,
+  ...maktab,
   ...management,
   ...auth,
   ...etabat,

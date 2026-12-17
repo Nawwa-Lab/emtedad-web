@@ -4,6 +4,7 @@ import type { components } from '@/services/generated/openapi'
 export type CurrentUserProfile = {
   account: {
     uuid: string
+    username: string | null
     first: string | null
     last: string | null
     role: 'org_admin' | 'team_worker' | 'emtedad_admin' | 'community_member'
@@ -44,6 +45,7 @@ export type AcceptInvitationInput = {
   password: string
   firstName: string
   lastName: string
+  username?: string
 }
 
 export type RegisterOrganizationInput = {
@@ -51,6 +53,7 @@ export type RegisterOrganizationInput = {
   password: string
   firstName: string
   lastName: string
+  username?: string
   legalName: string
   mission?: string
   description?: string
@@ -76,6 +79,30 @@ export type IssuedInvitation = {
   invitationId: string
   email: string
   expiresAt: string
+}
+
+export type UpdateProfileInput = {
+  username?: string
+  firstName?: string
+  lastName?: string
+  headline?: string
+  bio?: string
+  skills?: string[]
+  areasOfExpertise?: string[]
+}
+
+export type ChangePasswordInput = {
+  currentPassword: string
+  newPassword: string
+}
+
+export type PendingInvitationItem = {
+  invitationId: string
+  email: string
+  name: string
+  status: 'pending' | 'expired'
+  expiresAt: string
+  createdAt: string
 }
 
 export type AuthMessage = { message: string }

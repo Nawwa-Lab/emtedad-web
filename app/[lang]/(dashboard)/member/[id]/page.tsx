@@ -11,8 +11,8 @@ import MessageIcon from '@/icons/message.svg'
 import { formatNumber } from '@/lib/utils/formatter'
 import { memberApi } from '@/services/members'
 import type { Offer } from '@/services/members/types'
-import { ChevronLeft } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
+import { EditProfileLink, MemberHandle } from './edit-profile-link'
 
 /** Convert an API Offer to the OrganizationListing shape consumed by OrganizationOfferCarousel. */
 function offerToListing(offer: Offer): OrganizationListing {
@@ -53,17 +53,9 @@ export default async function MemberProfilePage({ params }: PageProps<'/[lang]/m
 
   return (
     <div className="w-full pb-10">
-      {organization && (
-        <Link
-          href={`/organization/${organization.organizationId}`}
-          className="mb-4 inline-flex items-center gap-2.5 font-body text-[15.5px] font-bold hover:text-red"
-        >
-          <span className="grid size-11.5 place-items-center rounded-full border-[2.5px] border-ink bg-surface shadow-[3px_3px_0_#1A1714]">
-            <ChevronLeft className="size-5.5 rtl:rotate-180" strokeWidth={3.2} />
-          </span>
-          {t('back', { name: organization.legalName })}
-        </Link>
-      )}
+      <div className="mb-4 flex justify-end">
+        <EditProfileLink memberId={id} />
+      </div>
 
       <section className="flex flex-wrap items-start gap-[26px] rounded-panel border-3 border-ink bg-surface px-[30px] py-7 shadow-[7px_7px_0_#1A1714]">
         <Avatar
@@ -103,6 +95,8 @@ export default async function MemberProfilePage({ params }: PageProps<'/[lang]/m
               </Link>
             )}
           </div>
+          <MemberHandle memberId={id} />
+
           {member.headline && (
             <p className="mt-2 font-body text-sm font-semibold text-soft">{member.headline}</p>
           )}

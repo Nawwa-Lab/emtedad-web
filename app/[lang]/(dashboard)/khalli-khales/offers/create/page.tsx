@@ -27,7 +27,7 @@ import { cn } from 'cn'
 import { Check } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { type ReactNode, useState } from 'react'
+import { useState } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import { z } from 'zod'
 import { BackLink, PageHead } from '../../components'
@@ -35,7 +35,6 @@ import {
   durationUnits,
   monthlyCap,
   offerTypes,
-  rateOptions,
   type DurationUnit,
   type OfferType,
   type OfferTypeId,

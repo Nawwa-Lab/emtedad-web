@@ -1,3 +1,4 @@
+import { EditOrganizationLink } from '@/app/[lang]/(dashboard)/organization/[id]/edit-organization-link'
 import { Link } from '@/i18n/navigation'
 import OrgCover from '@/icons/org-cover.svg'
 import { formatNumber } from '@/lib/utils/formatter'
@@ -97,9 +98,12 @@ export async function OrganizationProfileHeader({ profile, section, sectionDescr
           <AvatarFallback className="text-5xl!">{organization.legalName.charAt(0)}</AvatarFallback>
         </Avatar>
         <div className="min-w-65 flex-1">
-          <h1 className="font-display text-[clamp(2.25rem,4.6vw,3.25rem)] leading-[1.15]">
-            {organization.legalName}
-          </h1>
+          <span className="flex justify-between">
+            <h1 className="font-display text-[clamp(2.25rem,4.6vw,3.25rem)] leading-[1.15]">
+              {organization.legalName}
+            </h1>
+            <EditOrganizationLink organizationId={organization.organizationId} />
+          </span>
           <p className="mt-2 max-w-160 font-body text-soft text-[17.5px] font-medium leading-8">
             {organization.description || t('defaults.description')}
           </p>

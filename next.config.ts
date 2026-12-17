@@ -9,11 +9,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: '/:lang/maktab',
-        destination: '/:lang/maktab/balances',
-        permanent: false,
-      },
-      {
         source: '/:lang/namliya',
         destination: '/:lang/namliya/service-offers',
         permanent: false,

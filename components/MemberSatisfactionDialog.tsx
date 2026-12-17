@@ -13,6 +13,7 @@ import {
 import { Link } from '@/i18n/navigation'
 import { formatNumber } from '@/lib/utils/formatter'
 import type { Badge, BadgeCounts, Satisfaction } from '@/services/members/types'
+import { cn } from 'cn'
 import { useLocale, useTranslations } from 'next-intl'
 
 const BADGE_ORDER: Badge[] = ['basic', 'pro', 'elite']
@@ -59,11 +60,19 @@ export function MemberSatisfactionDialog({
 
   return (
     <Dialog>
-      <DialogTrigger className="cursor-pointer">
+      <DialogTrigger
+        className={cn(satisfaction.overallIndex ? 'cursor-pointer' : 'cursor-not-allowed')}
+        disabled={!satisfaction.overallIndex}
+      >
         <StatusBadge
           rating={satisfaction.overallIndex}
           shape="pill"
-          className="gap-2.25 border-3 ps-2 pe-4.5 py-1.5 text-[20px] shadow-[3px_3px_0_#1A1714] transition-[transform,box-shadow] hover:translate-x-px hover:translate-y-px hover:shadow-[1px_1px_0_#1A1714] [&_img]:size-6.75"
+          className={cn(
+            'gap-2.25 border-3 ps-2 pe-4.5 py-1.5 text-[20px]',
+            satisfaction.overallIndex
+              ? 'shadow-[3px_3px_0_#1A1714] transition-[transform,box-shadow] hover:translate-x-px hover:translate-y-px hover:shadow-[1px_1px_0_#1A1714] [&_img]:size-6.75'
+              : 'opacity-50 shadow-none ',
+          )}
         />
       </DialogTrigger>
       <DialogContent

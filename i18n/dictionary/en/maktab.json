@@ -1,0 +1,723 @@
+{
+  "maktabNav": {
+    "label": "Office sections",
+    "balances": "Balances",
+    "favourites": "Saved",
+    "team": "Team management",
+    "notifications": "Notifications",
+    "messages": "Messages"
+  },
+  "maktabBalances": {
+    "title": "Office",
+    "description": "{organization} · {period}",
+    "shahamham": {
+      "label": "Shahamham balance",
+      "notePrimary": "This month: +{delta}",
+      "noteSecondary": "Decay this month: {decay}"
+    },
+    "credit": {
+      "label": "Available credit limit",
+      "note": "The limit is untouched — none of it has been used."
+    },
+    "services": {
+      "label": "Monthly services cap",
+      "note": "{per} Shahamham × {members} members — {remaining} left."
+    },
+    "hakima": {
+      "label": "Hakima balance",
+      "notePrimary": "Governance points",
+      "noteSecondary": "Expected decay for not taking part: {percent}"
+    },
+    "cap": {
+      "title": "Services cap per member",
+      "description": "Every member adds {per} Shahamham a month to the organization cap — it renews on the first of each month.",
+      "value": "{used} / {cap}"
+    },
+    "nudge": {
+      "title": "{name} is close to her monthly cap.",
+      "body": "She has only {remaining} Shahamham left — for a new request, spread it to another member or wait for the start of the month."
+    }
+  },
+  "maktabBalanceDetails": {
+    "back": "Back to the office",
+    "title": "Shahamham balance details",
+    "description": "{organization} · {period}",
+    "when": {
+      "yesterday": "yesterday"
+    },
+    "summary": {
+      "current": "Current balance",
+      "lastMovement": "Last movement: {amount} Shahamham transferred to {organization} — {when}",
+      "earnedThisMonth": "Earned this month",
+      "earnedThisMonthNote": "From {count} completed exchanges on Namliya and Khalli Khales.",
+      "totalEarned": "Total earned",
+      "totalEarnedNote": "Since you joined in {period}."
+    },
+    "monthly": {
+      "title": "Monthly earnings",
+      "description": "What you earned each month from completed exchanges — this is what counts towards your activity on the network."
+    },
+    "decay": {
+      "title": "Decay",
+      "description": "Shahamham that sits for a full year unused decays 5% every month — so the surplus keeps circulating instead of being stored.",
+      "rows": {
+        "due": {
+          "title": "Due this month",
+          "body": "No balance has passed a full year yet."
+        },
+        "first": {
+          "title": "First balance to enter decay",
+          "body": "Earned March 2025 — it completes a year in March 2027."
+        },
+        "closest": {
+          "title": "Nearest exposed amount",
+          "body": "If it stays unspent until March, 5% of it decays every month."
+        }
+      },
+      "tags": {
+        "noDecay": "No decay",
+        "inSevenMonths": "In 7 months",
+        "sixPerMonth": "6 Shahamham/month"
+      }
+    },
+    "activity": {
+      "title": "Minimum activity",
+      "description": "For your organization to keep its governance rights on Hakima, every team member must provide <b>one hour</b> of service at least once per cycle.",
+      "ofMembers": "of {total} members",
+      "remaining": "One member left",
+      "presented": "{gender, select, f {Provided} other {Provided}} {count, plural, one {{count} hour} other {{count} hours}}",
+      "notYet": "Not yet"
+    }
+  },
+  "maktabHakima": {
+    "back": "Back to the office",
+    "title": "Hakima balance details",
+    "subtitle": "Governance points",
+    "description": "{organization} · {subtitle}",
+    "percent": "%",
+    "summary": {
+      "balance": "Hakima balance",
+      "balanceNote": "Governance points — your voting weight",
+      "share": "Your share of the network",
+      "shareNote": "Out of {circulating} circulating points.<br></br>Maximum for any organization: {max}%.",
+      "decay": "Expected decay for not taking part",
+      "decayNote": "Due to partial participation in cycle {cycle}.<br></br>Maximum: {max}% per cycle."
+    },
+    "pools": {
+      "title": "Where the points come from",
+      "description": "Points are minted from three pools — each measures something different in your contribution to the network.",
+      "items": {
+        "contribution": {
+          "title": "Contribution pool",
+          "description": "The volume of exchanges you delivered — {share}% of minting"
+        },
+        "reach": {
+          "title": "Community reach pool",
+          "description": "How many people from the public you reached — {share}%"
+        },
+        "quality": {
+          "title": "Quality pool",
+          "description": "The satisfaction score of your exchanges — {share}%"
+        }
+      }
+    },
+    "cycles": {
+      "title": "Cycle participation history",
+      "description": "Full participation in a cycle keeps your points and earns you {bonus} Shahamham. Partial participation or absence reduces points by up to {max}%.",
+      "cycleLabel": "Cycle {cycle}",
+      "stateLabels": {
+        "running": "Running now",
+        "partial": "Partial participation",
+        "full": "Full participation"
+      },
+      "stateDetails": {
+        "running": "Voted on {voted} of {votes} proposals",
+        "partial": "Voted on {voted} of {votes} proposals",
+        "full": "All proposals",
+        "fullSurvey": "All proposals + the satisfaction survey"
+      },
+      "tags": {
+        "ongoing": "Ongoing",
+        "decayed": "Decay {percent}%",
+        "thirty": "+{amount} Shahamham",
+        "preserved": "Preserved"
+      }
+    }
+  },
+  "maktabFavourites": {
+    "title": "Saved",
+    "description": "{organization} · {count} saved items",
+    "filters": {
+      "all": "All",
+      "namliya": "Namliya",
+      "khalliKhales": "Khalli Khales",
+      "alaesh": "Alaesh Andak?"
+    },
+    "vat": "+ 14% VAT",
+    "open": "Open",
+    "remove": "Remove from saved",
+    "expandLabel": "Open the full details",
+    "closeLabel": "Close",
+    "savedBy": "Saved by {name}",
+    "savedByNames": {
+      "sara": "Sara",
+      "omar": "Omar",
+      "salma": "Salma",
+      "tarek": "Tarek"
+    },
+    "savedWhen": {
+      "twoDays": "two days ago",
+      "fourDays": "four days ago",
+      "lastWeek": "last week",
+      "twoWeeks": "two weeks ago",
+      "threeWeeks": "three weeks ago"
+    },
+    "metaNote": {
+      "openRequest": "Open request",
+      "booking": "Advance booking"
+    },
+    "deadline": "Before {date}",
+    "orgSectionTitle": "Providing organization",
+    "actions": {
+      "service": "Order the service",
+      "save": "Save for later",
+      "close": "Close",
+      "ask": "I can do it",
+      "question": "Send a question"
+    },
+    "items": {
+      "s1": {
+        "cardTitle": "Event video coverage and documentation",
+        "cardDescription": "Full coverage of your event from setup to the final shot — two cameras and clean sound from the stage and the audience.",
+        "category": "Production · Human service",
+        "body": "Full coverage of your event — from setup to the final shot: two cameras, clean sound from the stage and the audience, and detail shots that capture the mood of the night.",
+        "facts": [
+          { "k": "Value", "v": "35 Shahamham" },
+          { "k": "Availability", "v": "Open-ended" },
+          { "k": "Delivery", "v": "Within 48 hours" }
+        ],
+        "sectionTitle": "What you get",
+        "bullets": [
+          "Raw footage organised in folders",
+          "A 90-second highlight cut",
+          "A separate stage audio file"
+        ]
+      },
+      "s2": {
+        "cardTitle": "Cinema camera with two lenses",
+        "cardDescription": "A camera in excellent condition with two lenses, three batteries and a hard case, supervised by an operator from the team.",
+        "category": "Equipment · Material resource",
+        "body": "A camera in excellent condition with a 24–70 lens, a 50mm prime, three batteries, a dual charger and a hard case.",
+        "facts": [
+          { "k": "Value", "v": "30 Shahamham" },
+          { "k": "Availability", "v": "Up to 3 days" },
+          { "k": "Cash deposit", "v": "EGP 1,000" }
+        ],
+        "sectionTitle": "Terms of use",
+        "bullets": [
+          "Use under the supervision of our operator — 10 Shahamham",
+          "Return in the same condition",
+          "The joint inspection is documented in the chat"
+        ]
+      },
+      "s3": {
+        "cardTitle": "Podcast workshop for beginners",
+        "cardDescription": "A two-day workshop on recording and basic editing, with full hands-on practice inside the studio.",
+        "category": "Activity · Khalli Khales",
+        "body": "A two-day workshop on recording and basic editing. We start with the idea and the script, and finish with a recorded clip mixed in the studio.",
+        "facts": [
+          { "k": "Value", "v": "45 Shahamham" },
+          { "k": "Date", "v": "12 September" },
+          { "k": "Seats", "v": "6 left" }
+        ],
+        "sectionTitle": "Programme",
+        "bullets": [
+          "Day one: the idea, the script and the audio",
+          "Day two: recording, editing and publishing",
+          "Delivery: a clip with your voice ready for the platforms"
+        ]
+      },
+      "s4": {
+        "cardTitle": "Looking for a motion graphics designer",
+        "cardDescription": "Two short videos for an audio archiving awareness campaign, in a simple illustration style with a fast pace.",
+        "category": "Request · Alaesh Andak?",
+        "body": "Sawt w Soura are looking for a motion graphics designer for two short videos in an audio archiving awareness campaign, in a simple illustration style.",
+        "facts": [
+          { "k": "Offered value", "v": "40 Shahamham" },
+          { "k": "Due", "v": "Before 15 September" },
+          { "k": "Replies", "v": "3 so far" }
+        ],
+        "sectionTitle": "What is needed",
+        "bullets": [
+          "Two 45-second videos",
+          "A simple illustration style with no filming",
+          "Open project files delivered with the work"
+        ]
+      },
+      "s5": {
+        "cardTitle": "Event contracts and permits review",
+        "cardDescription": "A legal review of partnership contracts and venue permits, with a short recommendations memo within a week.",
+        "category": "Legal · Human service",
+        "body": "A legal review of partnership contracts and venue and event permits, with a short memo of risks and alternatives.",
+        "facts": [
+          { "k": "Value", "v": "60 Shahamham" },
+          { "k": "Duration", "v": "One week" },
+          { "k": "Availability", "v": "Until 30 September" }
+        ],
+        "sectionTitle": "What you get",
+        "bullets": [
+          "Written comments on every clause",
+          "A short recommendations memo",
+          "A one-hour Q&A session after delivery"
+        ]
+      },
+      "s6": {
+        "cardTitle": "Fully equipped recording studio",
+        "cardDescription": "An acoustically treated room with microphones and a mixer — available hourly or for a full day by advance booking.",
+        "category": "Spaces · Material resource",
+        "body": "An acoustically treated room with microphones, a mixer and monitor speakers — available hourly or for a full day.",
+        "facts": [
+          { "k": "Value", "v": "20 Shahamham" },
+          { "k": "Unit", "v": "Per hour" },
+          { "k": "Booking", "v": "Two days ahead" }
+        ],
+        "sectionTitle": "What the room has",
+        "bullets": [
+          "Four microphones and an 8-channel mixer",
+          "Monitor speakers and headphones",
+          "An operator from the team if you need one"
+        ]
+      }
+    }
+  },
+  "maktabTeam": {
+    "title": "Team management",
+    "description": "{organization} · {count} members",
+    "navLabel": "Team management sections",
+    "nav": {
+      "members": "Members",
+      "invite": "Invite a member +",
+      "admins": "Admins",
+      "assignments": "Assignments",
+      "drafts": "Service drafts"
+    },
+    "members": {
+      "mona": { "name": "Mona Ibrahim", "role": "Organization admin" },
+      "sara": { "name": "Sara Abdullah", "role": "Programme coordinator" },
+      "omar": { "name": "Omar El-Sayed", "role": "Visual designer" },
+      "salma": { "name": "Salma Fouad", "role": "Researcher" },
+      "tarek": { "name": "Tarek Mounir", "role": "Producer" }
+    },
+    "you": "You",
+    "roleChip": {
+      "admin": "Admin",
+      "member": "Team member"
+    },
+    "stats": {
+      "services": "Completed services",
+      "cap": "Monthly cap",
+      "capValue": "{used} / {limit}"
+    },
+    "actions": {
+      "profile": "Profile",
+      "assign": "Assign a task",
+      "more": "More options",
+      "less": "Less",
+      "activeAssignments": "Active assignments",
+      "promote": "Promote to admin",
+      "remove": "Remove from organization"
+    },
+    "notebox": {
+      "title": "Removing from the organization is not deleting the account.",
+      "body": "The member keeps their personal account, balance, seal and full history on the network — they just no longer publish under your organization or add to its cap."
+    },
+    "removeDialog": {
+      "title": "Are you sure you want to remove {name} from the organization?",
+      "body": "They leave the {organization} team and no longer publish under it or add to its monthly cap.",
+      "strong": "Their personal account, balance, seal and full history on the network stay exactly as they are.",
+      "confirm": "Yes, remove",
+      "cancel": "Cancel"
+    }
+  },
+  "maktabAdmins": {
+    "title": "Organization admins",
+    "description": "{organization} · {admins, plural, one {# admin} other {# admins}} out of {members} members",
+    "currentTitle": "Current admins",
+    "currentDescription": "An admin can publish on behalf of the organization, approve drafts and deliveries, transfer Shahamham and vote on Hakima.",
+    "you": "You",
+    "demote": "Move to team member",
+    "demoteDisabledTitle": "At least one admin must remain",
+    "promoteTitle": "Members who can be promoted",
+    "promoteDescription": "Promotion gives the member the same permissions as an admin — and it can be revoked at any time.",
+    "promote": "Promote to admin",
+    "adminSince": "{role} · since {date}",
+    "promotedAt": "{role} · promoted in {date}",
+    "memberMeta": "{role} · {count} completed services",
+    "note": {
+      "title": "At least one admin must remain.",
+      "body": "The last admin in the organization cannot demote herself — promote someone else first."
+    }
+  },
+  "maktabAssignments": {
+    "title": "Assignments",
+    "description": "{organization} · {count} active assignments",
+    "newAssignment": "Assign a task +",
+    "filters": {
+      "all": "All",
+      "assigned": "Assigned",
+      "awaiting": "Awaiting confirmation",
+      "inProgress": "In progress",
+      "done": "Done"
+    },
+    "relatedLabel": "Linked to",
+    "related": {
+      "withPlan": "with {organization} · {amount} Shahamham",
+      "withDeposit": "to {organization} · {deposit} EGP deposit"
+    },
+    "dueReturn": "{date} — return",
+    "facts": {
+      "assignee": "Assigned member",
+      "due": "Due",
+      "hours": "Hours split",
+      "hoursValue": "{done} of {total} hours"
+    },
+    "tags": {
+      "done": "Done — awaiting your approval",
+      "inProgress": "In progress",
+      "awaiting": "Awaiting member confirmation",
+      "assigned": "Assigned"
+    },
+    "awaiting": {
+      "body": "{name} marked the assignment complete. Approval transfers the Shahamham and closes the exchange.",
+      "approve": "Approve and transfer"
+    },
+    "actions": {
+      "deliveries": "Deliveries",
+      "viewDeliveries": "View deliveries",
+      "conversation": "Conversation",
+      "reassign": "Change assigned member",
+      "reminder": "Send a reminder",
+      "assignOther": "Assign someone else",
+      "cancel": "Cancel assignment",
+      "edit": "Edit assignment"
+    },
+    "items": {
+      "edit": {
+        "title": "Exchange coordination: intro video editing",
+        "relatedTitle": "Intro video editing"
+      },
+      "brand": {
+        "title": "Continue a running exchange: visual identity design",
+        "relatedTitle": "Visual identity design"
+      },
+      "camera": {
+        "title": "Resource supervision: cinema camera",
+        "relatedTitle": "Cinema camera loan"
+      },
+      "contracts": {
+        "title": "Exchange coordination: contracts and permits review",
+        "relatedTitle": "Event contracts and permits review"
+      }
+    },
+    "note": {
+      "title": "The member marks it done — only an admin approves, transfers and closes.",
+      "body": "Shahamham is only transferred once you approve, and if there is an open complaint the transfer is frozen until the case is closed."
+    },
+    "dialog": {
+      "title": "Assign a task",
+      "subtitle": "Pick the assignment type first — each type opens different fields.",
+      "types": {
+        "coordinate": {
+          "title": "Exchange coordination",
+          "body": "The member follows an exchange from start to finish and marks it complete."
+        },
+        "continue": {
+          "title": "Continue a running exchange",
+          "body": "The member picks up work someone else started, with hours split between them."
+        },
+        "resource": {
+          "title": "Resource supervision",
+          "body": "The member is responsible for delivering, receiving and checking the resource."
+        }
+      },
+      "fields": {
+        "exchange": "Linked exchange",
+        "exchangePlaceholder": "Search your running exchanges…",
+        "member": "Assigned member",
+        "memberPlaceholder": "Pick from the Mishkaa team",
+        "due": "Due date",
+        "duePlaceholder": "e.g. 30 August"
+      },
+      "submit": "Send the assignment",
+      "closeLabel": "Close"
+    },
+    "mockFeedback": "This change only shows in the preview."
+  },
+  "maktabWorker": {
+    "title": "Office",
+    "subtitle": "{name} · {org} team",
+    "tabsLabel": "Office sections",
+    "tabs": {
+      "balances": "Balances",
+      "messages": "My messages",
+      "notifications": "My notifications",
+      "reviews": "My reviews",
+      "favourites": "Favourites"
+    },
+    "bal": {
+      "personal": "My personal balance",
+      "personalNote": "Available to spend on Khali Khalis and Alaesh Andak",
+      "monthly": "Monthly allowance",
+      "monthlyNote": "Renews on the 1st of each month",
+      "remaining": "Remaining allowance",
+      "remainingNote": "Spent {spent} this month",
+      "reserved": "Pre-paid",
+      "reservedNote": "Reserved for two exchanges not yet complete",
+      "earnTitle": "Your work earns you too",
+      "earnBody": "For every shahamham your org earns from your work, you get 1 shahamham on Khali Khalis. This balance is personal — you spend it on yourself, and your org has no control over it."
+    },
+    "quick": {
+      "operations": "Operations",
+      "operationsDesc": "Offers and requests you're working on — from draft to 'done'",
+      "drafts": "My drafts",
+      "draftsDesc": "What you wrote and is still waiting for the admin's approval or rejection",
+      "myAsks": "My personal asks",
+      "myAsksDesc": "What you requested for yourself from your balance, not on behalf of the org"
+    },
+    "messages": {
+      "ownNote": "These are your personal messages — conversations you're a party to. The org's messages are visible to the admin in org messages."
+    },
+    "fav": {
+      "sharedNote": "Favourites are shared with the org team — anything you save is visible to your colleagues and admin, and is used as a recommendation for the org.",
+      "from": "From"
+    }
+  },
+  "maktabOperations": {
+    "title": "Operations",
+    "subtitle": "Everything you're working on for Mishkaa — from assignment to 'done'",
+    "back": "Back to office",
+    "sections": {
+      "off": "My offers",
+      "ask": "My requests"
+    },
+    "groups": {
+      "happening": "In progress",
+      "draft": "My drafts",
+      "done": "Done"
+    },
+    "assigned": "Assigned by admin",
+    "empty": "No operations in this filter.",
+    "note": "'Mark done' sends to the admin for review. The admin approves and transfers the shahamham — you just close your work."
+  },
+  "maktabDrafts": {
+    "title": "My drafts",
+    "subtitle": "What you wrote for Mishkaa — until the admin decides",
+    "back": "Back to office",
+    "filters": {
+      "all": "All",
+      "draft": "Draft",
+      "published": "Published",
+      "rejected": "Rejected"
+    },
+    "ownerNote": "An offer your org owns opens in owner view, not customer — so there's no 'request the offer' button. Instead you see: edit, unpublish, and incoming requests.",
+    "empty": "No drafts in this filter.",
+    "editNote": "You can edit or remove the draft as long as the admin hasn't decided. After publication, editing needs approval again."
+  },
+  "maktabMyAsks": {
+    "title": "My personal asks",
+    "subtitle": "What you requested for yourself from your balance — not on behalf of Mishkaa",
+    "back": "Back to office",
+    "filters": {
+      "all": "All",
+      "pending": "Pending?",
+      "happening": "In progress",
+      "done": "Done"
+    },
+    "personalNote": "These are requests from community members to team members — paid from your personal balance; the admin doesn't see or approve them. Your available balance is 68 shahamham.",
+    "from": "From",
+    "empty": "No requests in this filter."
+  },
+  "maktabPublic": {
+    "title": "Office",
+    "subtitle": "Your balance, messages, and reviews",
+    "memberSince": "Community member since March 2025 · Cairo",
+    "profileLink": "My public profile",
+    "portfolioLink": "Work portfolio",
+    "tabsLabel": "Office sections",
+    "tabs": {
+      "balances": "Balances",
+      "messages": "My messages",
+      "notifications": "My notifications",
+      "reviews": "My reviews",
+      "favourites": "Favourites"
+    },
+    "bal": {
+      "myBalance": "My balance",
+      "myBalanceNote": "Available to spend now",
+      "monthlyAllowance": "Monthly allowance",
+      "monthlyAllowanceNote": "Renews on the 1st of each month",
+      "remaining": "Remaining allowance",
+      "remainingNote": "Spent {spent} this month",
+      "prepaid": "Pre-paid",
+      "prepaidNote": "Reserved for a booking not yet complete",
+      "hakimaNote": "Community accounts don't participate in Hakima — governance is for member organizations. But you can endorse wishes in Shabeek Labeek, and organizations read that board when they plan."
+    },
+    "messages": {
+      "meshkah": {
+        "name": "Mishkaa for Culture",
+        "preview": "Hi Rana, the workshop is confirmed and we'll send you the link a day before",
+        "time": "3 hours ago"
+      },
+      "nadiaKamal": {
+        "name": "Nadia Kamal",
+        "preview": "We agreed on the proofreading, I'll send you the text today",
+        "time": "Yesterday"
+      }
+    },
+    "notifications": {
+      "bookingConfirmed": {
+        "title": "Booking confirmed",
+        "body": "\"Intro session on audio archiving\" — Thursday 9 October 6 PM, at Mishkaa for Culture.",
+        "time": "2 hours ago"
+      },
+      "wishReached34": {
+        "title": "Your wish reached 34 endorsements",
+        "body": "\"Mobile photography workshop for beginners\" — and Workshop Studio added it to their plan.",
+        "time": "Yesterday"
+      },
+      "allowanceRenewed": {
+        "title": "Your allowance renewed",
+        "body": "25 shahamham added to your balance for October.",
+        "time": "1 October"
+      }
+    },
+    "reviews": {
+      "providerSeal": "Provider satisfaction with my dealings",
+      "providerValue": "Thriving",
+      "receiverSeal": "Receiver satisfaction with my work",
+      "receiverValue": "Generous",
+      "review1": {
+        "org": "Dar Noon Publishing",
+        "text": "\"Rana delivered the translation two days early and the quality was high. Anyone working with her should send terminology lists early.\"",
+        "date": "29 September"
+      }
+    },
+    "favourites": {
+      "mobilePhotoWorkshop": {
+        "title": "Mobile photography workshop for beginners",
+        "tag": "Khali Khalis",
+        "meta": "From Workshop Studio · 14 October · 12 seats available"
+      },
+      "translatorRequest": {
+        "title": "Need an Arabic-English interpreter",
+        "tag": "Alaesh Andak?",
+        "meta": "From Dar Noon Publishing · 120 shahamham"
+      }
+    }
+  },
+  "maktabTeams": {
+    "title": "Team Office",
+    "subtitle": "Emtedad budget, network activity, and inbox",
+    "tabsLabel": "Team office tabs",
+    "tabs": {
+      "net": "Network overview",
+      "bud": "Budget",
+      "in": "Inbox",
+      "msg": "Messages"
+    },
+    "net": {
+      "humanHours": "hours · human services",
+      "humanHoursNote": "Total hours exchanged on Namliya and Khali Khalis",
+      "humanShahamham": "shahamham · human services",
+      "humanShahamhamNote": "Value exchanged for those hours",
+      "inKindHours": "hours · in-kind resources",
+      "inKindHoursNote": "Hours of equipment and space usage",
+      "inKindShahamham": "shahamham · in-kind resources",
+      "inKindShahamhamNote": "Value exchanged for those hours",
+      "impactTitle": "Network impact in numbers",
+      "impactDescription": "Hours and shahamham are separated on purpose: from them we derive the average hourly rate inside the network and compare it to the market rate to see how much the network actually saved.",
+      "avgHuman": "Average hour — human services",
+      "avgInKind": "Average hour — in-kind resources",
+      "avgSuffix": "shahamham / hour",
+      "calcLabel": "Market hourly rate (EGP)",
+      "calcResult": "{hours} hours exchanged × market rate",
+      "calcCurrency": "EGP",
+      "totalLine": "Total exchange volume <b>{shahamham} shahamham</b> over <b>{hours} hours</b> — overall average {avg} shahamham per hour."
+    },
+    "bud": {
+      "teamBalance": "Team available balance",
+      "teamBalanceNote": "Spends on Namliya and Khali Khalis like any member",
+      "annualAllocation": "Annual allocation",
+      "annualAllocationNote": "Spent {spent} so far",
+      "hakimaTokens": "Hakima tokens for team",
+      "hakimaTokensNote": "{percent}% of total {total} tokens",
+      "rewardsPool": "Rewards pool",
+      "rewardsPoolNote": "{percent}% of annual exchange volume",
+      "note": "The team participates in markets <b>like any member</b> with its budget — but it never acts as mediator or arbiter in disputes."
+    },
+    "in": {
+      "supportTitle": "Technical support reports",
+      "supportOwner": "Magdi",
+      "supportDescription": "Bugs and broken features. Separate from feedback because they have a different track and owner.",
+      "feedbackTitle": "Member feedback and notes",
+      "feedbackOwner": "Ammar",
+      "feedbackDescription": "Suggestions and opinions on the experience. Not bugs — this is input for protocol and product development.",
+      "allReports": "All reports",
+      "allFeedback": "All feedback",
+      "note": "The two inboxes are separate on purpose: <b>support reports</b> have a fix track and owner, while <b>feedback</b> is collected as input for governance and development. Neither appears in the members tab.",
+      "statusOpen": "Open",
+      "statusReviewing": "Under review",
+      "statusResolved": "Resolved",
+      "tickets": {
+        "st1": {
+          "title": "Cannot upload files in deliverables",
+          "org": "Beit El-Hekaya",
+          "time": "1 hour ago"
+        },
+        "st2": {
+          "title": "Hakima notifications not reaching email",
+          "org": "Karim Abdel-Latif",
+          "time": "Yesterday"
+        },
+        "st3": {
+          "title": "Remaining balance shows wrong after cancellation",
+          "org": "Sawt El-Madina Center",
+          "time": "3 October"
+        }
+      },
+      "feedback": {
+        "fb1": {
+          "quote": "\"Wish we could save a request draft and finish it later\"",
+          "org": "Dar Noon Publishing",
+          "time": "3 hours ago"
+        },
+        "fb2": {
+          "quote": "\"The 5% threshold is too high for small orgs\"",
+          "org": "El-Leila El-Kebira Troupe",
+          "time": "Yesterday"
+        },
+        "fb3": {
+          "quote": "\"Shabeek Labeek needs clearer categories\"",
+          "org": "Rana Fathi",
+          "time": "2 October"
+        }
+      }
+    },
+    "msg": {
+      "messages": {
+        "msg1": {
+          "name": "Beit El-Hekaya",
+          "initial": "B",
+          "preview": "Can we talk about hosting next month's network meetup?",
+          "time": "2 hours ago"
+        },
+        "msg2": {
+          "name": "Sawt El-Madina Center",
+          "initial": "S",
+          "preview": "We sent the required membership documents by email",
+          "time": "Yesterday"
+        }
+      }
+    }
+  }
+}

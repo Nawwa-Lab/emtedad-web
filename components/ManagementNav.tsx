@@ -1,0 +1,41 @@
+'use client'
+
+import { Link } from '@/i18n/navigation'
+import { cn } from 'cn'
+import { useTranslations } from 'next-intl'
+
+export type ManagementNavKey = 'organizations' | 'members'
+
+const items: Array<{ key: ManagementNavKey; href: string }> = [
+  { key: 'organizations', href: '/management/organizations' },
+  { key: 'members', href: '/management/members' },
+]
+
+const tabClass =
+  'inline-flex rounded-full border-[2.5px] border-ink bg-surface px-[22px] py-[11px] font-display text-[19px]/[1] text-ink no-underline shadow-[4px_4px_0] shadow-ink transition-[transform,box-shadow,background-color] duration-[120ms] hover:translate-x-px hover:translate-y-px hover:bg-gold hover:shadow-[2px_2px_0]'
+
+export function ManagementNav({
+  active,
+  className,
+}: {
+  active: ManagementNavKey
+  className?: string
+}) {
+  const t = useTranslations('managementNav')
+
+  return (
+    <nav aria-label={t('label')} className={cn('mt-5 mb-7 flex flex-wrap gap-2.5', className)}>
+      {items.map((item) =>
+        item.key === active ? (
+          <span key={item.key} aria-current="page" className={cn(tabClass, 'bg-red text-surface')}>
+            {t(item.key)}
+          </span>
+        ) : (
+          <Link key={item.key} href={item.href} className={tabClass}>
+            {t(item.key)}
+          </Link>
+        ),
+      )}
+    </nav>
+  )
+}

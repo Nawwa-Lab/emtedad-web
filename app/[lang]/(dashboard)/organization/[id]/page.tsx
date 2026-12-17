@@ -2,11 +2,11 @@ import { OrganizationOfferCarousel } from '@/components/OrganizationOfferCarouse
 import { OrganizationProfileHeader } from '@/components/OrganizationProfileHeader'
 import { OrganizationTeam } from '@/components/OrganizationTeam'
 import { EmptyState } from '@/components/ui/empty-state'
-import HandIcon from '@/icons/hand.svg'
 import BuildingIcon from '@/icons/building.svg'
+import HandIcon from '@/icons/hand.svg'
 import { formatNumber } from '@/lib/utils/formatter'
-import { organizationApi } from '@/services/organizations'
 import type { Organization, OrganizationOffer } from '@/services/organizations'
+import { organizationApi } from '@/services/organizations'
 import { getLocale, getTranslations } from 'next-intl/server'
 import type { Market, OrganizationListing } from './catalog-listings'
 

@@ -1,4 +1,3 @@
-import type { KhalliOfferDetail } from '@/services/khalli'
 import { khalliServerApi } from '@/services/khalli/server'
 import { EditOfferView } from './view'
 

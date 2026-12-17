@@ -50,6 +50,8 @@
     "expired": "انتهت",
     "withdraw": "اسحب",
     "resend": "ابعت تاني",
-    "mockFeedback": "التغيير ظاهر في المعاينة دي بس."
+    "withdrawSuccess": "تم سحب الدعوة.",
+    "resendSuccess": "تم إعادة إرسال الدعوة.",
+    "actionError": "حصل خطأ، حاول تاني."
   }
 }

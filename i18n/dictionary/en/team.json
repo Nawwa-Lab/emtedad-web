@@ -50,6 +50,8 @@
     "expired": "Expired",
     "withdraw": "Withdraw",
     "resend": "Send again",
-    "mockFeedback": "Updated for this preview only."
+    "withdrawSuccess": "Invitation withdrawn.",
+    "resendSuccess": "Invitation resent.",
+    "actionError": "Something went wrong, please try again."
   }
 }
