@@ -1,6 +1,7 @@
 'use client'
 
 import { calculateRequestValue } from '@/app/[lang]/(dashboard)/alaesh-andak/data'
+import { toAlaeshListingInput } from '@/app/[lang]/(dashboard)/alaesh-andak/listing'
 import { AlaeshHeader } from '@/components/AlaeshHeader'
 import { Form } from '@/components/Form'
 import { Button } from '@/components/ui/button'
@@ -13,6 +14,7 @@ import KeyIcon from '@/icons/key.svg'
 import TargetIcon from '@/icons/target.svg'
 import { Link, useRouter } from '@/i18n/navigation'
 import { formatNumber } from '@/lib/utils'
+import { alaeshApi } from '@/services/alaesh'
 import { AlaeshRequestFormValues, createAlaeshRequestSchema } from '@/types/schemas'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { cn } from 'cn'
@@ -21,12 +23,7 @@ import Image, { type StaticImageData } from 'next/image'
 import { useMemo } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 
-interface AlaeshRequestFormProps {
-  mode: 'create' | 'edit'
-  initialRequest?: Partial<AlaeshRequestFormValues>
-}
-
-export function AlaeshRequestForm({ mode, initialRequest }: AlaeshRequestFormProps) {
+export function AlaeshRequestForm() {
   const t = useTranslations('alaesh.create')
   const router = useRouter()
   const schema = useMemo(
@@ -39,14 +36,20 @@ export function AlaeshRequestForm({ mode, initialRequest }: AlaeshRequestFormPro
         categoryRequired: t('validation.categoryRequired'),
         marketRequired: t('validation.marketRequired'),
         timeframeRequired: t('validation.timeframeRequired'),
+        timeframeInvalid: t('validation.timeframeInvalid'),
         positiveNumber: t('validation.positiveNumber'),
       }),
     [t],
   )
 
-  const onSubmit = () => {
-    toast.add({ title: t(mode === 'create' ? 'published' : 'updated') })
-    router.push('/alaesh-andak/my-posts')
+  const onSubmit = async (values: AlaeshRequestFormValues) => {
+    try {
+      await alaeshApi.create(toAlaeshListingInput(values))
+      toast.add({ title: t('published') })
+      router.push('/alaesh-andak/my-posts')
+    } catch {
+      toast.add({ title: t('submitFailed'), type: 'error' })
+    }
   }
 
   return (
@@ -55,17 +58,17 @@ export function AlaeshRequestForm({ mode, initialRequest }: AlaeshRequestFormPro
       <Form<AlaeshRequestFormValues>
         resolver={zodResolver(schema)}
         defaultValues={{
-          kind: initialRequest?.kind ?? 'human',
-          title: initialRequest?.title ?? '',
-          description: initialRequest?.description ?? '',
-          category: initialRequest?.category ?? '',
-          market: initialRequest?.market ?? 'namliya',
-          timeframeMode: initialRequest?.timeframeMode ?? 'open',
-          timeframeFrom: initialRequest?.timeframeFrom ?? '',
-          timeframeTo: initialRequest?.timeframeTo ?? '',
-          hours: initialRequest?.hours ?? 8,
-          rate: initialRequest?.rate ?? 5,
-          resourceValue: initialRequest?.resourceValue ?? 20,
+          kind: 'human',
+          title: '',
+          description: '',
+          category: '',
+          market: 'namliya',
+          timeframeMode: 'open',
+          timeframeFrom: '',
+          timeframeTo: '',
+          hours: 8,
+          rate: 5,
+          resourceValue: 20,
         }}
         onSubmit={onSubmit}
       >
@@ -321,7 +324,7 @@ function AlaeshRequestFields() {
               {[1, 2, 3, 4].map((item) => (
                 <li
                   key={item}
-                  className="relative ps-5 font-body text-[14.5px]/[1.9] font-medium text-soft before:absolute before:top-2.5 before:start-0 before:size-2 before:rounded-full before:border-2 before:border-ink before:bg-gold"
+                  className="relative ps-5 font-body text-[14.5px]/[1.9] font-medium text-soft before:absolute before:top-2.5 before:inset-s-0 before:size-2 before:rounded-full before:border-2 before:border-ink before:bg-gold"
                 >
                   {t(`pricing.guide.${item}`)}
                 </li>
@@ -429,7 +432,7 @@ function ChoiceRow({
             className={cn(
               'relative size-6.5 rounded-lg border-[2.5px] border-ink bg-surface shadow-[2px_2px_0] shadow-ink group-hover:bg-paper',
               value === option &&
-                'bg-gold after:absolute after:inset-x-1.75 after:top-1 after:h-2.75 after:rotate-[-45deg] after:border-b-[3px] after:border-s-[3px] after:border-ink rtl:after:rotate-[45deg]',
+                'bg-gold after:absolute after:inset-x-1.75 after:top-1 after:h-2.75 after:rotate-45 after:border-b-[3px] after:border-s-[3px] after:border-ink rtl:after:rotate-45',
             )}
           />
           {getLabel(option)}

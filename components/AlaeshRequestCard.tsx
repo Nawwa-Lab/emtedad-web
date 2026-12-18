@@ -11,6 +11,7 @@ import {
 import { Link } from '@/i18n/navigation'
 import StarIcon from '@/icons/star.svg'
 import { formatNumber } from '@/lib/utils'
+import type { AlaeshResponder } from '@/services/alaesh'
 import type { Badge } from '@/services/members/types'
 import { cn } from 'cn'
 import { Maximize2 } from 'lucide-react'
@@ -23,48 +24,46 @@ export type AlaeshReplyStatus = 'open' | 'converted' | 'withdrawn'
 export type AlaeshRequestCardData = {
   id: string
   market: AlaeshMarket
-  provider: string
-  providerKind: 'organization' | 'member'
   badge?: Badge
   replies: number
   value: number
   taxPercent: number
   state: AlaeshReplyStatus
+  title: string
+  description: string
+  category: string
+  providerName: string
+  publishedLabel: string
+  timeframeLabel: string
+  timeframeShortLabel: string
+  conversationId?: string | null
 }
 
 type CardMode = 'browse' | 'mine'
-
-function getProviderName(
-  global: ReturnType<typeof useTranslations<'global'>>,
-  request: AlaeshRequestCardData,
-) {
-  return global(
-    request.providerKind === 'organization'
-      ? `organizations.${request.provider}`
-      : `members.${request.provider}`,
-  )
-}
 
 export function AlaeshRequestCard({
   request,
   mode,
   onExpand,
   onMockAction,
+  onWithdraw,
+  withdrawing = false,
 }: {
   request: AlaeshRequestCardData
   mode: CardMode
   onExpand: (request: AlaeshRequestCardData) => void
   onMockAction?: (action: string) => void
+  onWithdraw?: (request: AlaeshRequestCardData) => void
+  withdrawing?: boolean
 }) {
   const t = useTranslations('alaesh')
   const global = useTranslations('global')
   const locale = useLocale()
   const n = (value: number) => formatNumber(value, { locale })
-  const provider = getProviderName(global, request)
   const detailHref = `/alaesh-andak/request/${request.id}`
 
   return (
-    <article className="relative flex min-h-0 flex-col rounded-panel border-[3px] border-ink bg-surface p-6 shadow-[6px_6px_0] shadow-ink transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-1 hover:-rotate-[0.3deg] hover:shadow-[9px_11px_0] max-[520px]:p-5">
+    <article className="relative flex min-h-0 flex-col rounded-panel border-[3px] border-ink bg-surface p-6 shadow-[6px_6px_0] shadow-ink transition-[transform,box-shadow] hover:-translate-x-0.5 hover:-translate-y-1 hover:rotate-[0.3deg] hover:shadow-[9px_11px_0] max-[520px]:p-5">
       <button
         type="button"
         onClick={() => onExpand(request)}
@@ -75,22 +74,20 @@ export function AlaeshRequestCard({
       </button>
 
       <span className="mb-3.5 w-fit rounded-full border-[2.5px] border-ink bg-blue px-3.75 py-1.25 font-body text-[13px] font-bold text-surface">
-        {t(`requests.${request.id}.category`)}
+        {request.category}
       </span>
-      <h2 className="pe-11 font-display text-[28px]/[1.3] max-[520px]:text-2xl">
-        {t(`requests.${request.id}.title`)}
-      </h2>
+      <h2 className="pe-11 font-display text-[28px]/[1.3] max-[520px]:text-2xl">{request.title}</h2>
       <p className="mt-2.5 line-clamp-2 font-body text-base/[1.85] font-medium text-soft">
-        {t(`requests.${request.id}.description`)}
+        {request.description}
       </p>
 
       <div className="mt-auto flex flex-col gap-2.25 border-t-[2.5px] border-dashed border-ink/30 pt-4 font-body text-[14.5px] font-semibold text-soft">
         {mode === 'browse' ? (
           <span className="flex flex-wrap items-center gap-2">
             <span className="grid size-6.5 shrink-0 place-items-center rounded-full border-2 border-ink bg-paper font-display text-xs/[1] text-ink">
-              {provider.charAt(0)}
+              {request.providerName.charAt(0)}
             </span>
-            <strong className="font-extrabold text-ink">{provider}</strong>
+            <strong className="font-extrabold text-ink">{request.providerName}</strong>
             {request.badge && (
               <span className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-gold px-2.5 py-0.5 text-xs font-extrabold text-ink">
                 <Image src={StarIcon} alt="" className="size-4" />
@@ -99,11 +96,11 @@ export function AlaeshRequestCard({
             )}
           </span>
         ) : (
-          <span>{t(`requests.${request.id}.ownerPublished`)}</span>
+          <span>{request.publishedLabel}</span>
         )}
         {mode === 'browse' ? (
           <span>
-            {t(`requests.${request.id}.published`)} ·{' '}
+            {request.publishedLabel} ·{' '}
             <strong className="font-extrabold text-ink">
               {request.replies
                 ? t('card.replySummary', { count: n(request.replies) })
@@ -118,19 +115,15 @@ export function AlaeshRequestCard({
             )}
           >
             {request.state === 'converted'
-              ? t(`requests.${request.id}.converted`)
+              ? t('card.converted')
               : request.state === 'withdrawn'
-                ? t(`requests.${request.id}.withdrawn`)
+                ? t('card.withdrawn')
                 : request.replies
                   ? t('card.replySummary', { count: n(request.replies) })
                   : t('card.noReplies')}
           </span>
         )}
-        <span>
-          {mode === 'mine' && request.state !== 'open'
-            ? t(`requests.${request.id}.historyDetail`)
-            : t(`requests.${request.id}.timeframe`)}
-        </span>
+        <span>{request.timeframeLabel}</span>
       </div>
 
       <div className="mt-3.5 flex items-end border-t-[2.5px] border-dashed border-ink pt-3.75">
@@ -162,7 +155,7 @@ export function AlaeshRequestCard({
               size="sm"
               variant="outline"
               effect="flat"
-              onClick={() => onMockAction?.('exchange')}
+              onClick={() => onMockAction?.('/namliya/my-asks')}
             >
               {t('actions.viewExchange')}
             </Button>
@@ -170,7 +163,10 @@ export function AlaeshRequestCard({
               size="sm"
               variant="outline"
               effect="flat"
-              onClick={() => onMockAction?.('agreement')}
+              onClick={() =>
+                request.conversationId &&
+                onMockAction?.(`/maktab/messages/${request.conversationId}`)
+              }
             >
               {t('actions.viewAgreement')}
             </Button>
@@ -185,7 +181,7 @@ export function AlaeshRequestCard({
         ) : (
           <>
             {request.replies > 0 && (
-              <Button size="sm" onClick={() => onMockAction?.('replies')}>
+              <Button size="sm" onClick={() => onExpand(request)}>
                 {t('actions.viewReplies')}
               </Button>
             )}
@@ -209,7 +205,8 @@ export function AlaeshRequestCard({
               size="sm"
               variant="destructive"
               effect="flat"
-              onClick={() => onMockAction?.('withdraw')}
+              loading={withdrawing}
+              onClick={() => onWithdraw?.(request)}
             >
               {t('actions.withdraw')}
             </Button>
@@ -223,15 +220,27 @@ export function AlaeshRequestCard({
 export function AlaeshRequestDialog({
   request,
   mode,
+  responders = [],
+  respondersLoading = false,
+  selectedResponseId,
+  convertingId,
   onOpenChange,
   onPrimaryAction,
   onSecondaryAction,
+  onSelectResponse,
+  onChooseProvider,
 }: {
   request: AlaeshRequestCardData | null
   mode: CardMode
+  responders?: AlaeshResponder[]
+  respondersLoading?: boolean
+  selectedResponseId?: string | null
+  convertingId?: string | null
   onOpenChange: (open: boolean) => void
-  onPrimaryAction: () => void
+  onPrimaryAction?: () => void
   onSecondaryAction?: () => void
+  onSelectResponse?: (responseId: string) => void
+  onChooseProvider?: (responseId: string) => void
 }) {
   const t = useTranslations('alaesh')
   const global = useTranslations('global')
@@ -241,11 +250,8 @@ export function AlaeshRequestDialog({
 
   if (!request) return null
 
-  const provider = getProviderName(global, request)
-  const requirements = t.raw(`requests.${request.id}.requirements`) as string[]
-  const responders = t.raw('dialog.respondersList') as string[]
   const valueFact = [t('dialog.value'), `${n(request.value)} ${global('currency')}`]
-  const timeframeFact = [t('dialog.timeframe'), t(`requests.${request.id}.timeframeShort`)]
+  const timeframeFact = [t('dialog.timeframe'), request.timeframeShortLabel]
   const repliesFact = [
     t('dialog.replies'),
     mode === 'browse'
@@ -257,20 +263,22 @@ export function AlaeshRequestDialog({
       ? [valueFact, timeframeFact, repliesFact]
       : [valueFact, repliesFact, timeframeFact]
 
+  const selected = responders.find((response) => response.responseId === selectedResponseId)
+
   return (
     <Dialog open onOpenChange={onOpenChange}>
       <DialogContent closeLabel={dialog('close')} className="sm:w-[min(760px,94vw)]">
-        <span className="mb-3 w-fit rounded-full border-[2.5px] border-ink bg-blue px-[15px] py-1.25 font-body text-[13px] font-bold text-surface">
-          {t(`requests.${request.id}.category`)} · {t(`markets.${request.market}`)}
+        <span className="mb-3 w-fit rounded-full border-[2.5px] border-ink bg-blue px-3.75 py-1.25 font-body text-[13px] font-bold text-surface">
+          {request.category} · {t(`markets.${request.market}`)}
         </span>
-        <DialogTitle>{t(`requests.${request.id}.title`)}</DialogTitle>
+        <DialogTitle>{request.title}</DialogTitle>
         <DialogDescription>
           {mode === 'mine'
             ? t('dialog.ownerBody', {
                 count: n(request.replies),
                 market: t(`markets.${request.market}Short`),
               })
-            : t(`requests.${request.id}.dialogDescription`)}
+            : request.description}
         </DialogDescription>
 
         <div className="grid gap-3.5 min-[601px]:grid-cols-3">
@@ -290,29 +298,56 @@ export function AlaeshRequestDialog({
           ))}
         </div>
 
-        <section className="mt-6">
-          <h3 className="font-display text-[22px] text-red">
-            {mode === 'mine' ? t('dialog.responders') : t('dialog.requested')}
-          </h3>
-          <ul className="mt-2">
-            {(mode === 'mine' ? responders.slice(0, request.replies) : requirements).map((item) => (
-              <li
-                key={item}
-                className="relative mb-1.5 ps-5.5 font-body text-base/[1.95] font-medium text-soft before:absolute before:top-3 before:start-0.5 before:size-2.25 before:rounded-full before:border-2 before:border-ink before:bg-gold"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
+        {mode === 'mine' && (
+          <section className="mt-6">
+            <h3 className="font-display text-[22px] text-red">{t('dialog.responders')}</h3>
+            {respondersLoading ? (
+              <p className="mt-2 font-body text-base font-medium text-soft">
+                {t('myPosts.loadingReplies')}
+              </p>
+            ) : responders.length === 0 ? (
+              <p className="mt-2 font-body text-base font-medium text-soft">
+                {t('detail.responsesEmpty')}
+              </p>
+            ) : (
+              <ul className="mt-2">
+                {responders.map((response) => {
+                  const isSelected = response.responseId === selectedResponseId
+                  return (
+                    <li
+                      key={response.responseId}
+                      className="relative mb-1.5 ps-5.5 font-body text-base/[1.95] font-medium text-soft before:absolute before:top-3 before:inset-s-0.5 before:size-2.25 before:rounded-full before:border-2 before:border-ink before:bg-gold"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={isSelected}
+                        disabled={response.selected || request.state !== 'open'}
+                        onClick={() => onSelectResponse?.(response.responseId)}
+                        className={cn(
+                          'text-start disabled:cursor-default',
+                          isSelected && 'font-extrabold text-ink',
+                        )}
+                      >
+                        {response.author?.name ?? ''} — {response.message}
+                        {response.selected && ` · ${t('detail.selected')}`}
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+          </section>
+        )}
 
         <section className="mt-6">
           <h3 className="font-display text-[22px] text-red">{t('dialog.provider')}</h3>
           <div className="mt-2 flex items-center gap-3 rounded-card border-[2.5px] border-ink bg-paper px-4.5 py-3.5">
             <span className="grid size-12 place-items-center rounded-field border-[2.5px] border-ink bg-gold font-display text-xl shadow-[2px_2px_0] shadow-ink">
-              {provider.charAt(0)}
+              {request.providerName.charAt(0)}
             </span>
-            <strong className="flex-1 font-display text-[22px] font-normal">{provider}</strong>
+            <strong className="flex-1 font-display text-[22px] font-normal">
+              {request.providerName}
+            </strong>
             {request.badge && (
               <span className="inline-flex items-center gap-1 rounded-full border-[2.5px] border-ink bg-gold px-2.5 py-0.5 text-xs font-extrabold">
                 <Image src={StarIcon} alt="" className="size-4" />
@@ -324,7 +359,15 @@ export function AlaeshRequestDialog({
 
         <div className="mt-6 flex flex-wrap gap-3 border-t-[3px] border-dashed border-ink pt-5">
           {(mode === 'browse' || request.state === 'open') && (
-            <Button onClick={onPrimaryAction}>
+            <Button
+              loading={Boolean(convertingId)}
+              disabled={mode === 'mine' && (!selected || selected.selected)}
+              onClick={() =>
+                mode === 'mine'
+                  ? selected && onChooseProvider?.(selected.responseId)
+                  : onPrimaryAction?.()
+              }
+            >
               {mode === 'mine' ? t('actions.chooseProvider') : t('actions.iHave')}
             </Button>
           )}
