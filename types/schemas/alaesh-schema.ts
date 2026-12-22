@@ -8,6 +8,7 @@ export function createAlaeshRequestSchema(err: {
   categoryRequired: string
   marketRequired: string
   timeframeRequired: string
+  timeframeInvalid: string
   positiveNumber: string
 }) {
   return z
@@ -27,19 +28,13 @@ export function createAlaeshRequestSchema(err: {
     .superRefine((values, context) => {
       if (values.timeframeMode !== 'fixed') return
 
-      if (!values.timeframeFrom.trim()) {
-        context.addIssue({
-          code: 'custom',
-          path: ['timeframeFrom'],
-          message: err.timeframeRequired,
-        })
-      }
-      if (!values.timeframeTo.trim()) {
-        context.addIssue({
-          code: 'custom',
-          path: ['timeframeTo'],
-          message: err.timeframeRequired,
-        })
+      for (const field of ['timeframeFrom', 'timeframeTo'] as const) {
+        const value = values[field].trim()
+        if (!value) {
+          context.addIssue({ code: 'custom', path: [field], message: err.timeframeRequired })
+        } else if (Number.isNaN(new Date(value).getTime())) {
+          context.addIssue({ code: 'custom', path: [field], message: err.timeframeInvalid })
+        }
       }
     })
 }
