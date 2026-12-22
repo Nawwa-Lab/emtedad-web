@@ -27,7 +27,7 @@ export default function LoginPage() {
   const { user } = useUser()
 
   useEffect(() => {
-    if (user) router.push('/')
+    if (user) router.replace('/context-selection')
   }, [router, user])
 
   const schema = useMemo(

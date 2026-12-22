@@ -34,7 +34,7 @@ export default async function HumanServicesPage({
       />
       <section className="mt-8">
         {listings.length ? (
-          <OrganizationListings listings={listings} variant="human" />
+          <OrganizationListings listings={listings} variant="human" hideActionsForEntity={id} />
         ) : (
           <EmptyState
             icon={HandIcon}

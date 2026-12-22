@@ -1,7 +1,7 @@
 'use client'
 
 import type { OrganizationListing } from '@/app/[lang]/(dashboard)/organization/[id]/catalog-listings'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card'
 import {
   Dialog,
@@ -11,31 +11,89 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
+import { toast } from '@/components/ui/toast'
+import { useUser } from '@/contexts/UserContext'
+import { Link, useRouter } from '@/i18n/navigation'
 import ExpandIcon from '@/icons/expand.svg'
 import StarIcon from '@/icons/star.svg'
 import { formatNumber } from '@/lib/utils/formatter'
+import { khalliApi } from '@/services/khalli'
 import type { Badge } from '@/services/members/types'
+import { namlyaApi } from '@/services/namlya'
 import { cn } from 'cn'
-import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
+import Image from 'next/image'
+import { useState } from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar'
 
 export function OrganizationOfferCard({
   listing,
   showAction = true,
   showExpand = true,
-  inlineVat = false,
+  hideActionsForEntity,
+  showMeta = true,
 }: {
   listing: OrganizationListing
   showAction?: boolean
   showExpand?: boolean
-  inlineVat?: boolean
+  hideActionsForEntity?: string
+  showMeta?: boolean
 }) {
+  const { user } = useUser()
   const locale = useLocale()
   const t = useTranslations('organizationProfile')
   const global = useTranslations('global')
+  const router = useRouter()
+  const [deleting, setDeleting] = useState(false)
+  const [deleted, setDeleted] = useState(false)
   const resource = listing.kind === 'resource'
   const actionLabel = listing.kind === 'request' ? t('haveIt') : t('request')
+  const orgContextId = user?.activeContext === 'org' ? (user.org?.organizationId ?? null) : null
+  const personalContextId = user?.activeContext === 'community' ? user.uuid : null
+  const isCommunity = user?.role === 'community_member' || user?.activeContext === 'community'
+  const showFooter = showMeta && !isCommunity
+  const isOrgAdmin = user?.role === 'org_admin' || user?.role === 'emtedad_admin'
+  const canManageNamlya =
+    listing.market === 'namliya' &&
+    isOrgAdmin &&
+    !!orgContextId &&
+    orgContextId === listing.providerId
+  const canManageKhalli =
+    listing.market === 'khalli' &&
+    ((isOrgAdmin && !!orgContextId && orgContextId === listing.providerId) ||
+      (!!personalContextId && personalContextId === listing.providerId))
+  const canManage =
+    listing.kind !== 'request' && !!listing.id && (canManageNamlya || canManageKhalli)
+  const editHref = canManage
+    ? listing.market === 'khalli'
+      ? `/khalli-khales/offers/${listing.id}/edit`
+      : listing.kind === 'resource'
+        ? `/namliya/resource-offers/${listing.id}/edit`
+        : `/namliya/service-offers/${listing.id}/edit`
+    : null
+  if (
+    hideActionsForEntity &&
+    (user?.org?.organizationId === hideActionsForEntity || user?.uuid === hideActionsForEntity)
+  ) {
+    showAction = false
+  }
+  if (deleted) return null
+
+  const handleDelete = async () => {
+    if (!editHref || !listing.id) return
+    if (!window.confirm(t('deleteConfirm'))) return
+    setDeleting(true)
+    try {
+      if (listing.market === 'khalli') await khalliApi.unpublishOffer(listing.id)
+      else await namlyaApi.unpublish(listing.id)
+      setDeleted(true)
+      router.refresh()
+    } catch {
+      toast.add({ title: t('deleteError'), type: 'error' })
+    } finally {
+      setDeleting(false)
+    }
+  }
 
   return (
     <Dialog>
@@ -62,39 +120,58 @@ export function OrganizationOfferCard({
         <CardDescription className="mb-0 mt-2 line-clamp-2 text-base leading-[1.85]">
           {listing.description}
         </CardDescription>
-        <div className="mt-auto flex flex-wrap items-center gap-2 pt-4 font-body text-sm font-semibold text-soft">
-          <Avatar color="paper" size="sm" effect="flat">
-            <AvatarImage src={listing.ownerAvatarUrl} alt={listing.owner} />
-            <AvatarFallback>{listing.owner.charAt(0)}</AvatarFallback>
-          </Avatar>
-          <span>{listing.owner}</span>
-          <OfferRatingBadge badge={listing.badge} />
-        </div>
-        <CardContent className="mt-3 flex items-end justify-between gap-3 border-t-[2.5px] border-dashed border-ink px-0 pt-4">
+        {showFooter && (
+          <div className="mt-auto flex flex-wrap items-center gap-2 pt-4 font-body text-sm font-semibold text-soft">
+            <Avatar color="paper" size="sm" effect="flat">
+              <AvatarImage src={listing.ownerAvatarUrl} alt={listing.owner} />
+              <AvatarFallback>{listing.owner.charAt(0)}</AvatarFallback>
+            </Avatar>
+            <span>{listing.owner}</span>
+            <OfferRatingBadge badge={listing.badge} />
+          </div>
+        )}
+        <CardContent
+          className={cn(
+            'flex flex-col items-start justify-between gap-3 border-t-[2.5px] border-dashed border-ink px-0 pt-4',
+            showFooter ? 'mt-3' : 'mt-auto',
+          )}
+        >
           {listing.price != null && (
-            <div
-              className={
-                inlineVat ? 'flex flex-wrap items-baseline gap-1.25' : 'flex flex-col gap-1.25'
-              }
-            >
+            <div className="flex flex-wrap items-baseline gap-1.25">
               <span className="flex flex-row items-end gap-1">
                 <span className="font-display text-[34px] leading-none">
                   {formatNumber(listing.price, { locale })}
                 </span>
                 <small className="font-display text-[16px] text-red">{global('currency')}</small>
               </span>
-              <span
-                className={
-                  inlineVat
-                    ? 'font-body text-[18px] leading-[1.75] text-ink'
-                    : 'font-body text-soft text-[12.5px]/[1.6] font-semibold'
-                }
-              >
+              <span className="font-body text-soft text-[12.5px]/[1.6] font-semibold">
                 {t('vat')}
               </span>
             </div>
           )}
-          {showAction && <DialogTrigger render={<Button size="sm">{actionLabel}</Button>} />}
+          <div className="flex flex-wrap items-center gap-2">
+            {canManage && editHref && (
+              <Link
+                href={editHref}
+                className={buttonVariants({ variant: 'outline', size: 'sm', effect: 'flat' })}
+              >
+                {t('actionEdit')}
+              </Link>
+            )}
+            {canManage && editHref && (
+              <Button
+                size="sm"
+                variant="destructive"
+                effect="flat"
+                disabled={deleting}
+                loading={deleting}
+                onClick={handleDelete}
+              >
+                {t('actionDelete')}
+              </Button>
+            )}
+            {showAction && <DialogTrigger render={<Button size="sm">{actionLabel}</Button>} />}
+          </div>
         </CardContent>
       </Card>
 

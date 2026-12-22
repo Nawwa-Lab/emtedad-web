@@ -1,24 +1,17 @@
 {
   "exchangeRating": {
+    "loading": "Loading rating…",
+    "submitError": "Rating could not be sent. Try again.",
     "back": "Back",
     "titles": {
       "provider": "Rate the provider",
       "recipient": "Rate the recipient"
     },
-    "sessions": "{count} sessions",
     "closedOn": "closed {date}",
-    "exchanges": {
-      "documentaryWorkshop": "Documentary photography workshop"
-    },
     "rateLabels": {
       "provider": "You're rating the service provider",
       "recipient": "You're rating the service recipient"
     },
-    "counterparties": {
-      "workshopStudio": "Workshop Studio",
-      "mishkatCulture": "Mishkat for Culture"
-    },
-    "summary": "{value} {currency} · {hours} hours × {rate} · delivered in {milestones} milestones",
     "overallTitle": "Your overall rating",
     "overallSubtitle": "One seal sums up the experience. That's all that's required — the rest is entirely optional.",
     "sealDescriptions": {
@@ -29,10 +22,10 @@
     "breakdownTitle": "Breakdown",
     "breakdownSubtitle": "If you open it, you must answer everything — a half rating gives a misleading picture. You can close it anytime and go back to the overall rating only.",
     "criteria": {
-      "deliverables": "Deliverables as agreed",
+      "deliverables_completed": "Deliverables as agreed",
       "quality": "Deliverable quality and meeting the need",
-      "ethics": "Conduct and professional ethics",
-      "punctuality": "Sticking to deadlines",
+      "attitude": "Conduct and professional ethics",
+      "timeliness": "Sticking to deadlines",
       "communication": "Communication and sharing information"
     },
     "toggleTitle": "Want to break it down?",
@@ -55,6 +48,17 @@
     "notNow": "Not now",
     "hintSelectOverall": "Pick an overall seal first.",
     "hintCompleteBreakdown": "Complete the breakdown or close it.",
-    "submitted": "Rating sent"
+    "hintReviewShort": "Written feedback needs at least 10 characters, or leave it empty.",
+    "hintReviewLong": "Written feedback can't exceed 2000 characters.",
+    "submitted": "Rating sent",
+    "alreadyRated": {
+      "title": "You already rated this exchange",
+      "body": "A rating is final and can't be edited. Thanks for rating."
+    },
+    "unavailable": {
+      "title": "Rating isn't available yet",
+      "body": "Rating opens once the exchange is released, and only a party's manager can rate."
+    },
+    "backToExchange": "Back to the exchange"
   }
 }

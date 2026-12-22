@@ -79,7 +79,7 @@ function TeamInviteContent() {
         counts={{
           members: memberCount,
           admins: adminCount,
-          assignments: 0,
+          tasks: 0,
           drafts: 0,
         }}
       />

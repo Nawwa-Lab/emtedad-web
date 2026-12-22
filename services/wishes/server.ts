@@ -4,10 +4,14 @@ import { serverRequest } from '@/services/http/server'
 import { toWishCardDataWithOwner, type Wish, type WishFamily, type WishPage } from './types'
 const ENDPOINT_PREFIX = '/api/v1/wishes'
 export const wishServerApi = {
-  list: (family: WishFamily) => serverRequest<WishPage>(`${ENDPOINT_PREFIX}/${family}`),
-  mine: (family: WishFamily) => serverRequest<Wish[]>(`${ENDPOINT_PREFIX}/${family}/mine`),
+  list: (family: WishFamily) =>
+    serverRequest<WishPage>(`${ENDPOINT_PREFIX}/${family}`).then((r) => r.data.items),
+  mine: (family: WishFamily) =>
+    serverRequest<WishPage>(`${ENDPOINT_PREFIX}/${family}/mine`).then((r) => r.data.items),
   get: (family: WishFamily, id: string) =>
-    serverRequest<Wish>(`${ENDPOINT_PREFIX}/${family}/${encodeURIComponent(id)}`),
+    serverRequest<{ data: Wish }>(`${ENDPOINT_PREFIX}/${family}/${encodeURIComponent(id)}`).then(
+      (r) => r.data,
+    ),
 }
 
 export async function toCommunityWishCards(wishes: Wish[]) {

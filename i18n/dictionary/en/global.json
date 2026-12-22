@@ -1,5 +1,10 @@
 {
   "global": {
+    "pickDate": "Pick a date",
+    "pickTime": "Pick a time",
+    "fromTime": "From",
+    "toTime": "To",
+    "done": "Done",
     "currency": "Shahamham",
     "team": "Emtedad team",
     "loading": {
@@ -34,6 +39,18 @@
       "pro": "pro",
       "elite": "elite",
       "unrated": "unrated"
+    },
+    "exchangeStatuses": {
+      "pending": "Pending?",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "released": "Released",
+      "disputed": "Disputed",
+      "cancelled": "Cancelled"
+    },
+    "markets": {
+      "namlya": "Namliya",
+      "khalli_khales": "Khalli Khales"
     },
     "durationUnits": {
       "hours": "hours",

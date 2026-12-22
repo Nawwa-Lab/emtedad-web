@@ -1,5 +1,6 @@
 'use client'
 import { Link } from '@/i18n/navigation'
+import { officeHref } from '@/lib/utils/context'
 import { formatNumber } from '@/lib/utils/index'
 import { useLocale, useTranslations } from 'next-intl'
 import { useUser } from '@/contexts/UserContext'
@@ -7,12 +8,12 @@ import { useUser } from '@/contexts/UserContext'
 export function NotificationText({ notificationsCount }: { notificationsCount?: number }) {
   const tSidebar = useTranslations('sidebar')
   const locale = useLocale()
-  const { unreadNotificationsCount } = useUser()
+  const { user, unreadNotificationsCount } = useUser()
   const count = notificationsCount ?? unreadNotificationsCount
 
   return (
     <Link
-      href="/maktab/notifications"
+      href={officeHref('/maktab/notifications', user)}
       className="flex sm:hidden relative flex-1 items-center justify-between gap-2 rounded-2xl border border-line-soft bg-paper p-2.5"
       aria-label={tSidebar('notifications')}
     >

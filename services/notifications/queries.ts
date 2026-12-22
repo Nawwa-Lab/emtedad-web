@@ -1,19 +1,35 @@
 'use client'
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import {
+  type InfiniteData,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query'
 import { notificationApi } from './api'
-import type { AnnouncementInput } from './types'
+import type { AnnouncementInput, NotificationPage } from './types'
+
+const PAGE_SIZE = 10
 
 export const notificationKeys = {
   all: ['notifications'] as const,
-  list: () => [...notificationKeys.all, 'list'] as const,
-  count: (scope: string) => [...notificationKeys.all, 'count', scope] as const,
+  lists: () => [...notificationKeys.all, 'list'] as const,
+  list: (scope: string) => [...notificationKeys.lists(), scope] as const,
+  counts: () => [...notificationKeys.all, 'count'] as const,
+  count: (scope: string) => [...notificationKeys.counts(), scope] as const,
   announcements: () => [...notificationKeys.all, 'announcements'] as const,
   announcement: (id: string) => [...notificationKeys.all, 'announcement', id] as const,
 }
 
-export function useNotificationsQuery() {
-  return useQuery({ queryKey: notificationKeys.list(), queryFn: notificationApi.list })
+/** @param scope - Identifies the viewer and active context, since both decide what is visible. */
+export function useNotificationsQuery(scope: string) {
+  return useInfiniteQuery({
+    queryKey: notificationKeys.list(scope),
+    queryFn: ({ pageParam }) => notificationApi.list({ limit: PAGE_SIZE, cursor: pageParam }),
+    initialPageParam: null as string | null,
+    getNextPageParam: ({ data }) => (data.page?.hasMore ? data.page.nextCursor : null),
+  })
 }
 
 export function useUnreadCountQuery(scope: string, enabled = true) {
@@ -28,7 +44,26 @@ export function useMarkNotificationRead() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: notificationApi.markRead,
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: notificationKeys.all }),
+    onSuccess: (_result, id) => {
+      const readAt = new Date().toISOString()
+      queryClient.setQueriesData<InfiniteData<NotificationPage>>(
+        { queryKey: notificationKeys.lists() },
+        (current) =>
+          current && {
+            ...current,
+            pages: current.pages.map((page) => ({
+              ...page,
+              data: {
+                ...page.data,
+                items: page.data.items.map((item) =>
+                  item.notificationId === id ? { ...item, readAt } : item,
+                ),
+              },
+            })),
+          },
+      )
+      return queryClient.invalidateQueries({ queryKey: notificationKeys.counts() })
+    },
   })
 }
 

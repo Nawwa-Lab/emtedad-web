@@ -5,13 +5,13 @@ import { formatNumber } from '@/lib/utils'
 import { cn } from 'cn'
 import { useLocale, useTranslations } from 'next-intl'
 
-export type MaktabTeamNavKey = 'members' | 'invite' | 'admins' | 'assignments' | 'drafts'
+export type MaktabTeamNavKey = 'members' | 'invite' | 'admins' | 'tasks' | 'drafts'
 
 const items: Array<{ key: MaktabTeamNavKey; href: string }> = [
   { key: 'members', href: '/maktab/team' },
   { key: 'invite', href: '/maktab/team/invite' },
   { key: 'admins', href: '/maktab/team/admins' },
-  { key: 'assignments', href: '/maktab/team/assignments' },
+  { key: 'tasks', href: '/maktab/team/tasks' },
   { key: 'drafts', href: '/namliya/drafts' },
 ]
 

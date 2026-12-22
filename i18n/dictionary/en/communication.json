@@ -20,12 +20,23 @@
       "requestTitle": "A new request arrived for your offer",
       "requestBody": "A new request is waiting for your organization’s response.",
       "completedTitle": "An exchange was marked complete",
-      "completedBody": "Review the exchange and any remaining steps for your organization."
+      "completedBody": "Review the exchange and any remaining steps for your organization.",
+      "requestBodyPersonal": "A new request is waiting for your reply.",
+      "completedBodyPersonal": "Review the exchange and the steps you still need to take.",
+      "amendmentProposedTitle": "Agreement change proposed",
+      "amendmentProposedBody": "Someone proposed a change to the exchange agreement. Review the details.",
+      "amendmentDecidedTitle": "Agreement change decided",
+      "amendmentDecidedBody": "Review the exchange agreement to see the outcome.",
+      "defaultTitle": "New notification"
     },
     "emptyTitle": "No notifications yet",
     "emptyDescription": "Updates concerning your account or organization will appear here.",
     "loading": "Loading notifications…",
-    "error": "Notifications could not be loaded. Try again."
+    "error": "Notifications could not be loaded. Try again.",
+    "loadingMore": "Loading more…",
+    "errorTitle": "Notifications are unavailable right now",
+    "retry": "Try again",
+    "unread": "Unread"
   },
   "messages": {
     "title": "Messages",
@@ -102,7 +113,7 @@
       "initialValue": "Initial value",
       "assignedMember": "Assigned member",
       "agreement": "Agreement",
-      "agreementVersion": "Version 1",
+      "agreementVersion": "Version {version}",
       "agreementNotWritten": "Not written yet",
       "market": "Market",
       "namliya": "Namliya",
@@ -156,7 +167,18 @@
         "specialTerms": "Special terms",
         "supplierTerms": "Supplier terms",
         "cashDeposit": "Cash deposit",
-        "supervision": "Supervision"
+        "supervision": "Supervision",
+        "hours": "Hours",
+        "hourlyRate": "Hourly rate",
+        "startDate": "Start date",
+        "endDate": "End date",
+        "shahamhamValue": "Shahamham value",
+        "materialSupervisionHours": "Material supervision hours",
+        "materialSupervisionShahamham": "Material supervision Shahamham",
+        "conditions": "Conditions",
+        "materialConditions": "Material conditions",
+        "cashDepositEgp": "Cash deposit",
+        "hasExternalVat14Percent": "14% VAT"
       },
       "values": {
         "deliverables": "28-page designed workshop guide, print-ready with a digital version for screen reading.",
@@ -173,7 +195,25 @@
         "text": "This agreement is the active version — both parties confirmed it.",
         "bold": "Any amendment is sent to the other party and only takes effect when they accept it.",
         "editButton": "Edit agreement"
-      }
+      },
+      "missing": "These fields are required to finalize the agreement:"
+    },
+    "errors": {
+      "generic": "Something went wrong, please try again",
+      "RECIPIENT_INSUFFICIENT_FUNDS": "Insufficient Shahamham balance",
+      "PROVIDER_MONTHLY_CAP_EXCEEDED": "Provider reached the monthly cap",
+      "OFFER_CHANGED": "The offer has changed — please review it again",
+      "ORG_ADMIN_REQUIRED": "Only the org admin can do this",
+      "PENDING_AMENDMENT": "There's a pending amendment — wait for the response first",
+      "INVALID_TERMS": "The terms contain an error",
+      "AGREEMENT_LOCKED": "The agreement is locked",
+      "AGREEMENT_VERSION_CHANGED": "Agreement version changed — please reload",
+      "AMENDMENT_REVISION_CHANGED": "Amendment changed — please reload",
+      "AMENDMENT_ALREADY_PENDING": "An amendment is already pending",
+      "NO_CHANGES": "No changes — change at least one field",
+      "INCOMPLETE_DECISIONS": "You must accept or reject every field",
+      "LEDGER_UNAVAILABLE": "Balance service unavailable — try again later",
+      "fileTooLarge": "File exceeds 8 MB limit"
     },
     "amendments": {
       "title": "Halqa proposed two amendments to the agreement",
@@ -192,6 +232,14 @@
         "link1Size": "Link · Mishkah · Today"
       }
     },
+    "loading": "Loading conversations…",
+    "empty": "No conversations yet",
+    "emptyDescription": "Conversations with providers or recipients will appear here once an exchange starts.",
+    "noMessages": "No messages yet",
+    "noFiles": "No files yet",
+    "regarding": "Re: {subject} · {value} Shahamham",
+    "shahamham": "Shahamham",
+    "hours": "hours",
     "composer": {
       "placeholder": "Type your message…",
       "attach": "Attach file",
@@ -234,6 +282,14 @@
         "saveDraft": "Save draft",
         "cancel": "Cancel"
       }
+    },
+    "unavailableTitle": "This conversation is unavailable",
+    "unavailableDescription": "It may have been removed, or you aren't part of it.",
+    "noMessagesDescription": "Messages between you and the other party will appear here.",
+    "noFilesDescription": "Files sent in the conversation will appear here.",
+    "amendmentBar": {
+      "review": "Review amendment",
+      "edit": "Edit amendment"
     }
   },
   "announcements": {
@@ -334,7 +390,9 @@
       "titleLabel": "Meeting title",
       "titlePlaceholder": "Example: October meeting — on shared documentation",
       "dateLabel": "Date",
-      "datePlaceholder": "October 22 · 6:00 PM",
+      "datePlaceholder": "October 22",
+      "timeLabel": "Time",
+      "timePlaceholder": "6:00 PM",
       "placeLabel": "Place",
       "placePlaceholder": "Mishkah office — Dokki",
       "agendaLabel": "Agenda",
@@ -349,6 +407,7 @@
       "deferredTitle": "Your turn was deferred",
       "deferredBody": "The system invited <org>Workshop Studio</org> to host the October meeting, and your turn moved to the end of the 2025 order. There is no effect on your membership or your balance."
     },
-    "meetingHostEntry": "Open the hosting turn"
+    "meetingHostEntry": "Open the hosting turn",
+    "detailErrorDescription": "It may have been removed, or it wasn't sent to you."
   }
 }

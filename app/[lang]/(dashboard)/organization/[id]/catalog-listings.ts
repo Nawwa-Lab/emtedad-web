@@ -11,6 +11,8 @@ import type { Badge } from '@/services/members/types'
 export type Market = 'namliya' | 'khalli' | 'alaesh'
 
 export type OrganizationListing = {
+  id?: string
+  providerId?: string
   title: string
   category: string
   description: string
@@ -59,6 +61,8 @@ function offerToListing(
   const worker = offer.assignedWorker
   const rating = offer.assignedWorkerRating
   return {
+    id: offer.offerId,
+    providerId: organization.organizationId,
     title: offer.title,
     category: offer.tags[0]?.name ?? '',
     description: offer.description ?? '',

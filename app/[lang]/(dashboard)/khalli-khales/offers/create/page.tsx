@@ -4,6 +4,8 @@ import { CommunityRouteGuard } from '@/components/CommunityRouteGuard'
 import { Form } from '@/components/Form'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { DatePicker } from '@/components/ui/date-picker'
+import { TimeRangePicker, type TimeRange } from '@/components/ui/time-range-picker'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import {
@@ -116,6 +118,8 @@ function CommunityCreateOffer() {
           durationMode: 'fixed',
           duration: Number(values.amount) || undefined,
           durationUnit: values.unit,
+          startsAt: values.from || undefined,
+          endsAt: values.to || undefined,
         }),
         ...(values.availability === 'open' && { durationMode: 'open' }),
       }
@@ -358,11 +362,12 @@ function CommunityForm({ submitting }: { submitting: boolean }) {
                           className="mb-0"
                         >
                           {(fromField) => (
-                            <Input
+                            <DatePicker
                               id="service-from"
-                              placeholder={t('fromPlaceholder')}
-                              className={inputClassName}
-                              {...fromField}
+                              placeholder={global('pickDate')}
+                              value={(fromField.value as string) ?? ''}
+                              onChange={fromField.onChange}
+                              onBlur={fromField.onBlur}
                             />
                           )}
                         </Form.Control>
@@ -373,11 +378,12 @@ function CommunityForm({ submitting }: { submitting: boolean }) {
                           className="mb-0 mt-3"
                         >
                           {(toField) => (
-                            <Input
+                            <DatePicker
                               id="service-to"
-                              placeholder={t('toPlaceholder')}
-                              className={inputClassName}
-                              {...toField}
+                              placeholder={global('pickDate')}
+                              value={(toField.value as string) ?? ''}
+                              onChange={toField.onChange}
+                              onBlur={toField.onBlur}
                             />
                           )}
                         </Form.Control>
@@ -559,6 +565,10 @@ function OrgCreateOffer() {
   const [serviceHours, setServiceHours] = useState('4')
   const [serviceRate, setServiceRate] = useState(5)
   const [resourceValue, setResourceValue] = useState('')
+  const [from, setFrom] = useState('')
+  const [to, setTo] = useState('')
+  const [schedule, setSchedule] = useState<TimeRange>({})
+  const [deadline, setDeadline] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
   const selectedType = offerTypes.find((type: OfferType) => type.id === typeId) ?? offerTypes[0]
@@ -600,6 +610,15 @@ function OrgCreateOffer() {
         tags: category.trim() ? [category.trim()] : undefined,
         durationMode: availability,
         activitySubtype,
+        ...(availability === 'fixed' && {
+          startsAt: from || undefined,
+          endsAt: to || undefined,
+          ...(kind === 'act' && {
+            scheduleText:
+              schedule.from && schedule.to ? `${schedule.from} — ${schedule.to}` : undefined,
+            registrationDeadline: deadline || undefined,
+          }),
+        }),
       }
 
       if (pricing === 'paid') {
@@ -755,39 +774,50 @@ function OrgCreateOffer() {
                 </div>
 
                 {availability === 'fixed' && (
-                  <div className="grid grid-cols-1 gap-3.5 min-[621px]:grid-cols-2">
+                  <div
+                    className={cn(
+                      'grid grid-cols-1 gap-3.5',
+                      kind === 'act' && 'min-[621px]:grid-cols-2',
+                    )}
+                  >
                     <div>
                       <Field label={t('from')} htmlFor="offer-from" className="mb-0">
-                        <Input
+                        <DatePicker
                           id="offer-from"
-                          placeholder={t('fromPlaceholder')}
-                          className={inputClassName}
+                          placeholder={global('pickDate')}
+                          value={from}
+                          onChange={setFrom}
                         />
                       </Field>
                       <Field label={t('to')} htmlFor="offer-to" className="mb-0 mt-3">
-                        <Input
+                        <DatePicker
                           id="offer-to"
-                          placeholder={t('toPlaceholder')}
-                          className={inputClassName}
+                          placeholder={global('pickDate')}
+                          value={to}
+                          onChange={setTo}
                         />
                       </Field>
                     </div>
-                    <div>
-                      <Field label={t('hours')} htmlFor="offer-hours" className="mb-0">
-                        <Input
-                          id="offer-hours"
-                          placeholder={t('hoursPlaceholder')}
-                          className={inputClassName}
-                        />
-                      </Field>
-                      <Field label={t('deadline')} htmlFor="offer-deadline" className="mb-0 mt-3">
-                        <Input
-                          id="offer-deadline"
-                          placeholder={t('deadlinePlaceholder')}
-                          className={inputClassName}
-                        />
-                      </Field>
-                    </div>
+                    {kind === 'act' && (
+                      <div>
+                        <Field label={t('hours')} htmlFor="offer-hours" className="mb-0">
+                          <TimeRangePicker
+                            id="offer-hours"
+                            placeholder={global('pickTime')}
+                            value={schedule}
+                            onChange={setSchedule}
+                          />
+                        </Field>
+                        <Field label={t('deadline')} htmlFor="offer-deadline" className="mb-0 mt-3">
+                          <DatePicker
+                            id="offer-deadline"
+                            placeholder={global('pickDate')}
+                            value={deadline}
+                            onChange={setDeadline}
+                          />
+                        </Field>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

@@ -2,10 +2,10 @@
 import { Card, CardTitle } from '@/components/ui/card'
 import { Link, useRouter } from '@/i18n/navigation'
 import type { PostServiceFormValues } from '@/types/schemas/post-service-schema'
-import { useLocale, useTranslations } from 'next-intl'
-import { memberResponsible, limitInfo, type Locale } from './data'
+import { useTranslations } from 'next-intl'
 import { namlyaApi } from '@/services/namlya'
 import { useUser } from '@/contexts/UserContext'
+import { useTeamMembers } from '@/hooks/useTeamMembers'
 import { ChevronLeft } from 'lucide-react'
 import KeyIcon from '@/icons/key.svg'
 import Image from 'next/image'
@@ -14,10 +14,10 @@ import { ServiceOfferForm, toCreateOfferPayloadFromForm } from '../service-offer
 
 export default function PostServicePage() {
   const t = useTranslations('postServiceNamliya')
-  const locale = useLocale() as Locale
   const router = useRouter()
   const { user } = useUser()
   const isWorker = user?.role === 'team_worker'
+  const { members } = useTeamMembers()
 
   const defaultValues: PostServiceFormValues = {
     title: '',
@@ -32,7 +32,7 @@ export default function PostServicePage() {
     durationUnit: 'Hours',
     from: '',
     to: '',
-    member: memberResponsible[0].value,
+    member: members[0]?.value ?? '',
   }
 
   const onSubmit = async (data: PostServiceFormValues) => {
@@ -91,7 +91,7 @@ export default function PostServicePage() {
             </div>
             <Progress value={65} className="mt-3.5" />
             <p className="font-medium font-body text-[14.5px] text-soft leading-[1.85] mt-3">
-              {limitInfo[locale]}
+              {t('limitInfoText')}
             </p>
           </Card>
           <Card className="bg-gold py-5 px-6 mt-5.5 flex items-center gap-4">

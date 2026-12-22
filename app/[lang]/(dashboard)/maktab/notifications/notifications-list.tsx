@@ -2,9 +2,8 @@
 
 import { EmptyState } from '@/components/ui/empty-state'
 import { useUser } from '@/contexts/UserContext'
+import { useNotificationContent } from '@/hooks/useNotificationContent'
 import { useRouter } from '@/i18n/navigation'
-import BalanceIcon from '@/icons/balance.svg'
-import CirclesIcon from '@/icons/circles.svg'
 import LanternIcon from '@/icons/lantern.svg'
 import {
   notificationApi,
@@ -43,6 +42,7 @@ export function NotificationsList({ initialItems }: { initialItems: Notification
   const router = useRouter()
   const { user } = useUser()
   const [items, setItems] = useState(initialItems)
+  const copy = useNotificationContent()
 
   const groups = useMemo(
     () =>
@@ -56,7 +56,7 @@ export function NotificationsList({ initialItems }: { initialItems: Notification
   )
 
   const open = async (item: NotificationItem) => {
-    const target = notificationTarget(item, user?.role)
+    const target = notificationTarget(item, user)
     try {
       if (!item.readAt) {
         await notificationApi.markRead(item.notificationId)
@@ -71,16 +71,6 @@ export function NotificationsList({ initialItems }: { initialItems: Notification
     } finally {
       if (target) router.push(target)
     }
-  }
-
-  const copy = (item: NotificationItem) => {
-    if (item.type === 'announcement') {
-      return { title: item.title ?? '', body: item.body ?? '', icon: LanternIcon }
-    }
-    if (item.type === 'exchange.request.created') {
-      return { title: t('types.requestTitle'), body: t('types.requestBody'), icon: CirclesIcon }
-    }
-    return { title: t('types.completedTitle'), body: t('types.completedBody'), icon: BalanceIcon }
   }
 
   if (!items.length) {

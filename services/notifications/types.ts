@@ -1,18 +1,43 @@
+export type NotificationType =
+  | 'announcement'
+  | 'exchange.request.created'
+  | 'exchange.completed'
+  | 'agreement.amendment.proposed'
+  | 'agreement.amendment.decided'
+  | 'agreement.amendment.edited'
+  | 'agreement.amendment.withdrawn'
+
+export type NotificationReferences = {
+  requestId?: string
+  exchangeId?: string
+  conversationId?: string
+  offerId?: string
+  marketplaceType?: string
+  providerType?: string
+  agreementId?: string
+  version?: number
+  amendmentId?: string
+  announcementId?: string
+}
+
 export type NotificationItem = {
   notificationId: string
-  type: 'announcement' | 'exchange.request.created' | 'exchange.completed'
+  type: NotificationType
   title: string | null
   body: string | null
-  data: Record<string, unknown>
+  references: NotificationReferences
   actionUrl: string | null
   createdAt: string
   readAt: string | null
 }
 
 export type NotificationPage = {
-  items: NotificationItem[]
-  total: number
-  unreadCount: number
+  data: {
+    items: NotificationItem[]
+    page?: { nextCursor: string | null; hasMore: boolean }
+    unreadCount?: number
+  }
+  unavailable?: Record<string, string>
 }
 
 export type AnnouncementAudience = 'organizations' | 'team_members' | 'public'

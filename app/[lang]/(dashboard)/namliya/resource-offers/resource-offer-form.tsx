@@ -3,6 +3,7 @@ import { Form } from '@/components/Form'
 import { ImageDropzone, type AttachedImage } from '@/components/ImageDropzone'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
+import { DatePicker } from '@/components/ui/date-picker'
 import { Input } from '@/components/ui/input'
 import {
   Select,
@@ -29,13 +30,15 @@ import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { memberResponsible, rateOptions } from './create/data'
+import { rateOptions } from './create/data'
+import { useTeamMembers, type MemberOption } from '@/hooks/useTeamMembers'
 
 const toEnglishDigits = (s: string) => s.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
 
 function DurationSection() {
   const { watch, setValue } = useFormContext<PostResourceFormValues>()
   const t = useTranslations('postResourceNamliya')
+  const tGlobal = useTranslations('global')
   const duration = watch('duration')
   const durationUnit = watch('durationUnit') ?? 'days'
 
@@ -97,12 +100,13 @@ function DurationSection() {
               className="mb-3"
             >
               {(field, fieldState) => (
-                <Input
+                <DatePicker
                   id="resource-from"
-                  placeholder={t('availableFromPlaceholder')}
+                  placeholder={tGlobal('pickDate')}
                   aria-invalid={fieldState.invalid}
-                  {...field}
                   value={(field.value as string) ?? ''}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
                 />
               )}
             </Form.Control>
@@ -113,12 +117,13 @@ function DurationSection() {
               labelFor="resource-to"
             >
               {(field, fieldState) => (
-                <Input
+                <DatePicker
                   id="resource-to"
-                  placeholder={t('untilPlaceholder')}
+                  placeholder={tGlobal('pickDate')}
                   aria-invalid={fieldState.invalid}
-                  {...field}
                   value={(field.value as string) ?? ''}
+                  onChange={field.onChange}
+                  onBlur={field.onBlur}
                 />
               )}
             </Form.Control>
@@ -213,7 +218,13 @@ function PricingSection() {
   )
 }
 
-function GuaranteesSection({ submitLabel }: { submitLabel: string }) {
+function GuaranteesSection({
+  submitLabel,
+  memberResponsible,
+}: {
+  submitLabel: string
+  memberResponsible: MemberOption[]
+}) {
   const { watch, setValue } = useFormContext<PostResourceFormValues>()
   const t = useTranslations('postResourceNamliya')
   const locale = useLocale()
@@ -325,7 +336,7 @@ function GuaranteesSection({ submitLabel }: { submitLabel: string }) {
                 onValueChange={field.onChange}
               >
                 <SelectTrigger id="resource-supervisor" aria-invalid={fieldState.invalid}>
-                  <SelectValue placeholder={memberResponsible[0]?.value} />
+                  <SelectValue placeholder={memberResponsible[0]?.label ?? t('supervisor')} />
                 </SelectTrigger>
                 <SelectContent side="bottom" sideOffset={0} alignItemWithTrigger={false}>
                   <SelectGroup>
@@ -503,6 +514,7 @@ export function ResourceOfferForm({
   isEdit = false,
 }: ResourceOfferFormProps) {
   const t = useTranslations('postResourceNamliya')
+  const { members: memberResponsible } = useTeamMembers()
 
   const schema = useMemo(() => {
     const base = createPostResourceSchema({
@@ -521,6 +533,7 @@ export function ResourceOfferForm({
       supervisorPriceRequired: t('validation.supervisorPriceRequired'),
       supervisorPricePositive: t('validation.supervisorPricePositive'),
       specificDurationRequired: t('validation.specificDurationRequired'),
+      durationRangeInvalid: t('validation.durationRangeInvalid'),
     })
     if (!isEdit) return base
     // In edit mode, existing offers may have no images, empty description, or
@@ -641,7 +654,10 @@ export function ResourceOfferForm({
             <PricingSection />
           </Card>
 
-          <GuaranteesSection submitLabel={submitLabel ?? t('post')} />
+          <GuaranteesSection
+            submitLabel={submitLabel ?? t('post')}
+            memberResponsible={memberResponsible}
+          />
         </div>
 
         <CostSummaryAside />

@@ -4,11 +4,11 @@ import { Link } from '@/i18n/navigation'
 import { cn } from 'cn'
 import { useTranslations } from 'next-intl'
 
-export type MaktabOfficeNavKey = 'balances' | 'favourites' | 'team' | 'notifications' | 'messages'
+export type MaktabOfficeNavKey = 'balances' | 'saved' | 'team' | 'notifications' | 'messages'
 
 const items: Array<{ key: MaktabOfficeNavKey; href: string }> = [
   { key: 'balances', href: '/maktab/balances' },
-  { key: 'favourites', href: '/maktab/favourites' },
+  { key: 'saved', href: '/maktab/saved' },
   { key: 'team', href: '/maktab/team' },
   { key: 'notifications', href: '/maktab/notifications' },
   { key: 'messages', href: '/maktab/messages' },

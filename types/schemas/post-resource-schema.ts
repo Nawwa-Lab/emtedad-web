@@ -16,6 +16,7 @@ export function createPostResourceSchema(err: {
   supervisorPriceRequired?: string
   supervisorPricePositive?: string
   specificDurationRequired?: string
+  durationRangeInvalid?: string
 }) {
   return z
     .object({
@@ -90,6 +91,13 @@ export function createPostResourceSchema(err: {
             path: ['supervisorHours'],
           })
         }
+      }
+      if (data.from && data.to && data.to < data.from) {
+        ctx.addIssue({
+          code: 'custom',
+          message: err.durationRangeInvalid || 'End date must be after start date',
+          path: ['to'],
+        })
       }
     })
 }

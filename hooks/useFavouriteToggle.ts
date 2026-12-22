@@ -25,7 +25,7 @@ export function useFavouriteToggle({ offerId, initialSaved = false }: UseFavouri
     startTransition(async () => {
       try {
         if (previous) await favouritesApi.remove(offerId)
-        else await favouritesApi.create(offerId)
+        else await favouritesApi.create({ offerId })
       } catch {
         setSaved(previous)
       }

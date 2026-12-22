@@ -23,7 +23,11 @@
     "contextLabel": "Organization",
     "communityContextLabel": "Community",
     "switchContext": "Switch",
-    "notificationsAriaLabel": "Notifications — 3 unread"
+    "notificationsAriaLabel": "Notifications — 3 unread",
+    "typeaheadNamlya": "Namlya",
+    "typeaheadKhalli": "Khalli Khales",
+    "typeaheadRequest": "Request",
+    "viewAllResults": "View all results"
   },
   "dashboard": {
     "title": "Welcome to Mishkaa in Shahamham",
@@ -96,13 +100,14 @@
     "filtersLabel": "Filter search results",
     "filters": {
       "all": "All",
-      "offers": "Offers",
-      "requests": "Requests",
-      "organizations": "Organizations",
-      "members": "Members",
-      "proposals": "Proposals"
+      "namlya": "Namlya",
+      "khalli": "Khalli Khales",
+      "request-board": "Request Board"
     },
     "categories": {
+      "human_service": "Human Service",
+      "material_resource": "Material Resource",
+      "activity": "Activity",
       "production": "Production",
       "design": "Design",
       "equipment": "Equipment",

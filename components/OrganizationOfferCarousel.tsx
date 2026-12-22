@@ -15,6 +15,7 @@ type Props = {
   listings: OrganizationListing[]
   previousLabel?: string
   nextLabel?: string
+  hideActionsForEntity?: string
 }
 
 export function OrganizationOfferCarousel({
@@ -26,13 +27,14 @@ export function OrganizationOfferCarousel({
   nextLabel = 'التالي',
   showActions = true,
   showExpand = true,
-  inlineVat = false,
   itemClassName = 'w-[min(86vw,380px)]',
+  hideActionsForEntity,
+  showMeta = true,
 }: Props & {
   showActions?: boolean
   showExpand?: boolean
-  inlineVat?: boolean
   itemClassName?: string
+  showMeta?: boolean
 }) {
   const heading = (
     <>
@@ -71,7 +73,8 @@ export function OrganizationOfferCarousel({
             listing={listing}
             showAction={showActions}
             showExpand={showExpand}
-            inlineVat={inlineVat}
+            hideActionsForEntity={hideActionsForEntity}
+            showMeta={showMeta}
           />
         ))}
       </Carousel>

@@ -2,7 +2,7 @@
   "maktabNav": {
     "label": "Office sections",
     "balances": "Balances",
-    "favourites": "Saved",
+    "saved": "Saved",
     "team": "Team management",
     "notifications": "Notifications",
     "messages": "Messages"
@@ -204,9 +204,18 @@
         "category": "Production · Human service",
         "body": "Full coverage of your event — from setup to the final shot: two cameras, clean sound from the stage and the audience, and detail shots that capture the mood of the night.",
         "facts": [
-          { "k": "Value", "v": "35 Shahamham" },
-          { "k": "Availability", "v": "Open-ended" },
-          { "k": "Delivery", "v": "Within 48 hours" }
+          {
+            "k": "Value",
+            "v": "35 Shahamham"
+          },
+          {
+            "k": "Availability",
+            "v": "Open-ended"
+          },
+          {
+            "k": "Delivery",
+            "v": "Within 48 hours"
+          }
         ],
         "sectionTitle": "What you get",
         "bullets": [
@@ -221,9 +230,18 @@
         "category": "Equipment · Material resource",
         "body": "A camera in excellent condition with a 24–70 lens, a 50mm prime, three batteries, a dual charger and a hard case.",
         "facts": [
-          { "k": "Value", "v": "30 Shahamham" },
-          { "k": "Availability", "v": "Up to 3 days" },
-          { "k": "Cash deposit", "v": "EGP 1,000" }
+          {
+            "k": "Value",
+            "v": "30 Shahamham"
+          },
+          {
+            "k": "Availability",
+            "v": "Up to 3 days"
+          },
+          {
+            "k": "Cash deposit",
+            "v": "EGP 1,000"
+          }
         ],
         "sectionTitle": "Terms of use",
         "bullets": [
@@ -238,9 +256,18 @@
         "category": "Activity · Khalli Khales",
         "body": "A two-day workshop on recording and basic editing. We start with the idea and the script, and finish with a recorded clip mixed in the studio.",
         "facts": [
-          { "k": "Value", "v": "45 Shahamham" },
-          { "k": "Date", "v": "12 September" },
-          { "k": "Seats", "v": "6 left" }
+          {
+            "k": "Value",
+            "v": "45 Shahamham"
+          },
+          {
+            "k": "Date",
+            "v": "12 September"
+          },
+          {
+            "k": "Seats",
+            "v": "6 left"
+          }
         ],
         "sectionTitle": "Programme",
         "bullets": [
@@ -255,9 +282,18 @@
         "category": "Request · Alaesh Andak?",
         "body": "Sawt w Soura are looking for a motion graphics designer for two short videos in an audio archiving awareness campaign, in a simple illustration style.",
         "facts": [
-          { "k": "Offered value", "v": "40 Shahamham" },
-          { "k": "Due", "v": "Before 15 September" },
-          { "k": "Replies", "v": "3 so far" }
+          {
+            "k": "Offered value",
+            "v": "40 Shahamham"
+          },
+          {
+            "k": "Due",
+            "v": "Before 15 September"
+          },
+          {
+            "k": "Replies",
+            "v": "3 so far"
+          }
         ],
         "sectionTitle": "What is needed",
         "bullets": [
@@ -272,9 +308,18 @@
         "category": "Legal · Human service",
         "body": "A legal review of partnership contracts and venue and event permits, with a short memo of risks and alternatives.",
         "facts": [
-          { "k": "Value", "v": "60 Shahamham" },
-          { "k": "Duration", "v": "One week" },
-          { "k": "Availability", "v": "Until 30 September" }
+          {
+            "k": "Value",
+            "v": "60 Shahamham"
+          },
+          {
+            "k": "Duration",
+            "v": "One week"
+          },
+          {
+            "k": "Availability",
+            "v": "Until 30 September"
+          }
         ],
         "sectionTitle": "What you get",
         "bullets": [
@@ -289,9 +334,18 @@
         "category": "Spaces · Material resource",
         "body": "An acoustically treated room with microphones, a mixer and monitor speakers — available hourly or for a full day.",
         "facts": [
-          { "k": "Value", "v": "20 Shahamham" },
-          { "k": "Unit", "v": "Per hour" },
-          { "k": "Booking", "v": "Two days ahead" }
+          {
+            "k": "Value",
+            "v": "20 Shahamham"
+          },
+          {
+            "k": "Unit",
+            "v": "Per hour"
+          },
+          {
+            "k": "Booking",
+            "v": "Two days ahead"
+          }
         ],
         "sectionTitle": "What the room has",
         "bullets": [
@@ -310,15 +364,30 @@
       "members": "Members",
       "invite": "Invite a member +",
       "admins": "Admins",
-      "assignments": "Assignments",
+      "tasks": "Tasks",
       "drafts": "Service drafts"
     },
     "members": {
-      "mona": { "name": "Mona Ibrahim", "role": "Organization admin" },
-      "sara": { "name": "Sara Abdullah", "role": "Programme coordinator" },
-      "omar": { "name": "Omar El-Sayed", "role": "Visual designer" },
-      "salma": { "name": "Salma Fouad", "role": "Researcher" },
-      "tarek": { "name": "Tarek Mounir", "role": "Producer" }
+      "mona": {
+        "name": "Mona Ibrahim",
+        "role": "Organization admin"
+      },
+      "sara": {
+        "name": "Sara Abdullah",
+        "role": "Programme coordinator"
+      },
+      "omar": {
+        "name": "Omar El-Sayed",
+        "role": "Visual designer"
+      },
+      "salma": {
+        "name": "Salma Fouad",
+        "role": "Researcher"
+      },
+      "tarek": {
+        "name": "Tarek Mounir",
+        "role": "Producer"
+      }
     },
     "you": "You",
     "roleChip": {
@@ -483,8 +552,6 @@
       "monthlyNote": "Renews on the 1st of each month",
       "remaining": "Remaining allowance",
       "remainingNote": "Spent {spent} this month",
-      "reserved": "Pre-paid",
-      "reservedNote": "Reserved for two exchanges not yet complete",
       "earnTitle": "Your work earns you too",
       "earnBody": "For every shahamham your org earns from your work, you get 1 shahamham on Khali Khalis. This balance is personal — you spend it on yourself, and your org has no control over it."
     },
@@ -497,11 +564,23 @@
       "myAsksDesc": "What you requested for yourself from your balance, not on behalf of the org"
     },
     "messages": {
-      "ownNote": "These are your personal messages — conversations you're a party to. The org's messages are visible to the admin in org messages."
+      "ownNote": "These are your personal messages — conversations you're a party to. The org's messages are visible to the admin in org messages.",
+      "empty": "No conversations yet.",
+      "emptyDescription": "Conversations you're a party to will appear here once an exchange starts.",
+      "unknown": "Unknown"
     },
     "fav": {
       "sharedNote": "Favourites are shared with the org team — anything you save is visible to your colleagues and admin, and is used as a recommendation for the org.",
-      "from": "From"
+      "empty": "No favourites yet.",
+      "emptyDescription": "Offers and requests you save from Namliya, Khalli Khales, or the request board will appear here.",
+      "humanService": "Human service",
+      "resource": "Resource",
+      "boardRequest": "Request",
+      "from": "From",
+      "offeredValue": "{value} shahamham",
+      "requestActive": "Active",
+      "requestConverted": "Converted to exchange",
+      "requestWithdrawn": "Withdrawn"
     }
   },
   "maktabOperations": {
@@ -522,18 +601,39 @@
     "note": "'Mark done' sends to the admin for review. The admin approves and transfers the shahamham — you just close your work."
   },
   "maktabDrafts": {
-    "title": "My drafts",
-    "subtitle": "What you wrote for Mishkaa — until the admin decides",
-    "back": "Back to office",
+    "title": "My Drafts",
+    "subtitle": "What you drafted for the organization",
+    "back": "Back to the office",
+    "ownerNote": "An offer your organization owns opens as the owner, not a customer — so there's no \"Request\" button. Instead you can: edit, unpublish, and see incoming requests.",
     "filters": {
-      "all": "All",
+      "all": "All"
+    },
+    "statuses": {
       "draft": "Draft",
-      "published": "Published",
+      "pending": "In review",
+      "approved": "Approved",
       "rejected": "Rejected"
     },
-    "ownerNote": "An offer your org owns opens in owner view, not customer — so there's no 'request the offer' button. Instead you see: edit, unpublish, and incoming requests.",
-    "empty": "No drafts in this filter.",
-    "editNote": "You can edit or remove the draft as long as the admin hasn't decided. After publication, editing needs approval again."
+    "categories": {
+      "human_service": "Human service",
+      "material_resource": "Material resource",
+      "activity": "Activity"
+    },
+    "markets": {
+      "namlya": "Namliya",
+      "khalli_khales": "Khalli Khales"
+    },
+    "rejectionReason": "Reason: {reason}",
+    "edit": "Edit",
+    "viewOffer": "View offer",
+    "loading": "Loading drafts…",
+    "loadingMore": "Loading more…",
+    "empty": "No drafts in this filter",
+    "emptyDescription": "Drafts you write will appear here.",
+    "errorTitle": "We couldn't load drafts",
+    "error": "Something went wrong while loading drafts. Try again in a moment.",
+    "retry": "Try again",
+    "bottomNote": "You can edit or remove a draft while the admin hasn't decided. Once published, edits need their approval again."
   },
   "maktabMyAsks": {
     "title": "My personal asks",
@@ -731,5 +831,186 @@
         }
       }
     }
+  },
+  "maktabSaved": {
+    "title": "Saved",
+    "subtitle": "Saved items",
+    "filters": {
+      "all": "All",
+      "namlya": "Namliya",
+      "khalli_khales": "Khalli Khales",
+      "board_request": "Requests"
+    },
+    "expandLabel": "Open full details",
+    "savedBy": "Saved by {name}",
+    "currency": "Shahamham",
+    "vat": "+ 14% VAT",
+    "open": "Open",
+    "remove": "Remove from saved",
+    "close": "Close",
+    "loading": "Loading saved items…",
+    "loadingMore": "Loading more…",
+    "published": "Published",
+    "unpublished": "Unpublished",
+    "unknownProvider": "Unknown",
+    "unavailableTitle": "This item is no longer available",
+    "unavailableDescription": "The offer was removed or hidden, but it remains in your saved list.",
+    "emptyTitle": "No saved items yet",
+    "emptyDescription": "Offers you save from Namliya or Khalli Khales will appear here.",
+    "emptyFilterTitle": "No saved items in this market",
+    "emptyFilterDescription": "Try a different market filter to see your saved items.",
+    "boardRequest": "Request",
+    "offeredValue": "{value} shahamham",
+    "requestActive": "Active",
+    "requestConverted": "Converted to exchange",
+    "requestWithdrawn": "Withdrawn",
+    "requester": "From {name}",
+    "facts": {
+      "value": "Value",
+      "availability": "Availability",
+      "flexible": "Flexible",
+      "status": "Status"
+    }
+  },
+  "maktabTasks": {
+    "title": "Tasks",
+    "subtitle": "Active assignments",
+    "filters": {
+      "all": "All",
+      "assigned": "Assigned",
+      "pending": "Awaiting confirmation",
+      "in_progress": "In progress",
+      "done": "Done"
+    },
+    "createTask": "Assign task +",
+    "relatedTo": "Related to",
+    "with": "with",
+    "assignee": "Assignee",
+    "deadline": "Deadline",
+    "approve": "Approve & transfer",
+    "conversation": "Conversation",
+    "deliverables": "Deliverables",
+    "markDone": "Mark done",
+    "noteTitle": "The member marks 'Done' — only the admin approves, transfers, and closes.",
+    "noteBody": "Credits are not transferred without your approval, and if there is an open dispute the transfer is frozen until the case is closed."
+  },
+  "maktabExchanges": {
+    "title": "Operations",
+    "subtitle": "Everything you're working on across the network",
+    "back": "Back to the office",
+    "filters": {
+      "all": "All"
+    },
+    "counterparty": "For",
+    "hours": "{hours} h",
+    "unknownParty": "Unknown",
+    "untitledOperation": "Untitled operation",
+    "loading": "Loading operations…",
+    "loadingMore": "Loading more…",
+    "empty": "No operations in this filter",
+    "emptyDescription": "Try another filter or start a new exchange.",
+    "errorTitle": "We couldn't load operations",
+    "error": "Something went wrong while loading operations. Try again in a moment.",
+    "retry": "Try again"
+  },
+  "maktabPersonal": {
+    "title": "Personal Requests",
+    "subtitle": "What you requested for yourself from your balance",
+    "back": "Back to the office",
+    "personalNote": "These are personal requests from your own balance — the admin doesn't see or approve them.",
+    "filters": {
+      "all": "All"
+    },
+    "statuses": {
+      "pending": "Awaiting reply",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "cancelled": "Withdrawn"
+    },
+    "from": "From",
+    "untitledAsk": "Untitled request",
+    "unknownProvider": "Unknown",
+    "loading": "Loading your requests…",
+    "loadingMore": "Loading more…",
+    "empty": "No requests in this filter",
+    "emptyDescription": "Requests you send from your balance will appear here.",
+    "errorTitle": "We couldn't load your requests",
+    "error": "Something went wrong while loading your requests. Try again in a moment.",
+    "retry": "Try again"
+  },
+  "maktabCommunity": {
+    "title": "Office",
+    "subtitle": "Your balance, messages, and reviews",
+    "memberSince": "Community member",
+    "publicProfile": "My public profile",
+    "tabs": {
+      "balances": "Balances",
+      "messages": "Messages",
+      "notifications": "Notifications",
+      "reviews": "Reviews",
+      "saved": "Saved"
+    },
+    "noNotifications": "No new notifications",
+    "noSaved": "No saved items",
+    "goToSaved": "Go to saved",
+    "noMessages": "No conversations yet",
+    "emptyDescription": "Conversations with providers or recipients will appear here once an exchange starts.",
+    "unknown": "Unknown",
+    "balanceNote": "Community accounts <b>don't take part in Hakima</b> — governance is for member organizations. But you can endorse wishes in <wishes>Shbeik Lbeik</wishes>, and organizations read that board when they plan.",
+    "bal": {
+      "spendable": "My balance",
+      "spendableNote": "What I can spend now",
+      "allowance": "Monthly allowance",
+      "allowanceNote": "Renews on the 1st of each month",
+      "remaining": "Remaining allowance",
+      "remainingNote": "Spent {spent} this month"
+    },
+    "from": "From",
+    "fav": {
+      "empty": "No favourites yet.",
+      "emptyDescription": "Offers and requests you save from Khalli Khales and the request board will appear here.",
+      "humanService": "Human service",
+      "resource": "Resource",
+      "boardRequest": "Request",
+      "offeredValue": "{value} shahamham",
+      "requestActive": "Active",
+      "requestConverted": "Converted to exchange",
+      "requestWithdrawn": "Withdrawn"
+    }
+  },
+  "maktabPersonalBalance": {
+    "loading": "Loading your balance…",
+    "advance": "Spent in advance",
+    "advanceNote": "From the coming months' allowance",
+    "reservedNote": "Plus {amount} held for exchanges still in progress",
+    "errorTitle": "We couldn't load your balance",
+    "errorDescription": "Your balance is safe, we just can't show it right now. Try again in a moment.",
+    "retry": "Try again"
+  },
+  "maktabReviews": {
+    "loading": "Loading reviews…",
+    "provider": "Recipients' satisfaction with my work",
+    "recipient": "Providers' satisfaction with dealing with me",
+    "empty": "No written reviews yet",
+    "emptyDescription": "Reviews people write about you after each exchange will appear here.",
+    "unknownReviewer": "Unknown",
+    "errorTitle": "We couldn't load your reviews",
+    "errorDescription": "Something went wrong while loading your reviews. Try again in a moment.",
+    "retry": "Try again"
+  },
+  "maktabNetwork": {
+    "title": "Team Office",
+    "subtitle": "Emtedad budget, network activity, and inbox",
+    "tabs": {
+      "network": "Network overview",
+      "budget": "Budget",
+      "inbox": "Inbox",
+      "messages": "Messages"
+    },
+    "impactTitle": "Network impact in numbers",
+    "budgetComingSoon": "Budget page coming soon",
+    "supportTickets": "Support tickets",
+    "feedback": "Member feedback",
+    "messagesComingSoon": "Messages page coming soon"
   }
 }

@@ -15,9 +15,11 @@ const markets = [
 export async function OrganizationListings({
   listings,
   variant,
+  hideActionsForEntity,
 }: {
   listings: OrganizationListing[]
   variant: 'human' | 'material'
+  hideActionsForEntity?: string
 }) {
   const t = await getTranslations('organizationProfile')
   return (
@@ -44,7 +46,11 @@ export async function OrganizationListings({
             </p>
             <div className="grid gap-5 md:grid-cols-2">
               {items.map((item) => (
-                <OrganizationOfferCard key={item.title} listing={item} />
+                <OrganizationOfferCard
+                  key={item.title}
+                  listing={item}
+                  hideActionsForEntity={hideActionsForEntity}
+                />
               ))}
             </div>
           </section>

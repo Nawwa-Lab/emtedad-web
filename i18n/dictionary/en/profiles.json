@@ -55,6 +55,10 @@
     "next": "Next",
     "request": "Request",
     "haveIt": "I have it",
+    "actionEdit": "Edit",
+    "actionDelete": "Delete",
+    "deleteConfirm": "Delete this offer?",
+    "deleteError": "Could not delete the offer",
     "vat": "+ 14% VAT",
     "details": {
       "expand": "Open full details",
@@ -148,6 +152,7 @@
     "city": "City",
     "cityPlaceholder": "e.g. Amman",
     "foundationDate": "Foundation date",
+    "foundationDatePlaceholder": "Pick a date",
     "websiteUrl": "Website",
     "websitePlaceholder": "https://example.org",
     "socialLinks": "Social links",

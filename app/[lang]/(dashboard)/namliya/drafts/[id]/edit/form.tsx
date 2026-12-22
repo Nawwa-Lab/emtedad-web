@@ -3,12 +3,10 @@ import { Card, CardTitle } from '@/components/ui/card'
 import { Link, useRouter } from '@/i18n/navigation'
 import { namlyaApi, type NamlyaDraftDetailResponse } from '@/services/namlya'
 import { ChevronLeft } from 'lucide-react'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import type { PostServiceFormValues } from '@/types/schemas/post-service-schema'
 import type { PostResourceFormValues } from '@/types/schemas/post-resource-schema'
-import { memberResponsible, limitInfo, type Locale } from '../../../service-offers/create/data'
-import { memberResponsible as resourceMembers } from '../../../resource-offers/create/data'
 import {
   ServiceOfferForm,
   toCreateOfferPayloadFromForm,
@@ -42,7 +40,7 @@ function toServiceFormDefaults(draft: NamlyaDraftDetailResponse): PostServiceFor
     durationUnit,
     from: '',
     to: '',
-    member: memberResponsible[0].value,
+    member: '',
   }
 }
 
@@ -77,7 +75,7 @@ function toResourceFormDefaults(draft: NamlyaDraftDetailResponse): PostResourceF
     cashDeposit: false,
     depositValue: undefined,
     supervisedUse: false,
-    supervisor: resourceMembers[0]?.value ?? '',
+    supervisor: '',
     supervisorHours: undefined,
     supervisorRate: 5,
     supervisorPrice: undefined,
@@ -98,7 +96,7 @@ function BackLink({ label }: { label: string }) {
   )
 }
 
-function Sidebar({ t, locale }: { t: ReturnType<typeof useTranslations>; locale: Locale }) {
+function Sidebar({ t }: { t: ReturnType<typeof useTranslations> }) {
   return (
     <aside>
       <Card className="py-7 px-7.5 mb-5.5 bg-surface">
@@ -111,7 +109,7 @@ function Sidebar({ t, locale }: { t: ReturnType<typeof useTranslations>; locale:
         </div>
         <Progress value={65} className="mt-3.5" />
         <p className="font-medium font-body text-[14.5px] text-soft leading-[1.85] mt-3">
-          {limitInfo[locale]}
+          {t('limitInfoText')}
         </p>
       </Card>
       <Card className="bg-gold py-5 px-6 mt-5.5 flex items-center gap-4">
@@ -128,7 +126,6 @@ function Sidebar({ t, locale }: { t: ReturnType<typeof useTranslations>; locale:
 export function EditDraftServiceForm({ draft }: { draft: NamlyaDraftDetailResponse }) {
   const t = useTranslations('postServiceNamliya')
   const tDrafts = useTranslations('namliyaDrafts')
-  const locale = useLocale() as Locale
   const router = useRouter()
 
   const onSubmit = async (data: PostServiceFormValues) => {
@@ -162,7 +159,7 @@ export function EditDraftServiceForm({ draft }: { draft: NamlyaDraftDetailRespon
           onSubmit={onSubmit}
           submitLabel={t('editSubmit')}
         />
-        <Sidebar t={t} locale={locale} />
+        <Sidebar t={t} />
       </div>
     </>
   )

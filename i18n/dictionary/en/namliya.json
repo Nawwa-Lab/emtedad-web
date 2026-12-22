@@ -105,7 +105,8 @@
     "complain": "Complain",
     "rateExperience": "Rate experience",
     "viewAgreement": "View agreement",
-    "viewRating": "View rating"
+    "viewRating": "View rating",
+    "withdrawConfirm": "Are you sure you want to withdraw this request?"
   },
   "namliyaService": {
     "backToNamliya": " Back to Namliya",
@@ -197,9 +198,11 @@
       "serviceHoursRequired": "Please select service hours",
       "hourlyRateRequired": "Please select hourly rate",
       "memberRequired": "Please assign a responsible member",
-      "specificDurationRequired": "Please specify the duration"
+      "specificDurationRequired": "Please specify the duration",
+      "durationRangeInvalid": "End date must be after start date"
     },
     "limitsTitle": "Your monthly limit",
+    "limitInfoText": "The limit resets on the first of every month, and 80 Shahamham are added with each new team member.",
     "user": "Used",
     "cardInfo": "You're an admin — posting happens immediately.",
     "cardDesc": "If a team member fills out this form, it's saved as a 'draft' and awaits your approval before appearing on Namliya."
@@ -292,7 +295,8 @@
       "supervisorRequired": "Please select a supervisor",
       "supervisorPriceRequired": "Please enter the supervisor hours",
       "supervisorPricePositive": "Supervisor hours must be a positive number",
-      "specificDurationRequired": "Please specify the duration"
+      "specificDurationRequired": "Please specify the duration",
+      "durationRangeInvalid": "End date must be after start date"
     }
   },
   "namliyaDrafts": {
@@ -352,8 +356,11 @@
     "onExchangeValue": "On the exchange value",
     "afterApproval": "After approval",
     "balanceNote": "Shahamham is not deducted now — it is deducted after you approve the delivery.",
+    "missingOffer": "No offer specified.",
+    "submitError": "Something went wrong while sending your request. Please try again.",
     "validation": {
-      "durationRequired": "Please specify the required duration"
+      "durationRequired": "Please specify the required duration",
+      "alternativeDateOrder": "Alternative date must be on or after the preferred date"
     }
   }
 }

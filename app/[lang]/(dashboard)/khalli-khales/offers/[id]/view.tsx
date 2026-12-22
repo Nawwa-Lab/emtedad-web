@@ -141,7 +141,7 @@ export function OfferDetailPageView({ offer }: { offer: OfferDetailView }) {
             }}
             request={{
               label: t('request'),
-              href: `/namliya/requests/create?offerId=${offer.offerId}`,
+              href: `/exchange/create?offerId=${offer.offerId}&market=khalli_khales`,
             }}
             save={{
               label: t('save'),

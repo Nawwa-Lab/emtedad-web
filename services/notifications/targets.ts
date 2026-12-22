@@ -1,24 +1,31 @@
-import type { Role } from '@/contexts/UserContext'
+import type { User } from '@/contexts/UserContext'
+import { officeHref } from '@/lib/utils/context'
 
 import type { NotificationItem } from './types'
 
-/**
- * Page a notification card opens: the backend `actionUrl` wins when set,
- * otherwise the target is derived from the notification type.
- */
-export function notificationTarget(item: NotificationItem, role?: Role): string | null {
-  if (item.actionUrl) return item.actionUrl
-
-  switch (item.type) {
-    case 'announcement': {
-      if (role === 'emtedad_admin') return '/maktab/announcements'
-      const announcementId = item.data?.announcementId
-      return typeof announcementId === 'string' && announcementId
-        ? `/maktab/announcements/${announcementId}`
-        : null
-    }
-    case 'exchange.request.created':
-    case 'exchange.completed':
-      return '/namliya/my-offers'
+export function notificationTarget(
+  item: NotificationItem,
+  user: Pick<User, 'role' | 'activeContext'> | null,
+): string | null {
+  if (item.actionUrl && !item.actionUrl.startsWith('/conversations/')) {
+    return officeHref(item.actionUrl, user)
   }
+
+  const { announcementId, exchangeId } = item.references
+  if (item.type === 'announcement') {
+    if (user?.role === 'emtedad_admin') return '/maktab/announcements'
+    return announcementId ? `/maktab/announcements/${announcementId}` : null
+  }
+
+  if (user?.role === 'team_worker' && user.activeContext === 'org') return '/namliya/my-offers'
+
+  if (exchangeId) {
+    return item.type.startsWith('agreement.amendment.')
+      ? `/exchange/${exchangeId}/agreement`
+      : `/exchange/${exchangeId}/conversation`
+  }
+
+  return user?.role === 'community_member' || user?.activeContext === 'community'
+    ? '/khalli-khales/my-offers'
+    : '/namliya/my-offers'
 }

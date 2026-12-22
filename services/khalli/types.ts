@@ -67,6 +67,7 @@ export type KhalliOffer = {
   saved: boolean
   rating: KhalliRating
   participation: KhalliParticipation
+  updatedAt: string
 }
 
 export type KhalliPage<T> = {
@@ -560,6 +561,7 @@ export type KhalliOfferDetail = KhalliOffer & {
   cashDepositEgp: number | null
   supervision: { shahamhamValue: number } | null
   totalShahamhamValue: number | null
+  canEdit: boolean
 }
 
 export type OfferDetailLabels = {
@@ -948,28 +950,19 @@ export function toRegistrationCard(
 
 // ── My-asks card (panels 40 / 42) ───────────────────────────────────
 
-export type KhalliAskExchange = {
-  exchangeId: string
-  status: string
-  assignedWorkerId: string | null
-  completedAt: string | null
-  releasedAt: string | null
-}
-
 export type KhalliAsk = {
-  requestId: string
-  offerId: string
-  status: 'pending' | 'accepted' | 'declined' | 'cancelled'
+  exchangeId: string
+  offerId: string | null
+  status: import('@/services/exchanges/types').ExchangeStatus
   createdAt: string
   requester: KhalliDisplay | null
   provider: KhalliDisplay | null
   listing: { title: string; kind: string } | null
   rating: KhalliRating
-  exchange: KhalliAskExchange | null
 }
 
 export type KhalliAskQuery = {
-  status?: 'pending' | 'accepted' | 'declined' | 'cancelled'
+  status?: import('@/services/exchanges/types').ExchangeStatus
   limit?: number
   cursor?: string
 }
@@ -1006,12 +999,8 @@ export type MyAskCard = {
 }
 
 function deriveAskStatus(ask: KhalliAsk): MyAskStatus {
-  if (ask.exchange) {
-    const s = ask.exchange.status
-    if (s === 'completed' || s === 'released') return 'done'
-    return 'doing'
-  }
-  if (ask.status === 'accepted') return 'doing'
+  if (ask.status === 'completed' || ask.status === 'released') return 'done'
+  if (ask.status === 'in_progress' || ask.status === 'disputed') return 'doing'
   return 'ask'
 }
 
@@ -1028,10 +1017,8 @@ function askInfoRows(
   const statusText =
     ask.status === 'pending'
       ? labels.pending
-      : ask.exchange
-        ? ask.exchange.status === 'completed' || ask.exchange.status === 'released'
-          ? labels.completed
-          : labels.inProgress
+      : ask.status === 'completed' || ask.status === 'released'
+        ? labels.completed
         : labels.inProgress
   rows.push({ kind: 'pill', text: statusText })
   if (ask.provider?.name) {
@@ -1088,7 +1075,7 @@ export function toMyAskCard(
   const isResource = ask.listing?.kind === 'material_resource'
 
   return {
-    id: ask.requestId,
+    id: ask.exchangeId,
     category,
     title,
     desc: '',

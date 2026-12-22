@@ -3,10 +3,9 @@ import { Card, CardTitle } from '@/components/ui/card'
 import { Link, useRouter } from '@/i18n/navigation'
 import { namlyaApi, type NamlyaOffer } from '@/services/namlya'
 import { ChevronLeft } from 'lucide-react'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import type { PostServiceFormValues } from '@/types/schemas/post-service-schema'
-import { memberResponsible, limitInfo, type Locale } from '../../create/data'
 import { ServiceOfferForm, toCreateOfferPayloadFromForm } from '../../service-offer-form'
 import { Progress } from '@/components/ui/progress'
 import KeyIcon from '@/icons/key.svg'
@@ -34,13 +33,12 @@ function toFormDefaults(offer: NamlyaOffer): PostServiceFormValues {
     durationUnit,
     from: '',
     to: '',
-    member: memberResponsible[0].value,
+    member: '',
   }
 }
 
 export function EditOfferForm({ offer, backHref }: { offer: NamlyaOffer; backHref: string }) {
   const t = useTranslations('postServiceNamliya')
-  const locale = useLocale() as Locale
   const router = useRouter()
 
   const onSubmit = async (data: PostServiceFormValues) => {
@@ -93,7 +91,7 @@ export function EditOfferForm({ offer, backHref }: { offer: NamlyaOffer; backHre
             </div>
             <Progress value={65} className="mt-3.5" />
             <p className="font-medium font-body text-[14.5px] text-soft leading-[1.85] mt-3">
-              {limitInfo[locale]}
+              {t('limitInfoText')}
             </p>
           </Card>
           <Card className="bg-gold py-5 px-6 mt-5.5 flex items-center gap-4">

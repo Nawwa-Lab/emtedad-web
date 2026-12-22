@@ -12,6 +12,8 @@ export default async function EditDraftPage({ params }: { params: Promise<{ id: 
     notFound()
   }
 
+  if (!draft.canEdit) notFound()
+
   if (draft.category === 'material_resource') {
     return <EditDraftResourceForm draft={draft} />
   }

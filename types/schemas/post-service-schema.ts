@@ -9,6 +9,7 @@ export function createPostServiceSchema(err: {
   pricePositive?: string
   memberRequired: string
   specificDurationRequired?: string
+  durationRangeInvalid?: string
   serviceHoursRequired?: string
   hourlyRateRequired?: string
 }) {
@@ -60,6 +61,13 @@ export function createPostServiceSchema(err: {
           code: 'custom',
           message: err.specificDurationRequired || 'Required',
           path: ['specificDuration'],
+        })
+      }
+      if (data.from && data.to && data.to < data.from) {
+        ctx.addIssue({
+          code: 'custom',
+          message: err.durationRangeInvalid || 'End date must be after start date',
+          path: ['to'],
         })
       }
     })

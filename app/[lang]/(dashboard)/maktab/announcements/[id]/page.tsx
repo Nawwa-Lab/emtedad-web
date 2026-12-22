@@ -2,8 +2,11 @@
 
 import { RoleRouteGuard } from '@/components/RoleRouteGuard'
 import { buttonVariants } from '@/components/ui/button'
+import { EmptyState } from '@/components/ui/empty-state'
+import { useUser } from '@/contexts/UserContext'
 import { Link } from '@/i18n/navigation'
 import LanternIcon from '@/icons/lantern.svg'
+import { officeHref } from '@/lib/utils/context'
 import { useAnnouncementQuery } from '@/services/notifications'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
@@ -15,6 +18,7 @@ export default function AnnouncementDetailPage({
   const { id } = use(params)
   const t = useTranslations('announcements')
   const locale = useLocale()
+  const { user } = useUser()
   const { data: announcement, isPending, isError } = useAnnouncementQuery(id)
 
   return (
@@ -31,7 +35,11 @@ export default function AnnouncementDetailPage({
           <p className="py-10 text-center font-body font-bold text-soft">{t('detailLoading')}</p>
         )}
         {isError && (
-          <p className="py-10 text-center font-body font-bold text-red">{t('detailError')}</p>
+          <EmptyState
+            icon={LanternIcon}
+            title={t('detailError')}
+            description={t('detailErrorDescription')}
+          />
         )}
 
         {announcement && (
@@ -58,7 +66,7 @@ export default function AnnouncementDetailPage({
 
         <div className="mt-6">
           <Link
-            href="/maktab/notifications"
+            href={officeHref('/maktab/notifications', user)}
             className={buttonVariants({ variant: 'outline', class: 'bg-surface' })}
           >
             {t('detailBack')}

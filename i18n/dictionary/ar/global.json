@@ -1,5 +1,10 @@
 {
   "global": {
+    "pickDate": "اختر تاريخاً",
+    "pickTime": "اختر وقتاً",
+    "fromTime": "من",
+    "toTime": "لحد",
+    "done": "تم",
     "currency": "شهمهم",
     "team": "فريق امتداد",
     "loading": {
@@ -34,6 +39,18 @@
       "pro": "كريم",
       "elite": "عامر",
       "unrated": "غير مقيَّم"
+    },
+    "exchangeStatuses": {
+      "pending": "هيحصل؟",
+      "in_progress": "بيحصل",
+      "completed": "حصل",
+      "released": "اتحوّل",
+      "disputed": "عليه عتاب",
+      "cancelled": "ملغي"
+    },
+    "markets": {
+      "namlya": "نملية",
+      "khalli_khales": "خلي خالص"
     },
     "durationUnits": {
       "hours": "ساعات",

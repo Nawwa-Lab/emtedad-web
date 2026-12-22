@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field'
+import { DatePicker } from '@/components/ui/date-picker'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Link, useRouter } from '@/i18n/navigation'
@@ -343,6 +344,7 @@ function OrganizationForm({
   complete: () => void
 }) {
   const t = useTranslations('inviteSignup')
+  const tGlobal = useTranslations('global')
   const [submitError, setSubmitError] = useState<string>()
   const names = splitInviteeName(preview.invitee.fullName)
   const suggestedUsername = preview.invitee.email
@@ -493,11 +495,16 @@ function OrganizationForm({
                   labelFor="foundation-date"
                 >
                   {(field, state) => (
-                    <Input
+                    <DatePicker
                       id="foundation-date"
-                      type="date"
+                      placeholder={tGlobal('pickDate')}
+                      captionLayout="dropdown"
+                      startMonth={new Date(1900, 0)}
+                      endMonth={new Date()}
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
                       aria-invalid={state.invalid}
-                      {...field}
                     />
                   )}
                 </Form.Control>

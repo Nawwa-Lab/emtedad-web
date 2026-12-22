@@ -39,7 +39,7 @@ export function WishSearch({
         sort: 'most_endorsed',
       })
       setAvailable(
-        result.items.map((wish) => ({
+        result.map((wish) => ({
           id: wish.id,
           title: wish.title,
           category: wish.category,
@@ -50,8 +50,8 @@ export function WishSearch({
           ownerId: wish.ownerUserId ?? wish.ownerOrgId ?? undefined,
         })),
       )
-      setEndorsed(Object.fromEntries(result.items.map((wish) => [wish.id, wish.endorsedByMe])))
-      setCounts(Object.fromEntries(result.items.map((wish) => [wish.id, wish.endorsementCount])))
+      setEndorsed(Object.fromEntries(result.map((wish) => [wish.id, wish.endorsedByMe])))
+      setCounts(Object.fromEntries(result.map((wish) => [wish.id, wish.endorsementCount])))
     }, 300)
     return () => window.clearTimeout(timer)
   }, [family, query])

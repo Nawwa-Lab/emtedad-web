@@ -20,12 +20,23 @@
       "requestTitle": "وصلك طلب جديد على عرضك",
       "requestBody": "في طلب جديد مستني رد مؤسستكم.",
       "completedTitle": "تبادل اتعلّم مكتملًا",
-      "completedBody": "راجع التبادل والخطوات اللي لسه مطلوبة من مؤسستكم."
+      "completedBody": "راجع التبادل والخطوات اللي لسه مطلوبة من مؤسستكم.",
+      "requestBodyPersonal": "في طلب جديد مستني ردك.",
+      "completedBodyPersonal": "راجع التبادل والخطوات اللي لسه مطلوبة منك.",
+      "amendmentProposedTitle": "تعديل مقترح على الاتفاق",
+      "amendmentProposedBody": "في اقتراح بتعديل اتفاق التبادل — راجع التفاصيل.",
+      "amendmentDecidedTitle": "اتحسم اقتراح تعديل الاتفاق",
+      "amendmentDecidedBody": "راجع اتفاق التبادل عشان تشوف النتيجة.",
+      "defaultTitle": "إشعار جديد"
     },
     "emptyTitle": "مفيش إشعارات لسه",
     "emptyDescription": "أي تحديث يخص حسابك أو مؤسستك هيظهر هنا.",
     "loading": "بنحمّل الإشعارات…",
-    "error": "ما قدرناش نحمّل الإشعارات. جرّب تاني."
+    "error": "ما قدرناش نحمّل الإشعارات. جرّب تاني.",
+    "loadingMore": "بنحمّل المزيد…",
+    "errorTitle": "الإشعارات مش متاحة دلوقتي",
+    "retry": "جرّب تاني",
+    "unread": "غير مقروء"
   },
   "messages": {
     "title": "الرسائل",
@@ -102,7 +113,7 @@
       "initialValue": "القيمة المبدئية",
       "assignedMember": "العضو المكلَّف",
       "agreement": "الاتفاق",
-      "agreementVersion": "النسخة ١",
+      "agreementVersion": "النسخة {version}",
       "agreementNotWritten": "لسه ما اتكتبش",
       "market": "السوق",
       "namliya": "نملية",
@@ -156,7 +167,18 @@
         "specialTerms": "شروط خاصة",
         "supplierTerms": "شروط المورد",
         "cashDeposit": "تأمين نقدي",
-        "supervision": "الإشراف"
+        "supervision": "الإشراف",
+        "hours": "الساعات",
+        "hourlyRate": "سعر الساعة",
+        "startDate": "تاريخ البدء",
+        "endDate": "تاريخ الانتهاء",
+        "shahamhamValue": "القيمة بالشهمهم",
+        "materialSupervisionHours": "ساعات الإشراف المادي",
+        "materialSupervisionShahamham": "شهمهم الإشراف المادي",
+        "conditions": "الشروط",
+        "materialConditions": "شروط المواد",
+        "cashDepositEgp": "تأمين نقدي",
+        "hasExternalVat14Percent": "ض.ق.م ١٤٪"
       },
       "values": {
         "deliverables": "دليل ورشة مصمَّم ٢٨ صفحة، جاهز للطباعة وبنسخة رقمية للقراءة على الشاشة.",
@@ -173,7 +195,25 @@
         "text": "الاتفاق ده النسخة النافذة — أكّدها الطرفان.",
         "bold": "أي تعديل بيتبعت للطرف التاني وما بينفذش غير لما يقبله.",
         "editButton": "عدّل الاتفاق"
-      }
+      },
+      "missing": "البنود دي مطلوبة عشان يتقفل الاتفاق:"
+    },
+    "errors": {
+      "generic": "حصل مشكلة، جرّب تاني",
+      "RECIPIENT_INSUFFICIENT_FUNDS": "رصيد الشهمهم مش كفاية",
+      "PROVIDER_MONTHLY_CAP_EXCEEDED": "المقدِّم وصل الحد الشهري",
+      "OFFER_CHANGED": "العرض اتغيّر — راجعه تاني",
+      "ORG_ADMIN_REQUIRED": "لازم مدير المؤسسة يعمل الخطوة دي",
+      "PENDING_AMENDMENT": "فيه تعديل معلّق — استنّى الرد الأول",
+      "INVALID_TERMS": "البنود فيها خطأ",
+      "AGREEMENT_LOCKED": "الاتفاق مقفول",
+      "AGREEMENT_VERSION_CHANGED": "نسخة الاتفاق اتغيّرت — حمّل من تاني",
+      "AMENDMENT_REVISION_CHANGED": "التعديل اتغيّر — حمّل من تاني",
+      "AMENDMENT_ALREADY_PENDING": "فيه تعديل معلّق بالفعل",
+      "NO_CHANGES": "مفيش تغييرات — غيّر بند واحد على الأقل",
+      "INCOMPLETE_DECISIONS": "لازم تقبل أو ترفض كل البنود",
+      "LEDGER_UNAVAILABLE": "خدمة الرصيد مش متاحة — جرّب بعدين",
+      "fileTooLarge": "الملف أكبر من ٨ ميجا"
     },
     "amendments": {
       "title": "حلقة اقترحت تعديلين على الاتفاق",
@@ -192,6 +232,14 @@
         "link1Size": "رابط · مشكاة · النهارده"
       }
     },
+    "loading": "بنحمّل المحادثات…",
+    "empty": "مفيش محادثات لسه",
+    "emptyDescription": "المحادثات مع المقدمين أو المتلقين هتظهر هنا أول ما يبدأ تبادل.",
+    "noMessages": "مفيش رسائل لسه",
+    "noFiles": "مفيش ملفات لسه",
+    "regarding": "بخصوص: {subject} · {value} شهمهم",
+    "shahamham": "شهمهم",
+    "hours": "ساعة",
     "composer": {
       "placeholder": "اكتب رسالتك…",
       "attach": "إرفاق ملف",
@@ -234,6 +282,14 @@
         "saveDraft": "احفظ كمسودة",
         "cancel": "إلغاء"
       }
+    },
+    "unavailableTitle": "المحادثة دي مش متاحة",
+    "unavailableDescription": "ممكن تكون اتشالت، أو إنت مش طرف فيها.",
+    "noMessagesDescription": "الرسايل بينك وبين الطرف التاني هتظهر هنا.",
+    "noFilesDescription": "الملفات اللي بتتبعت في المحادثة هتظهر هنا.",
+    "amendmentBar": {
+      "review": "مراجعة التعديل",
+      "edit": "تعديل التعديل"
     }
   },
   "announcements": {
@@ -334,7 +390,9 @@
       "titleLabel": "عنوان اللقاء",
       "titlePlaceholder": "مثال: لقاء أكتوبر — عن التوثيق المشترك",
       "dateLabel": "المعاد",
-      "datePlaceholder": "٢٢ أكتوبر · ٦:٠٠ م",
+      "datePlaceholder": "٢٢ أكتوبر",
+      "timeLabel": "الوقت",
+      "timePlaceholder": "٦:٠٠ م",
       "placeLabel": "المكان",
       "placePlaceholder": "مقر مشكاة — الدقي",
       "agendaLabel": "الأجندة",
@@ -349,6 +407,7 @@
       "deferredTitle": "دوركم اتأجّل",
       "deferredBody": "النظام دعا <org>استوديو الورشة</org> لاستضافة لقاء أكتوبر، ودوركم اتنقل لآخر ترتيب ٢٠٢٥. مفيش أي أثر على عضويتكم ولا رصيدكم."
     },
-    "meetingHostEntry": "افتح دور الاستضافة"
+    "meetingHostEntry": "افتح دور الاستضافة",
+    "detailErrorDescription": "ممكن يكون اتشال، أو مش موجّه ليك."
   }
 }

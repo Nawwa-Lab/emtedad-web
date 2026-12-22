@@ -11,16 +11,18 @@ import LanternIcon from '@/icons/lantern.svg'
 import StarIcon from '@/icons/star.svg'
 import WaveIcon from '@/icons/wave.svg'
 import { formatNumber } from '@/lib/utils'
+import { formatDate } from '@/lib/utils/date-time'
+import { ratingsApi } from '@/services/ratings/api'
+import type { BadgeLevel, SubmitEvaluationInput } from '@/services/ratings/types'
+import { ApiError } from '@/services/http/error'
 import { cn } from 'cn'
 import { ChevronLeft } from 'lucide-react'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
-import type { ExchangeRating, ExchangeRatingCriterion } from './data'
+import type { ExchangeRatingData } from './page'
 
-type SealKey = 'elite' | 'pro' | 'basic'
-
-const seals: { key: SealKey; icon: typeof StarIcon }[] = [
+const seals: { key: BadgeLevel; icon: typeof StarIcon }[] = [
   { key: 'elite', icon: StarIcon },
   { key: 'pro', icon: HandIcon },
   { key: 'basic', icon: WaveIcon },
@@ -35,14 +37,20 @@ const sheetTitleClass =
 const sheetIconClass = 'grid h-8.5 w-8 shrink-0 place-items-center overflow-hidden'
 const sheetSubClass = 'mt-2.25 mb-5 font-body text-[16px] font-medium leading-[1.95] text-soft'
 
-export function ExchangeRatingForm({ exchange }: { exchange: ExchangeRating }) {
+export function ExchangeRatingForm({
+  data,
+  onSubmitted,
+}: {
+  data: ExchangeRatingData
+  onSubmitted: () => void
+}) {
   const t = useTranslations('exchangeRating')
   const tg = useTranslations('global')
   const locale = useLocale()
-  const [overall, setOverall] = useState<SealKey | null>(null)
+  const [overall, setOverall] = useState<BadgeLevel | null>(null)
   const [breakdownOpen, setBreakdownOpen] = useState(false)
   const breakdownRef = useRef<HTMLElement>(null)
-  const [criteria, setCriteria] = useState<Partial<Record<ExchangeRatingCriterion, SealKey>>>({})
+  const [criteria, setCriteria] = useState<Partial<Record<string, BadgeLevel>>>({})
   const [prompts, setPrompts] = useState<Record<(typeof promptKeys)[number], string>>({
     gains: '',
     advice: '',
@@ -50,26 +58,28 @@ export function ExchangeRatingForm({ exchange }: { exchange: ExchangeRating }) {
     challenges: '',
     recommend: '',
   })
+  const [submitting, setSubmitting] = useState(false)
 
   const n = (value: number) => formatNumber(value, { locale })
-  const counterpartyName = t(`counterparties.${exchange.counterparty.nameKey}`)
-  const closedOn = new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-US', {
-    day: 'numeric',
-    month: 'long',
-  }).format(new Date(exchange.closedOn))
-  const headline = `${t(`exchanges.${exchange.titleKey}`)} — ${t('sessions', {
-    count: n(exchange.sessions),
-  })} · ${t('closedOn', { date: closedOn })}`
-  const summary = t('summary', {
-    value: n(exchange.value),
-    currency: tg('currency'),
-    hours: n(exchange.hours),
-    rate: n(exchange.hourlyRate),
-    milestones: n(exchange.milestones),
-  })
+  const counterpartyName = data.counterpartyName
 
-  const missing = exchange.criteria.filter((criterion) => !criteria[criterion]).length
-  const ready = Boolean(overall) && (!breakdownOpen || missing === 0)
+  const review = promptKeys
+    .map((k) => prompts[k].trim())
+    .filter(Boolean)
+    .join('\n\n')
+  const reviewInvalid = review.length > 0 && (review.length < 10 || review.length > 2000)
+  const missing = data.criteria.filter((criterion) => !criteria[criterion]).length
+  const ready = Boolean(overall) && (!breakdownOpen || missing === 0) && !reviewInvalid
+
+  const hint = !overall
+    ? t('hintSelectOverall')
+    : breakdownOpen && missing > 0
+      ? t('hintCompleteBreakdown')
+      : review.length > 0 && review.length < 10
+        ? t('hintReviewShort')
+        : review.length > 2000
+          ? t('hintReviewLong')
+          : null
 
   const toggleBreakdown = () => {
     const next = !breakdownOpen
@@ -81,15 +91,36 @@ export function ExchangeRatingForm({ exchange }: { exchange: ExchangeRating }) {
       )
   }
 
-  const submit = () => {
-    if (!ready) return
-    toast.add({ title: t('submitted') })
+  const submit = async () => {
+    if (!ready || !overall || submitting) return
+    setSubmitting(true)
+    try {
+      await ratingsApi.submit({
+        exchangeId: data.exchangeId,
+        overallBadge: overall,
+        criterionBadges: breakdownOpen
+          ? (criteria as SubmitEvaluationInput['criterionBadges'])
+          : undefined,
+        review: review || undefined,
+      })
+      toast.add({ title: t('submitted') })
+      onSubmitted()
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 409) {
+        toast.add({ title: t('alreadyRated.title') })
+        onSubmitted()
+      } else {
+        toast.add({ title: t('submitError') })
+      }
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
     <div className="mx-auto max-w-245">
       <Link
-        href="/namliya/my-offers"
+        href={`/exchange/${data.exchangeId}/conversation`}
         className="mb-4 inline-flex items-center gap-2.5 font-body text-[15.5px] font-bold text-ink"
       >
         <span className="grid size-9.5 shrink-0 place-items-center rounded-full border-[2.5px] border-ink bg-surface p-2.25 text-ink shadow-[3px_3px_0] shadow-ink">
@@ -100,9 +131,20 @@ export function ExchangeRatingForm({ exchange }: { exchange: ExchangeRating }) {
 
       <div className="mb-6.5 flex flex-wrap items-end gap-5">
         <h1 className="font-display text-[clamp(44px,5.4vw,70px)]/[1.14] font-normal max-[520px]:text-[40px]">
-          {t(`titles.${exchange.side}`)}
+          {t(`titles.${data.ratedRole}`)}
         </h1>
-        <p className="pb-1.5 font-body text-[17px] font-medium text-soft">{headline}</p>
+        {data.closedOn && (
+          <p className="pb-1.5 font-body text-[17px] font-medium text-soft">
+            {t('closedOn', {
+              date: formatDate(data.closedOn, {
+                locale,
+                day: 'numeric',
+                month: 'long',
+                year: undefined,
+              }),
+            })}
+          </p>
+        )}
       </div>
 
       <div className="mb-6 flex flex-wrap items-center gap-4 rounded-panel border-3 border-ink bg-surface px-6 py-5 shadow-[6px_6px_0] shadow-ink">
@@ -111,19 +153,21 @@ export function ExchangeRatingForm({ exchange }: { exchange: ExchangeRating }) {
         </span>
         <div className="min-w-45 flex-1">
           <span className="block font-body text-[12.5px] font-bold text-soft">
-            {t(`rateLabels.${exchange.side}`)}
+            {t(`rateLabels.${data.ratedRole}`)}
           </span>
           <b className="mt-1 block font-display text-[25px] leading-[1.2] font-normal">
             <Link
-              href={exchange.counterparty.profileHref}
+              href={data.counterpartyHref}
               className="inline border-b-[2.5px] border-red pb-px font-extrabold text-ink hover:text-red"
             >
               {counterpartyName}
             </Link>
           </b>
-          <p className="mt-1.25 font-body text-[14px] font-semibold leading-[1.7] text-soft">
-            {summary}
-          </p>
+          {data.value > 0 && (
+            <p className="mt-1.25 font-body text-[14px] font-semibold leading-[1.7] text-soft">
+              {n(data.value)} {tg('currency')}
+            </p>
+          )}
         </div>
       </div>
 
@@ -215,7 +259,7 @@ export function ExchangeRatingForm({ exchange }: { exchange: ExchangeRating }) {
           </h2>
           <p className={sheetSubClass}>{t('breakdownSubtitle')}</p>
 
-          {exchange.criteria.map((criterion) => {
+          {data.criteria.map((criterion) => {
             const isMissing = !criteria[criterion]
 
             return (
@@ -319,6 +363,7 @@ export function ExchangeRatingForm({ exchange }: { exchange: ExchangeRating }) {
                   setPrompts((current) => ({ ...current, [key]: event.target.value }))
                 }
                 placeholder={t('optional')}
+                maxLength={2000}
                 className="min-h-19 rounded-field border-[2.5px] bg-surface px-3.75 py-3 text-[15px] font-medium focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue"
               />
             </div>
@@ -330,21 +375,21 @@ export function ExchangeRatingForm({ exchange }: { exchange: ExchangeRating }) {
         <div className="flex flex-wrap items-center gap-3">
           <Button
             type="button"
-            onClick={submit}
-            disabled={!ready}
+            onClick={() => void submit()}
+            disabled={!ready || submitting}
             className="h-auto px-6.5 py-2.75 text-[16px] disabled:border-ink/45 disabled:bg-[#cfc4ac] disabled:text-ink/50 disabled:opacity-100 disabled:shadow-[4px_4px_0_rgba(26,23,20,0.35)] max-[520px]:px-5 max-[520px]:py-2.5 max-[520px]:text-[15px]"
           >
             {t('submit')}
           </Button>
           <Link
-            href="/namliya/my-offers"
+            href={`/exchange/${data.exchangeId}/conversation`}
             className="inline-flex items-center justify-center rounded-full border-[2.5px] border-ink bg-surface px-5.5 py-2.5 font-body text-[15px] font-bold text-ink hover:bg-gold"
           >
             {t('notNow')}
           </Link>
-          {!ready && (
+          {hint && (
             <span className="mt-1.75 min-w-45 flex-1 font-body text-[13.5px] font-semibold leading-[1.7] text-soft">
-              {overall ? t('hintCompleteBreakdown') : t('hintSelectOverall')}
+              {hint}
             </span>
           )}
         </div>

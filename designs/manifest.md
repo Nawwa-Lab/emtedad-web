@@ -4,17 +4,17 @@
 
 ## Migration progress
 
-**Status: In progress** — `██████████████████░░` **92% (99/108)**
+**Status: In progress** — `███████████████████░` **98% (106/108)**
 
 | Work status                         | Rows |
 | ----------------------------------- | ---: |
-| Completed (`migrated` + `done`)     |   99 |
+| Completed (`migrated` + `done`)     |  106 |
 | Awaiting visual review (`existing`) |    0 |
-| Not started (`proposed`)            |    9 |
+| Not started (`proposed`)            |    2 |
 
 | Family          | Progress          | Complete | Review | Proposed | Total |
 | --------------- | ----------------- | -------: | -----: | -------: | ----: |
-| account         | `░░░░░░░░░░` 0%   |        0 |      0 |        1 |     1 |
+| account         | `██████████` 100% |        1 |      0 |        0 |     1 |
 | agreements      | `██████████` 100% |        2 |      0 |        0 |     2 |
 | alaesh          | `██████████` 100% |        4 |      0 |        0 |     4 |
 | announcements   | `█████░░░░░` 50%  |        1 |      0 |        1 |     2 |
@@ -31,13 +31,13 @@
 | management      | `██████████` 100% |        2 |      0 |        0 |     2 |
 | member          | `██████████` 100% |        1 |      0 |        0 |     1 |
 | namliya         | `██████████` 100% |        9 |      0 |        0 |     9 |
-| office          | `█░░░░░░░░░` 17%  |        1 |      0 |        5 |     6 |
+| office          | `██████████` 100% |        6 |      0 |        0 |     6 |
 | organization    | `██████████` 100% |        4 |      0 |        0 |     4 |
 | ratings         | `██████████` 100% |        2 |      0 |        0 |     2 |
 | search          | `██████████` 100% |        1 |      0 |        0 |     1 |
 | shared states   | `██████████` 100% |        1 |      0 |        0 |     1 |
 | shbeik          | `██████████` 100% |        2 |      0 |        0 |     2 |
-| team            | `███████░░░` 75%  |        3 |      0 |        1 |     4 |
+| team            | `██████████` 100% |        4 |      0 |        0 |     4 |
 | transfers       | `░░░░░░░░░░` 0%   |        0 |      0 |        1 |     1 |
 
 ## Agent workflow
@@ -152,11 +152,11 @@ For one migration batch, read only the selected entries and their source HTML. C
 - **Reuse first:** `components/AnimatedNumber.tsx`, `components/ProgressMeter.tsx`, `components/RoleRouteGuard.tsx`
 - **Notes:** Implemented with typed fixture data (`data.ts`). Point pools, share/decay figures, and cycle history all render from fixtures. Hakima card on the balances overview is disabled pending a backend endpoint. The page itself is fully functional and navigable.
 
-**`designs/panel-14-favourites.html`** — account · ![proposed](https://img.shields.io/badge/proposed-yellow)
+**`designs/panel-14-favourites.html`** — account · ![migrated](https://img.shields.io/badge/migrated-green)
 
-- **Target:** `app/[lang]/(dashboard)/maktab/favourites/page.tsx`
-- **Reuse first:** `components/MaktabOfficeNav.tsx`, `components/ui/button.tsx`, `components/ui/dialog.tsx`, `components/RoleRouteGuard.tsx`
-- **Notes:** Not implemented: no favourites page exists. Market filters, saved cards, and their detail dialogs need typed fixtures; saving and removing await the favourites API.
+- **Target:** `app/[lang]/(dashboard)/maktab/saved/page.tsx`
+- **Reuse first:** `components/MaktabOfficeNav.tsx`, `@/icons/circles.svg`, `@/icons/plant.svg`, `@/icons/star.svg`, `@/icons/target.svg`
+- **Notes:** Saved/favourites page with market filter chips, 2-col card grid, and detail overlay dialog. All roles. Fixture data in `maktab/saved/data.ts`. Locale namespace `maktabSaved`.
 
 **`designs/panel-15-team-management.html`** — team · ![migrated](https://img.shields.io/badge/migrated-green)
 
@@ -168,7 +168,7 @@ For one migration batch, read only the selected entries and their source HTML. C
 
 - **Target:** `app/[lang]/(dashboard)/maktab/team/invite/page.tsx`
 - **Reuse first:** `components/InvitationIssueForm.tsx`, `components/RoleRouteGuard.tsx`, `components/ui/*`
-- **Notes:** Name/email invitation form integrated with the identity API; pending invitations remain typed fixtures. Team links now target `/maktab/team/admins` and `/maktab/team/assignments`.
+- **Notes:** Name/email invitation form integrated with the identity API; pending invitations remain typed fixtures. Team links now target `/maktab/team/admins` and `/maktab/team/tasks`.
 
 **`designs/panel-17-admins.html`** — team · ![migrated](https://img.shields.io/badge/migrated-green)
 
@@ -176,11 +176,11 @@ For one migration batch, read only the selected entries and their source HTML. C
 - **Reuse first:** `components/MaktabTeamNav.tsx`, `components/StatusBadge.tsx`, `components/ui/avatar.tsx`, `components/ui/button.tsx`, `components/RoleRouteGuard.tsx`
 - **Notes:** Current admins and promotable members fetched from the identity workspace API (`/views/organizations/:id/admins` and `/team`); promote/demote call the organizations API; last-admin protection is client-side. Logged-in admin renders first with a "You" badge. Avatars use the shared `Avatar` component; rating badges use `StatusBadge` pill shape.
 
-**`designs/panel-18-assignments.html`** — team · ![proposed](https://img.shields.io/badge/proposed-yellow)
+**`designs/panel-18-assignments.html`** — team · ![migrated](https://img.shields.io/badge/migrated-green)
 
-- **Target:** `app/[lang]/(dashboard)/maktab/team/assignments/page.tsx`
-- **Reuse first:** `components/MaktabTeamNav.tsx`, `components/ui/dialog.tsx`, `components/ui/toast.tsx`, `components/RoleRouteGuard.tsx`
-- **Notes:** Not implemented: no assignments page exists. Assignment cards, status filters, and the create-assignment dialog need typed fixtures; approval and creation await the assignments API.
+- **Target:** `app/[lang]/(dashboard)/maktab/team/tasks/page.tsx`
+- **Reuse first:** `components/MaktabOfficeNav.tsx`, `components/MaktabTeamNav.tsx`, `components/RoleRouteGuard.tsx`
+- **Notes:** Task/assignment page with status filter chips, task cards with approval flow. `org_admin` only. Fixture data in `maktab/team/tasks/data.ts`. Locale namespace `maktabTasks`.
 
 **`designs/panel-19-notifications.html`** — communication · ![migrated](https://img.shields.io/badge/migrated-green)
 
@@ -195,27 +195,27 @@ For one migration batch, read only the selected entries and their source HTML. C
 
 **`designs/panel-21-conversation.html`** — communication · ![migrated](https://img.shields.io/badge/migrated-green)
 
-- **Target:** `app/[lang]/(dashboard)/maktab/messages/[id]/page.tsx`
-- **Reuse first:** `components/ui/avatar.tsx`, `components/ui/card.tsx`, `components/ui/button.tsx`, `app/[lang]/(dashboard)/maktab/messages/tag-badge.tsx`, `app/[lang]/(dashboard)/maktab/messages/[id]/conversation.tsx`
-- **Notes:** Shared Conversation component covers header facts, tabs, thread, agreement, amendments, and files.
+- **Target:** `app/[lang]/(dashboard)/exchange/[id]/layout.tsx` + `app/[lang]/(dashboard)/exchange/[id]/conversation/page.tsx`
+- **Reuse first:** `components/ui/avatar.tsx`, `components/ui/card.tsx`, `components/ui/button.tsx`, `app/[lang]/(dashboard)/exchange/[id]/_components/exchange-header.tsx`, `app/[lang]/(dashboard)/exchange/[id]/_components/helpers.ts`
+- **Notes:** Decomposed into exchange-centric layout with tab navigation and three child routes (conversation, agreement, files).
 
 **`designs/panel-21a-conversation-create-contract.html`** — communication · ![migrated](https://img.shields.io/badge/migrated-green)
 
-- **Target:** `app/[lang]/(dashboard)/maktab/messages/[id]/contract/create/page.tsx`
-- **Reuse first:** `components/ui/avatar.tsx`, `components/ui/card.tsx`, `components/ui/button.tsx`, `components/ui/dialog.tsx`, `components/ui/input.tsx`, `components/ui/textarea.tsx`, `app/[lang]/(dashboard)/maktab/messages/tag-badge.tsx`, `app/[lang]/(dashboard)/maktab/messages/[id]/conversation.tsx`
-- **Notes:** Shared Conversation in its no-agreement state; create-contract dialog opens on the route.
+- **Target:** `app/[lang]/(dashboard)/exchange/[id]/agreement/create/page.tsx`
+- **Reuse first:** `components/ui/button.tsx`, `components/ui/dialog.tsx`, `components/ui/input.tsx`, `components/ui/textarea.tsx`
+- **Notes:** Agreement creation dialog inside the exchange layout; uses exchange ID directly via `useExchange()` context.
 
 **`designs/panel-22-agreement.html`** — agreements · ![migrated](https://img.shields.io/badge/migrated-green)
 
-- **Target:** `app/[lang]/(dashboard)/maktab/agreements/[id]/page.tsx`
-- **Reuse first:** `components/ui/card.tsx`, `components/ui/badge.tsx`, `components/ui/button.tsx`, `components/ui/dialog.tsx`, `app/[lang]/(dashboard)/maktab/agreements/[id]/diff-box.tsx`
-- **Notes:** Shared DiffBox with panel-22_1; pending proposal, history versions with timeline, and edit dialog that routes to amendments.
+- **Target:** `app/[lang]/(dashboard)/exchange/[id]/agreement/page.tsx`
+- **Reuse first:** `components/ui/card.tsx`, `components/ui/badge.tsx`, `components/ui/button.tsx`, `app/[lang]/(dashboard)/exchange/[id]/_components/diff-box.tsx`
+- **Notes:** Agreement terms and lock notice inside the exchange layout; amendments card links to the amendments sub-route.
 
 **`designs/panel-22_1-agreement-amendments.html`** — agreements · ![migrated](https://img.shields.io/badge/migrated-green)
 
-- **Target:** `app/[lang]/(dashboard)/maktab/agreements/[id]/amendments/page.tsx`
-- **Reuse first:** `components/ui/card.tsx`, `components/ui/badge.tsx`, `components/ui/button.tsx`, `components/ui/dialog.tsx`, `app/[lang]/(dashboard)/maktab/agreements/[id]/diff-box.tsx`
-- **Notes:** Shared DiffBox with panel-22; per-row/all settle state machine swaps to the empty state after 700ms.
+- **Target:** `app/[lang]/(dashboard)/exchange/[id]/agreement/amendments/page.tsx`
+- **Reuse first:** `components/ui/card.tsx`, `components/ui/badge.tsx`, `components/ui/button.tsx`, `app/[lang]/(dashboard)/exchange/[id]/_components/diff-box.tsx`, `app/[lang]/(dashboard)/exchange/[id]/_components/fixture-data.ts`
+- **Notes:** Shared DiffBox; per-row/all settle state machine swaps to the empty state after 700ms. Uses fixture data until backend amendments endpoint is ready.
 
 **`designs/panel-23-namliya-browse.html`** — namliya · ![migrated](https://img.shields.io/badge/migrated-green)
 
@@ -235,9 +235,9 @@ For one migration batch, read only the selected entries and their source HTML. C
 
 **`designs/panel-26-request-form.html`** — namliya · ![migrated](https://img.shields.io/badge/migrated-green)
 
-- **Target:** `app/[lang]/(dashboard)/namliya/requests/create/page.tsx`
+- **Target:** `app/[lang]/(dashboard)/exchange/create/page.tsx`
 - **Reuse first:** `components/Form.tsx`, `components/ImageDropzone.tsx`, `components/ui/*`
-- **Notes:** Request form with unit pills, dates, notes, success state, service summary, and balance breakdown from typed fixtures.
+- **Notes:** Exchange request form accepting `offerId` query param. API-integrated: fetches offer detail and balance, calls `exchangesApi.createRequest()` on submit.
 
 **`designs/panel-27-post-service.html`** — namliya · ![migrated](https://img.shields.io/badge/migrated-green)
 
@@ -580,25 +580,25 @@ For one migration batch, read only the selected entries and their source HTML. C
 
 - **Target:** `app/[lang]/(dashboard)/maktab/page.tsx` (gateway) + `app/[lang]/(dashboard)/maktab/worker-office.tsx`
 - **Reuse first:** `components/RoleRouteGuard.tsx`
-- **Notes:** Role-aware gateway redirects org_admin → /maktab/balances, emtedad_admin → /maktab/teams, community → /maktab/public; team_worker renders inline WorkerOffice with 5 in-page tabs and 3 quick-link cards. Balance tab fetches from the identity workspace API (`/views/offices/worker`); other tabs (messages, notifications, reviews, favourites) keep typed fixtures. Locale namespace `maktabWorker`.
+- **Notes:** Role-aware gateway redirects org_admin → /maktab/balances, emtedad_admin → /maktab/teams, community → /maktab/public; team_worker renders inline WorkerOffice with 5 in-page tabs and 3 quick-link cards. Balance tab fetches from the identity workspace API (`/views/offices/worker`); the messages, notifications, reviews and favourites tabs are API-integrated. Locale namespace `maktabWorker`.
 
-**`designs/panel-78-operations.html`** — office · ![proposed](https://img.shields.io/badge/proposed-yellow)
+**`designs/panel-78-operations.html`** — office · ![migrated](https://img.shields.io/badge/migrated-green)
 
-- **Target:** `app/[lang]/(dashboard)/maktab/operations/page.tsx`
+- **Target:** `app/[lang]/(dashboard)/maktab/exchanges/page.tsx`
 - **Reuse first:** `components/RoleRouteGuard.tsx`
-- **Notes:** Not implemented: no operations page exists. Section tabs (off/ask), market filter chips, grouped operation cards with status colors. `RoleRouteGuard roles={['team_worker']}`. Locale namespace `maktabOperations`.
+- **Notes:** Worker exchanges page with offers/asks tabs, market filter chips, operation cards with status and exchange links. `team_worker` only. Fixture data in `maktab/exchanges/data.ts`. Locale namespace `maktabExchanges`.
 
-**`designs/panel-79-my-drafts.html`** — office · ![proposed](https://img.shields.io/badge/proposed-yellow)
+**`designs/panel-79-my-drafts.html`** — office · ![migrated](https://img.shields.io/badge/migrated-green)
 
-- **Target:** `app/[lang]/(dashboard)/maktab/drafts/page.tsx`
+- **Target:** `app/[lang]/(dashboard)/maktab/listing-drafts/page.tsx`
 - **Reuse first:** `components/RoleRouteGuard.tsx`
-- **Notes:** Not implemented: no drafts page exists. Draft filter chips (all/d/p/r), draft cards with type tag, market, date, price, and owner/edit notes. `RoleRouteGuard roles={['team_worker']}`. Locale namespace `maktabDrafts`.
+- **Notes:** Listing drafts page with status filter tabs (all/draft/published/rejected), draft cards with edit/resubmit/unpublish actions. `team_worker` only. Fixture data in `maktab/listing-drafts/data.ts`. Locale namespace `maktabDrafts`.
 
-**`designs/panel-80-my-personal-asks.html`** — office · ![proposed](https://img.shields.io/badge/proposed-yellow)
+**`designs/panel-80-my-personal-asks.html`** — office · ![migrated](https://img.shields.io/badge/migrated-green)
 
-- **Target:** `app/[lang]/(dashboard)/maktab/my-asks/page.tsx`
+- **Target:** `app/[lang]/(dashboard)/maktab/personal-requests/page.tsx`
 - **Reuse first:** `components/RoleRouteGuard.tsx`
-- **Notes:** Not implemented: no my-asks page exists. Ask filter chips (all/q/w/d), ask cards with provider, meta, bottom tag, and action buttons/links. `RoleRouteGuard roles={['team_worker']}`. Locale namespace `maktabMyAsks`.
+- **Notes:** Personal exchange requests page with status filter tabs, request cards with provider info, conversation links, withdraw/rate actions. `team_worker` only. Fixture data in `maktab/personal-requests/data.ts`. Locale namespace `maktabPersonal`.
 
 **`designs/panel-81-public-landing.html`** — landing · ![done](https://img.shields.io/badge/done-green)
 
@@ -612,17 +612,17 @@ For one migration batch, read only the selected entries and their source HTML. C
 - **Reuse first:** Existing completed page; no migration work
 - **Notes:** Completed landing scope.
 
-**`designs/panel-82-public-office.html`** — office · ![proposed](https://img.shields.io/badge/proposed-yellow)
+**`designs/panel-82-public-office.html`** — office · ![migrated](https://img.shields.io/badge/migrated-green)
 
-- **Target:** `app/[lang]/(dashboard)/maktab/public/page.tsx`
+- **Target:** `app/[lang]/(dashboard)/maktab/community/page.tsx`
 - **Reuse first:** `components/CommunityRouteGuard.tsx`
-- **Notes:** Not implemented: no public office page exists. Profile card, 5 in-page tabs (bal/messages/notif/rev/fav) with balance stats, message rows, notification items, review seals, and favourite cards. `CommunityRouteGuard`. Locale namespace `maktabPublic`.
+- **Notes:** Community member office hub with profile card, 5 inline tabs (balances/messages/notifications/reviews/saved). All tabs are API-integrated. `CommunityRouteGuard`. Locale namespace `maktabCommunity`.
 
-**`designs/panel-83-team-office.html`** — office · ![proposed](https://img.shields.io/badge/proposed-yellow)
+**`designs/panel-83-team-office.html`** — office · ![migrated](https://img.shields.io/badge/migrated-green)
 
-- **Target:** `app/[lang]/(dashboard)/maktab/teams/page.tsx`
-- **Reuse first:** `components/AnimatedNumber.tsx`, `components/RoleRouteGuard.tsx`
-- **Notes:** Not implemented: no teams office page exists. Hash-tab page (net/bud/in/msg) for `emtedad_admin`. Locale namespace `maktabTeams`.
+- **Target:** `app/[lang]/(dashboard)/maktab/network/page.tsx`
+- **Reuse first:** `components/RoleRouteGuard.tsx`
+- **Notes:** Emtedad admin network overview with 4 tabs (network/budget/inbox/messages). Network stats grid, impact stats, support tickets, member feedback. `emtedad_admin` only. Fixture data in `maktab/network/data.ts`. Locale namespace `maktabNetwork`.
 
 **`designs/panel-84-org-management.html`** — management · ![migrated](https://img.shields.io/badge/migrated-green)
 
@@ -664,13 +664,13 @@ For one migration batch, read only the selected entries and their source HTML. C
 
 - **Target:** `app/[lang]/(dashboard)/exchange/[id]/rating/page.tsx`
 - **Reuse first:** `components/ui/button.tsx`, `components/ui/textarea.tsx`, `components/ui/toast.tsx`
-- **Notes:** Combined with panel-88a into a single parameterized page. Provider variant uses 5 criteria; fixture `ex-1041`. Overall seal, optional breakdown, text prompts, and submit logic. Locale namespace `exchangeRating`.
+- **Notes:** Combined with panel-88a into a single parameterized page. API-integrated via `GET /ratings/pending` + `GET /ratings/exchange/:id`; subject and direction come from the pending row. Provider variant uses 5 criteria. Overall seal, optional breakdown, text prompts, and submit logic. Locale namespace `exchangeRating`.
 
 **`designs/panel-88a-rate-recipient.html`** — ratings · ![migrated](https://img.shields.io/badge/migrated-green)
 
 - **Target:** `app/[lang]/(dashboard)/exchange/[id]/rating/page.tsx`
 - **Reuse first:** `components/ui/button.tsx`, `components/ui/textarea.tsx`, `components/ui/toast.tsx`
-- **Notes:** Combined with panel-88 into a single parameterized page. Recipient variant uses 3 criteria; fixture `ex-1042`. Shares `rating-form.tsx` component and `data.ts` fixtures with provider variant.
+- **Notes:** Combined with panel-88 into a single parameterized page. API-integrated via `GET /ratings/pending` + `GET /ratings/exchange/:id`; subject and direction come from the pending row. Recipient variant uses 3 criteria. Shares `rating-form.tsx` component with provider variant.
 
 **`designs/panel-89-complete-and-transfer.html`** — transfers · ![proposed](https://img.shields.io/badge/proposed-yellow)
 

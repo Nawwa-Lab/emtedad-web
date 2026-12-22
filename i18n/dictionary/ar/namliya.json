@@ -105,7 +105,8 @@
     "complain": "عاتب",
     "rateExperience": "قيّم التجربة",
     "viewAgreement": "شوف الاتفاق",
-    "viewRating": "شوف التقييم"
+    "viewRating": "شوف التقييم",
+    "withdrawConfirm": "متأكد إنك عايز تسحب الطلب ده؟"
   },
   "namliyaService": {
     "backToNamliya": " رجوع للنملية",
@@ -197,9 +198,11 @@
       "serviceHoursRequired": "الرجاء اختيار عدد ساعات الخدمة",
       "hourlyRateRequired": "الرجاء تحديد سعر الساعة",
       "memberRequired": "الرجاء تعيين عضو مسؤول",
-      "specificDurationRequired": "الرجاء تحديد المدة"
+      "specificDurationRequired": "الرجاء تحديد المدة",
+      "durationRangeInvalid": "تاريخ النهاية لازم يكون بعد تاريخ البداية"
     },
     "limitsTitle": "سقفكم الشهري",
+    "limitInfoText": "السقف بيتجدد أول كل شهر، و٨٠ شهمهم بيتضافوا مع كل عضو فريق جديد.",
     "user": "المستخدَم",
     "cardInfo": "إنتِ مديرة — فالنشر بيتم على طول.",
     "cardDesc": "لو عضو فريق ملأ النموذج ده، بيتحفظ كـ«مسودة» وبيستنى اعتمادكم قبل ما يظهر على نملية."
@@ -292,7 +295,8 @@
       "supervisorRequired": "الرجاء اختيار المشرف",
       "supervisorPriceRequired": "الرجاء إدخال ساعات الإشراف",
       "supervisorPricePositive": "ساعات الإشراف يجب أن تكون رقمًا موجبًا",
-      "specificDurationRequired": "الرجاء تحديد المدة"
+      "specificDurationRequired": "الرجاء تحديد المدة",
+      "durationRangeInvalid": "تاريخ النهاية لازم يكون بعد تاريخ البداية"
     }
   },
   "namliyaDrafts": {
@@ -352,8 +356,11 @@
     "onExchangeValue": "على قيمة المقايضة",
     "afterApproval": "بعد الاعتماد",
     "balanceNote": "الشهمهم ما بيتخصمش دلوقتي — بيتخصم بعد ما تعتمدوا التسليم.",
+    "missingOffer": "لم يتم تحديد العرض المطلوب.",
+    "submitError": "حدث خطأ أثناء إرسال الطلب. حاول مرة تانية.",
     "validation": {
-      "durationRequired": "الرجاء تحديد المدة المطلوبة"
+      "durationRequired": "الرجاء تحديد المدة المطلوبة",
+      "alternativeDateOrder": "التاريخ البديل لازم يكون في نفس يوم أو بعد التاريخ المفضّل"
     }
   }
 }

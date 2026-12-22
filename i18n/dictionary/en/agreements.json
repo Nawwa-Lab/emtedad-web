@@ -1,5 +1,8 @@
 {
   "agreements": {
+    "loading": "Loading agreement…",
+    "empty": "No agreement yet",
+    "noTerms": "No terms recorded",
     "backToConversation": "Back to the conversation",
     "title": "Official agreement",
     "tags": {
@@ -97,7 +100,8 @@
         "reject": "Reject",
         "acceptAll": "Accept both",
         "rejectAll": "Reject all",
-        "viewAgreement": "View the active agreement"
+        "viewAgreement": "View the active agreement",
+        "submit": "Submit decisions"
       },
       "empty": {
         "title": "No pending amendments",

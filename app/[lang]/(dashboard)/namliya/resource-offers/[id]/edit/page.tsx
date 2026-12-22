@@ -16,5 +16,7 @@ export default async function EditResourceOfferPage({
     notFound()
   }
 
+  if (!detail.data.canEdit) notFound()
+
   return <EditOfferForm offer={detail.data} backHref="/namliya/my-offers" />
 }

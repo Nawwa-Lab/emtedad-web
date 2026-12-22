@@ -11,8 +11,7 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** Liveness probe for the identity service */
-    get: operations['HealthController_check']
+    get: operations['HealthController_health']
     put?: never
     post?: never
     delete?: never
@@ -673,6 +672,2862 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/api/v1/ready': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['HealthController_ready']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/marketplace/offer-form': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Return action, options, constraints and an optional compact member preview for the selected form ***** [READY]
+     * @description Return action, options, constraints and an optional compact member preview for the selected
+     *     form.
+     *     Verified context determines publish or submit_draft; this read does not create or
+     *     price an offer.
+     *     HTTP GET /api/v1/marketplace/offer-form.
+     *
+     *     **Example queries**
+     *     - Namlya resource form
+     *       `?marketplaceType=namlya&category=material_resource`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/offer-form/offer-form.controller.ts (OfferFormController.form).
+     */
+    get: operations['OfferFormController_form']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/marketplace/offer-form/members': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Search active responsible members of the current organization for an assignment picker ***** [READY]
+     * @description Search active responsible members of the current organization for an assignment picker.
+     *     Returns userId/name/headline only; uses an ascending UUID cursor and default limit 10.
+     *     HTTP GET /api/v1/marketplace/offer-form/members.
+     *
+     *     **Example queries**
+     *     - Search active members
+     *       `?q=%D9%86%D9%88%D8%B1%D9%87%D8%A7%D9%86&limit=10`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/offer-form/offer-form.controller.ts (OfferFormController.members).
+     */
+    get: operations['OfferFormController_members']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/namlya/profile-previews/{providerId}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Return up to five active offers per profile group with full group counts (panels 08/10) ***** [READY]
+     * @description Return up to five active offers per profile group with full group counts (panels 08/10).
+     *     Optional workerId selects member-offer previews; this raw helper has no screen envelope or
+     *     cursor.
+     *     HTTP GET /api/v1/namlya/profile-previews/:providerId.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/namlya/namlya.controller.ts (NamlyaController.profilePreviews).
+     */
+    get: operations['NamlyaController_profilePreviews']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/namlya/offers': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Browse active audience-visible offers with search, kind filter, compact cards and category totals ***** [USED]
+     * @description Browse active audience-visible offers with search, kind filter, compact cards and category
+     *     totals.
+     *     Organization access is required; totals are computed before the selected kind filter (panel
+     *     23).
+     *     HTTP GET /api/v1/namlya/offers.
+     *
+     *     **Example queries**
+     *     - Browse published resources
+     *       `?kind=material_resource&q=%D9%83%D8%A7%D9%85%D9%8A%D8%B1%D8%A7&limit=10`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/namlya/namlya-views.controller.ts (NamlyaViewsController.browse).
+     */
+    get: operations['NamlyaViewsController_browse']
+    put?: never
+    /**
+     * Publish an organization human service or resource from the validated form (panels 27/28) ***** [USED]
+     * @description Publish an organization human service or resource from the validated form (panels 27/28).
+     *     Managers publish directly; provider/author are derived from context and price is calculated
+     *     on save.
+     *     HTTP POST /api/v1/namlya/offers.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Organization publication/editing requires an organization administrator or platform administrator. Workers save and submit permitted drafts. Namlya accepts services/resources. Khalli organizations publish to public; community users publish their own services/resources to organizations or members. Activity capacity and pricing fields apply only to activities.
+     *
+     *     For paid human services, hours and hourlyRate determine the value. For paid activities, instructorHours × hourlyRate ÷ capacity is rounded to a whole per-seat value. Resource rental and supervision remain separate; cashDepositEgp is external collateral. Use open duration without quantity/unit, or fixed duration with a positive quantity and compatible unit. On update, omitted imageIds preserves images; [] removes them. Upload files after the parent exists.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/namlya/namlya.controller.ts (NamlyaController.create).
+     */
+    post: operations['NamlyaController_create']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/namlya/offers/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Read full visible service/resource content, provider and responsible-worker displays (panels 24/25) ***** [USED]
+     * @description Read full visible service/resource content, provider and responsible-worker displays
+     *     (panels 24/25).
+     *     Inactive offers are concealed outside the owning scope; this read does not alter agreed
+     *     exchange terms.
+     *     HTTP GET /api/v1/namlya/offers/:id.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/namlya/namlya-views.controller.ts (NamlyaViewsController.detail).
+     */
+    get: operations['NamlyaViewsController_detail']
+    /**
+     * Edit an owning organization offer, recalculating affected pricing/duration ***** [USED]
+     * @description Edit an owning organization offer, recalculating affected pricing/duration.
+     *     Only administrators edit published organization offers; images are retained/reordered
+     *     through imageIds.
+     *     HTTP PUT /api/v1/namlya/offers/:id.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Organization publication/editing requires an organization administrator or platform administrator. Workers save and submit permitted drafts. Namlya accepts services/resources. Khalli organizations publish to public; community users publish their own services/resources to organizations or members. Activity capacity and pricing fields apply only to activities.
+     *
+     *     For paid human services, hours and hourlyRate determine the value. For paid activities, instructorHours × hourlyRate ÷ capacity is rounded to a whole per-seat value. Resource rental and supervision remain separate; cashDepositEgp is external collateral. Use open duration without quantity/unit, or fixed duration with a positive quantity and compatible unit. On update, omitted imageIds preserves images; [] removes them. Upload files after the parent exists.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/namlya/namlya.controller.ts (NamlyaController.update).
+     */
+    put: operations['NamlyaController_update']
+    post?: never
+    /**
+     * Set the organization offer to unpublished, preserving exchanges and agreed snapshots ***** [USED]
+     * @description Set the organization offer to unpublished, preserving exchanges and agreed snapshots.
+     *     Refreshes and reopens any linked worker draft so later approval republishes the same offer ID.
+     *     HTTP DELETE /api/v1/namlya/offers/:id.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/namlya/namlya.controller.ts (NamlyaController.unpublish).
+     */
+    delete: operations['NamlyaController_unpublish']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/organizations/{id}/human-services': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Read active organization human services in a selected market or three independent sections (panel 08a) ***** [USED]
+     * @description Read active organization human services in a selected market or three independent sections
+     *     (panel 08a).
+     *     HTTP GET /api/v1/organizations/:id/human-services.
+     *
+     *     **Example queries**
+     *     - Request Board services only
+     *       `?market=request-board&limit=10`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     These are organization profile catalog views. Without market, three sections page independently using namlyaCursor, khalliCursor and requestBoardCursor. With market=namlya|khalli|request-board, use only the generic cursor. The response retains the profile data/meta envelope.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/namlya/organization-offers.controller.ts (OrganizationOffersController.humanServices).
+     */
+    get: operations['OrganizationOffersController_humanServices']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/organizations/{id}/material-resources': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Read active organization resources in a selected market or three independent sections (panel 08b) ***** [USED]
+     * @description Read active organization resources in a selected market or three independent sections
+     *     (panel 08b).
+     *     HTTP GET /api/v1/organizations/:id/material-resources.
+     *
+     *     **Example queries**
+     *     - Resources in all three sections
+     *       `?limit=10`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     These are organization profile catalog views. Without market, three sections page independently using namlyaCursor, khalliCursor and requestBoardCursor. With market=namlya|khalli|request-board, use only the generic cursor. The response retains the profile data/meta envelope.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/namlya/organization-offers.controller.ts (OrganizationOffersController.materialResources).
+     */
+    get: operations['OrganizationOffersController_materialResources']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/marketplace/tags': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Return tagId/name suggestions matching normalized search text ***** [READY]
+     * @description Return tagId/name suggestions matching normalized search text.
+     *     Top-level array ordered by name/ID; default limit 20, maximum 100, with no continuation cursor.
+     *     HTTP GET /api/v1/marketplace/tags.
+     *
+     *     **Example queries**
+     *     - Search reusable equipment tags
+     *       `?q=%D9%85%D8%B9%D8%AF%D8%A7%D8%AA&limit=10`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/namlya/tags.controller.ts (TagsController.list).
+     */
+    get: operations['TagsController_list']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/namlya/my-offers': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Page organization offers and exchange activity for panel 29 ***** [USED]
+     * @description Page organization offers and exchange activity for panel 29.
+     *     Workers see authored/assigned offers; this enriched view differs from GET
+     *     /namlya/offers/mine.
+     *     HTTP GET /api/v1/namlya/my-offers.
+     *
+     *     **Example queries**
+     *     - My resource offers with no open exchange
+     *       `?kind=material_resource&stage=none&limit=20`
+     *     - My active services with pending transactions
+     *       `?kind=human_service&status=active&stage=pending`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/namlya/namlya-views.controller.ts (NamlyaViewsController.mine).
+     */
+    get: operations['NamlyaViewsController_mine']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/namlya/drafts': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Page the organization review queue for panel 31, defaulting to pending Namlya drafts ***** [USED]
+     * @description Page the organization review queue for panel 31, defaulting to pending Namlya drafts.
+     *     Administrators see organization submissions; workers see their own. The market filter is
+     *     marketplaceType.
+     *     The current card projection omits description and the VAT flag shown by the mockup.
+     *     HTTP GET /api/v1/namlya/drafts.
+     *
+     *     **Example queries**
+     *     - Pending Namlya review queue
+     *       `?marketplaceType=namlya&status=pending`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Namlya drafts start pending, and worker-author edits and image uploads return the draft to review with a new revision. Approval validates completeness and publishes the exact revision reviewed. Khalli drafts use the submit action to enter review.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/namlya/namlya-views.controller.ts (NamlyaViewsController.drafts).
+     */
+    get: operations['NamlyaViewsController_drafts']
+    put?: never
+    /**
+     * Save a possibly incomplete organization draft; returns the persisted draft (201) ***** [USED]
+     * @description Save a possibly incomplete organization draft; returns the persisted draft (201).
+     *     The body selects marketplaceType, defaulting to Namlya, even under the /namlya/drafts alias.
+     *     HTTP POST /api/v1/namlya/drafts.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Namlya drafts start pending, and worker-author edits and image uploads return the draft to review with a new revision. Approval validates completeness and publishes the exact revision reviewed. Khalli drafts use the submit action to enter review.
+     *
+     *     For paid human services, hours and hourlyRate determine the value. For paid activities, instructorHours × hourlyRate ÷ capacity is rounded to a whole per-seat value. Resource rental and supervision remain separate; cashDepositEgp is external collateral. Use open duration without quantity/unit, or fixed duration with a positive quantity and compatible unit. On update, omitted imageIds preserves images; [] removes them. Upload files after the parent exists.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/drafts/drafts.controller.ts (DraftsController.create).
+     */
+    post: operations['DraftsController_create']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/request-board/my-responses': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Page the caller’s replies by lifecycle and market within the active context. ***** [READY]
+     * @description Page the caller’s replies by lifecycle and market within the active context.
+     *
+     *     **Example queries**
+     *     - My past Namlya replies
+     *       `?market=namlya&status=history&limit=10`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Network posts are scoped to the organization audience; community reads use Khalli requests. Publishing requires an organization context. Management is restricted to the owning organization and permitted worker author. Replies are private to the post management scope; Service requests carry expected hours and an hourly rate. Resource requests carry a proposed rental value. Conversion selects one reply and creates or reuses its exchange and conversation.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/request-board/request-board-views.controller.ts (RequestBoardViewsController.myResponses).
+     */
+    get: operations['RequestBoardViewsController_myResponses']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/request-board/my-responses/{responseId}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Read one caller-owned reply with the original listing description and available transaction. ***** [READY]
+     * @description Read one caller-owned reply with the original listing description and available transaction.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Network posts are scoped to the organization audience; community reads use Khalli requests. Publishing requires an organization context. Management is restricted to the owning organization and permitted worker author. Replies are private to the post management scope; Service requests carry expected hours and an hourly rate. Resource requests carry a proposed rental value. Conversion selects one reply and creates or reuses its exchange and conversation.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/request-board/request-board-views.controller.ts (RequestBoardViewsController.myResponse).
+     */
+    get: operations['RequestBoardViewsController_myResponse']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/request-board/listings': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Page active requests visible to the current network/community audience (panel 45/81a) ***** [READY]
+     * @description Page active requests visible to the current network/community audience (panel 45/81a).
+     *     Same query and card response as GET /request-board; reply bodies are not embedded.
+     *     HTTP GET /api/v1/request-board/listings.
+     *
+     *     **Example queries**
+     *     - Active network posts for equipment
+     *       `?market=namlya&category=%D9%85%D8%B9%D8%AF%D8%A7%D8%AA`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Network posts are scoped to the organization audience; community reads use Khalli requests. Publishing requires an organization context. Management is restricted to the owning organization and permitted worker author. Replies are private to the post management scope; Service requests carry expected hours and an hourly rate. Resource requests carry a proposed rental value. Conversion selects one reply and creates or reuses its exchange and conversation.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/request-board/request-board-views.controller.ts (RequestBoardViewsController.browse).
+     */
+    get: operations['RequestBoardViewsController_browse']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/request-board/my-posts': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Page posts managed by the current author/organization, including converted/withdrawn history (panel 48) ***** [READY]
+     * @description Page posts managed by the current author/organization, including converted/withdrawn
+     *     history (panel 48).
+     *     Administrators see organization posts; workers see their own. Alias of GET
+     *     /request-board/mine.
+     *     HTTP GET /api/v1/request-board/my-posts.
+     *
+     *     **Example queries**
+     *     - My converted Namlya posts
+     *       `?market=namlya&status=converted`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Network posts are scoped to the organization audience; community reads use Khalli requests. Publishing requires an organization context. Management is restricted to the owning organization and permitted worker author. Replies are private to the post management scope; Service requests carry expected hours and an hourly rate. Resource requests carry a proposed rental value. Conversion selects one reply and creates or reuses its exchange and conversation.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/request-board/request-board-views.controller.ts (RequestBoardViewsController.mine).
+     */
+    get: operations['RequestBoardViewsController_mine']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/request-board/listings/{id}/responses': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Page private replies for the post management scope (panel 46) ***** [READY]
+     * @description Page private replies for the post management scope (panel 46).
+     *     Returns responder-entity display, message, optional offer reference and selection state.
+     *     HTTP GET /api/v1/request-board/listings/:id/responses.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Network posts are scoped to the organization audience; community reads use Khalli requests. Publishing requires an organization context. Management is restricted to the owning organization and permitted worker author. Replies are private to the post management scope; Service requests carry expected hours and an hourly rate. Resource requests carry a proposed rental value. Conversion selects one reply and creates or reuses its exchange and conversation.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/request-board/request-board-views.controller.ts (RequestBoardViewsController.responders).
+     */
+    get: operations['RequestBoardViewsController_responders']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/request-board/listings/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Read a permitted post with its full description and reply/action state (panel 46) ***** [READY]
+     * @description Read a permitted post with its full description and reply/action state (panel 46).
+     *     Conceals inactive posts from non-owners; same contract as GET /request-board/:id.
+     *     HTTP GET /api/v1/request-board/listings/:id.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Network posts are scoped to the organization audience; community reads use Khalli requests. Publishing requires an organization context. Management is restricted to the owning organization and permitted worker author. Replies are private to the post management scope; Service requests carry expected hours and an hourly rate. Resource requests carry a proposed rental value. Conversion selects one reply and creates or reuses its exchange and conversation.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/request-board/request-board-views.controller.ts (RequestBoardViewsController.detail).
+     */
+    get: operations['RequestBoardViewsController_detail']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/request-board': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Publish an organization request with audience, requested dates and proposed value (panel 47) ***** [READY]
+     * @description Publish an organization request with audience, requested dates and proposed value (panel 47).
+     *     Requester identity comes from context; offeredValue is informational, not payment
+     *     authorization.
+     *     HTTP POST /api/v1/request-board.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Network posts are scoped to the organization audience; community reads use Khalli requests. Publishing requires an organization context. Management is restricted to the owning organization and permitted worker author. Replies are private to the post management scope; Service requests carry expected hours and an hourly rate. Resource requests carry a proposed rental value. Conversion selects one reply and creates or reuses its exchange and conversation.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/request-board/request-board.controller.ts (RequestBoardController.create).
+     */
+    post: operations['RequestBoardController_create']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/request-board/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /**
+     * Edit a managed active post while no reply has been selected for conversion ***** [READY]
+     * @description Edit a managed active post while no reply has been selected for conversion.
+     *     Market/audience cannot change after replies arrive; administrators may edit worker-authored
+     *     org posts.
+     *     HTTP PUT /api/v1/request-board/:id.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Network posts are scoped to the organization audience; community reads use Khalli requests. Publishing requires an organization context. Management is restricted to the owning organization and permitted worker author. Replies are private to the post management scope; Service requests carry expected hours and an hourly rate. Resource requests carry a proposed rental value. Conversion selects one reply and creates or reuses its exchange and conversation.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/request-board/request-board.controller.ts (RequestBoardController.update).
+     */
+    put: operations['RequestBoardController_update']
+    post?: never
+    /**
+     * Soft-withdraw a managed active post that has not selected a conversion ***** [READY]
+     * @description Soft-withdraw a managed active post that has not selected a conversion.
+     *     Preserves the record for owner history instead of hard-deleting it (panel 48).
+     *     HTTP DELETE /api/v1/request-board/:id.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Network posts are scoped to the organization audience; community reads use Khalli requests. Publishing requires an organization context. Management is restricted to the owning organization and permitted worker author. Replies are private to the post management scope; Service requests carry expected hours and an hourly rate. Resource requests carry a proposed rental value. Conversion selects one reply and creates or reuses its exchange and conversation.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/request-board/request-board.controller.ts (RequestBoardController.withdraw).
+     */
+    delete: operations['RequestBoardController_withdraw']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/request-board/{id}/respond': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Add one reply per user/entity context and increment its count atomically (panel 46) ***** [READY]
+     * @description Add one reply per user/entity context and increment its count atomically (panel 46).
+     *     An existing offer is optional; supplied offers must be active, owned and market-compatible.
+     *     HTTP POST /api/v1/request-board/:id/respond.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Network posts are scoped to the organization audience; community reads use Khalli requests. Publishing requires an organization context. Management is restricted to the owning organization and permitted worker author. Replies are private to the post management scope; Service requests carry expected hours and an hourly rate. Resource requests carry a proposed rental value. Conversion selects one reply and creates or reuses its exchange and conversation.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/request-board/request-board.controller.ts (RequestBoardController.respond).
+     */
+    post: operations['RequestBoardController_respond']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/request-board/{id}/convert': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Convert a selected reply into a pending exchange, conversation and initial agreement (panel 46) ***** [READY]
+     * @description Convert a selected reply into a pending exchange, conversation and initial agreement (panel
+     *     46).
+     *     Retrying the same selected reply returns the same linkage; board-only replies need no
+     *     synthetic offer.
+     *     HTTP POST /api/v1/request-board/:id/convert.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Network posts are scoped to the organization audience; community reads use Khalli requests. Publishing requires an organization context. Management is restricted to the owning organization and permitted worker author. Replies are private to the post management scope; Service requests carry expected hours and an hourly rate. Resource requests carry a proposed rental value. Conversion selects one reply and creates or reuses its exchange and conversation.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/request-board/request-board.controller.ts (RequestBoardController.convert).
+     */
+    post: operations['RequestBoardController_convert']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/khalli/offers': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Page active offers in an allowed direction/kind (panels 32a/32b/32c) ***** [USED]
+     * @description Page active offers in an allowed direction/kind (panels 32a/32b/32c).
+     *     Organization browsing sees public-to-org; member-only browsing requires verified
+     *     membership.
+     *     HTTP GET /api/v1/khalli/offers.
+     *
+     *     **Example queries**
+     *     - Public activities from organizations
+     *       `?direction=org-to-public&kind=activity`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/khalli/khalli-views.controller.ts (KhalliViewsController.offers).
+     */
+    get: operations['KhalliViewsController_offers']
+    put?: never
+    /**
+     * Publish a permitted organization/community offer and calculate its price (panels 36/37) ***** [USED]
+     * @description Publish a permitted organization/community offer and calculate its price (panels 36/37).
+     *     Organization workers use drafts; individual community publishers cannot create activities.
+     *     HTTP POST /api/v1/khalli/offers.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Organization publication/editing requires an organization administrator or platform administrator. Workers save and submit permitted drafts. Namlya accepts services/resources. Khalli organizations publish to public; community users publish their own services/resources to organizations or members. Activity capacity and pricing fields apply only to activities.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     For paid human services, hours and hourlyRate determine the value. For paid activities, instructorHours × hourlyRate ÷ capacity is rounded to a whole per-seat value. Resource rental and supervision remain separate; cashDepositEgp is external collateral. Use open duration without quantity/unit, or fixed duration with a positive quantity and compatible unit. On update, omitted imageIds preserves images; [] removes them. Upload files after the parent exists.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/khalli/khalli.controller.ts (KhalliController.create).
+     */
+    post: operations['KhalliController_create']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/khalli/offers/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Read a visible full offer/activity with provider badge and participation state (panels 33/34) ***** [USED]
+     * @description Read a visible full offer/activity with provider badge and participation state (panels 33/34).
+     *     Non-owners cannot inspect unpublished offers or audiences outside their permitted
+     *     directions.
+     *     HTTP GET /api/v1/khalli/offers/:id.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/khalli/khalli-views.controller.ts (KhalliViewsController.detail).
+     */
+    get: operations['KhalliViewsController_detail']
+    /**
+     * Partially edit an owned Khalli offer and validate its audience/category/pricing combination ***** [USED]
+     * @description Partially edit an owned Khalli offer and validate its audience/category/pricing
+     *     combination.
+     *     Published organization offers require an administrator; personal offers require their
+     *     owning account.
+     *     HTTP PUT /api/v1/khalli/offers/:id.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Organization publication/editing requires an organization administrator or platform administrator. Workers save and submit permitted drafts. Namlya accepts services/resources. Khalli organizations publish to public; community users publish their own services/resources to organizations or members. Activity capacity and pricing fields apply only to activities.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     For paid human services, hours and hourlyRate determine the value. For paid activities, instructorHours × hourlyRate ÷ capacity is rounded to a whole per-seat value. Resource rental and supervision remain separate; cashDepositEgp is external collateral. Use open duration without quantity/unit, or fixed duration with a positive quantity and compatible unit. On update, omitted imageIds preserves images; [] removes them. Upload files after the parent exists.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/khalli/khalli.controller.ts (KhalliController.update).
+     */
+    put: operations['KhalliController_update']
+    post?: never
+    /**
+     * Soft-unpublish an owned Khalli offer; preserve historical exchanges and their agreed terms ***** [USED]
+     * @description Soft-unpublish an owned Khalli offer; preserve historical exchanges and their agreed terms.
+     *     Uses the same owning entity/administrator restrictions as published-offer editing.
+     *     HTTP DELETE /api/v1/khalli/offers/:id.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/khalli/khalli.controller.ts (KhalliController.unpublish).
+     */
+    delete: operations['KhalliController_unpublish']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/khalli/overview': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Return five-card previews for each direction allowed in this context (panel 32 and its tabs) ***** [USED]
+     * @description Return five-card previews for each direction allowed in this context (panel 32 and its tabs).
+     *     Each group has its own page cursor and continuation href; no query filters are accepted here.
+     *     HTTP GET /api/v1/khalli/overview.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/khalli/khalli-views.controller.ts (KhalliViewsController.overview).
+     */
+    get: operations['KhalliViewsController_overview']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/khalli/my-offers': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Page this entity’s own Khalli offers with seat state and transaction counts (panels 38/41) ***** [USED]
+     * @description Page this entity’s own Khalli offers with seat state and transaction counts (panels 38/41).
+     *     Organization workers are restricted to authored/assigned offers; /offers/mine returns a
+     *     different raw list.
+     *     HTTP GET /api/v1/khalli/my-offers.
+     *
+     *     **Example queries**
+     *     - My unpublished resource offers
+     *       `?kind=material_resource&status=unpublished`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/khalli/khalli-views.controller.ts (KhalliViewsController.mine).
+     */
+    get: operations['KhalliViewsController_mine']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/khalli/registrations': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Page the current user’s registrations across registered/waitlisted/attended/absent/cancelled states ***** [USED]
+     * @description Page the current user’s registrations across
+     *     registered/waitlisted/attended/absent/cancelled states.
+     *     Used by panel 43; identical query and response to GET /khalli/registrations/mine.
+     *     HTTP GET /api/v1/khalli/registrations.
+     *
+     *     **Example queries**
+     *     - My waitlisted registrations
+     *       `?status=waitlisted`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/khalli/khalli-views.controller.ts (KhalliViewsController.registrations).
+     */
+    get: operations['KhalliViewsController_registrations']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/khalli/activities/{id}/participants': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Page an owned activity’s participants and attendance/waitlist state (panel 39) ***** [USED]
+     * @description Page an owned activity’s participants and attendance/waitlist state (panel 39).
+     *     Returns participant displays instead of the provider displays used by the personal
+     *     registration list.
+     *     HTTP GET /api/v1/khalli/activities/:id/participants.
+     *
+     *     **Example queries**
+     *     - Attendance records
+     *       `?status=attended`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/khalli/khalli-views.controller.ts (KhalliViewsController.participants).
+     */
+    get: operations['KhalliViewsController_participants']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/khalli/history': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Read activity-registration and completed-exchange history for panel 44 ***** [USED]
+     * @description Read activity-registration and completed-exchange history for panel 44.
+     *     The two sections page independently; a failed optional exchange lookup leaves registrations
+     *     intact.
+     *     HTTP GET /api/v1/khalli/history.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/khalli/khalli-views.controller.ts (KhalliViewsController.history).
+     */
+    get: operations['KhalliViewsController_history']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/my-drafts': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * List this account’s authored drafts in the active context (panel 79) ***** [READY]
+     * @description List this account’s authored drafts in the active context (panel 79).
+     *     Defaults to all statuses and both markets; accepts market/status and opaque paging.
+     *     Returns compact cards with revision/actions and publishedOfferId, not complete editing content.
+     *     HTTP GET /api/v1/views/my-drafts.
+     *
+     *     **Example queries**
+     *     - My rejected Namlya drafts
+     *       `?market=namlya&status=rejected`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Namlya drafts start pending, and worker-author edits and image uploads return the draft to review with a new revision. Approval validates completeness and publishes the exact revision reviewed. Khalli drafts use the submit action to enter review.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/drafts/draft-views.controller.ts (DraftViewsController.drafts).
+     */
+    get: operations['DraftViewsController_drafts']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/namlya/drafts/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Load complete draft content, images and tags for review/editing ***** [USED]
+     * @description Load complete draft content, images and tags for review/editing.
+     *     Organization administrators may read organization drafts; team workers are limited to their
+     *     own.
+     *     HTTP GET /api/v1/namlya/drafts/:id.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Namlya drafts start pending, and worker-author edits and image uploads return the draft to review with a new revision. Approval validates completeness and publishes the exact revision reviewed. Khalli drafts use the submit action to enter review.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/drafts/drafts.controller.ts (DraftsController.detail).
+     */
+    get: operations['DraftsController_detail']
+    /**
+     * Edit an unapproved draft and increment its revision; imageIds manages already-attached images ***** [USED]
+     * @description Edit an unapproved draft and increment its revision; imageIds manages already-attached images.
+     *     HTTP PUT /api/v1/namlya/drafts/:id.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Namlya drafts start pending, and worker-author edits and image uploads return the draft to review with a new revision. Approval validates completeness and publishes the exact revision reviewed. Khalli drafts use the submit action to enter review.
+     *
+     *     For paid human services, hours and hourlyRate determine the value. For paid activities, instructorHours × hourlyRate ÷ capacity is rounded to a whole per-seat value. Resource rental and supervision remain separate; cashDepositEgp is external collateral. Use open duration without quantity/unit, or fixed duration with a positive quantity and compatible unit. On update, omitted imageIds preserves images; [] removes them. Upload files after the parent exists.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/drafts/drafts.controller.ts (DraftsController.update).
+     */
+    put: operations['DraftsController_update']
+    post?: never
+    /**
+     * Hard-delete an unapproved draft without deleting a linked offer, shared tags or stored files ***** [USED]
+     * @description Hard-delete an unapproved draft without deleting a linked offer, shared tags or stored files.
+     *     Namlya deletion requires the worker author.
+     *     HTTP DELETE /api/v1/namlya/drafts/:id.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Namlya drafts start pending, and worker-author edits and image uploads return the draft to review with a new revision. Approval validates completeness and publishes the exact revision reviewed. Khalli drafts use the submit action to enter review.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/drafts/drafts.controller.ts (DraftsController.remove).
+     */
+    delete: operations['DraftsController_remove']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/namlya/drafts/{id}/submit': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Submit a legacy draft or confirm the existing pending state (201) ***** [USED]
+     * @description Submit a legacy draft or confirm the existing pending state (201).
+     *     No body is required; repeating an already-pending submission does not add another revision.
+     *     HTTP POST /api/v1/namlya/drafts/:id/submit.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Namlya drafts start pending, and worker-author edits and image uploads return the draft to review with a new revision. Approval validates completeness and publishes the exact revision reviewed. Khalli drafts use the submit action to enter review.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/drafts/drafts.controller.ts (DraftsController.submit).
+     */
+    post: operations['DraftsController_submit']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/namlya/drafts/{id}/approve': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Approve the pending revision the administrator actually reviewed, then return the published offer ***** [USED]
+     * @description Approve the pending revision the administrator actually reviewed, then return the published
+     *     offer.
+     *     A stale revision is rejected; reapproval of a reopened linked draft reuses its published
+     *     offer ID.
+     *     HTTP POST /api/v1/namlya/drafts/:id/approve.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Namlya drafts start pending, and worker-author edits and image uploads return the draft to review with a new revision. Approval validates completeness and publishes the exact revision reviewed. Khalli drafts use the submit action to enter review.
+     *
+     *     For paid human services, hours and hourlyRate determine the value. For paid activities, instructorHours × hourlyRate ÷ capacity is rounded to a whole per-seat value. Resource rental and supervision remain separate; cashDepositEgp is external collateral. Use open duration without quantity/unit, or fixed duration with a positive quantity and compatible unit. On update, omitted imageIds preserves images; [] removes them. Upload files after the parent exists.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/drafts/drafts.controller.ts (DraftsController.approve).
+     */
+    post: operations['DraftsController_approve']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/namlya/drafts/{id}/reject': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Reject a pending organization draft with the supplied reason ***** [USED]
+     * @description Reject a pending organization draft with the supplied reason.
+     *     Records the review time, increments revision and returns the saved draft row.
+     *     HTTP POST /api/v1/namlya/drafts/:id/reject.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Namlya drafts start pending, and worker-author edits and image uploads return the draft to review with a new revision. Approval validates completeness and publishes the exact revision reviewed. Khalli drafts use the submit action to enter review.
+     *
+     *     For paid human services, hours and hourlyRate determine the value. For paid activities, instructorHours × hourlyRate ÷ capacity is rounded to a whole per-seat value. Resource rental and supervision remain separate; cashDepositEgp is external collateral. Use open duration without quantity/unit, or fixed duration with a positive quantity and compatible unit. On update, omitted imageIds preserves images; [] removes them. Upload files after the parent exists.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/drafts/drafts.controller.ts (DraftsController.reject).
+     */
+    post: operations['DraftsController_reject']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/favourites': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Page enriched favourites for the active organization/account, with savedBy and listing displays ***** [READY]
+     * @description Page enriched favourites for the active organization/account, with savedBy and listing
+     *     displays.
+     *     Invisible/deleted offers remain saved references with listing:null; this differs from
+     *     dashboard references.
+     *     HTTP GET /api/v1/favourites.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Favourites belong to the active organization or personal entity. Repeat saves return the existing link with HTTP 201. A saved reference can remain after an offer becomes invisible: listing is then null. DELETE uses favouriteId, not offerId.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/favourites/favourites.controller.ts (FavouritesController.findForOrg).
+     */
+    get: operations['FavouritesController_findForOrg']
+    put?: never
+    /**
+     * Save an offer reference for the active entity and record the saving user ***** [USED]
+     * @description Save an offer reference for the active entity and record the saving user.
+     *     Returns the existing link on repeat saves; controller success remains HTTP 201.
+     *     HTTP POST /api/v1/favourites.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Favourites belong to the active organization or personal entity. Repeat saves return the existing link with HTTP 201. A saved reference can remain after an offer becomes invisible: listing is then null. DELETE uses favouriteId, not offerId.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/favourites/favourites.controller.ts (FavouritesController.create).
+     */
+    post: operations['FavouritesController_create']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/favourites/{offerId}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post?: never
+    /**
+     * Remove the saved link for the given offer belonging to the active entity; missing links return 404 ***** [USED]
+     * @description Remove the saved link for the given offer belonging to the active entity; missing links
+     *     return 404.
+     *     HTTP DELETE /api/v1/favourites/:offerId.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Favourites belong to the active organization or personal entity. Repeat saves return the existing link with HTTP 201. A saved reference can remain after an offer becomes invisible: listing is then null. DELETE uses favouriteId, not offerId.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/favourites/favourites.controller.ts (FavouritesController.remove).
+     */
+    delete: operations['FavouritesController_remove']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/khalli/activities/{id}/register': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Register the current personal-context user, reserving price/allowance when a seat is available ***** [USED]
+     * @description Register the current personal-context user, reserving price/allowance when a seat is
+     *     available.
+     *     A full activity places the user on the waitlist without reserving funds; returns a
+     *     registration (201).
+     *     HTTP POST /api/v1/khalli/activities/:id/register.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/activities/activities.controller.ts (ActivitiesController.register).
+     */
+    post: operations['ActivitiesController_register']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/khalli/activities/{id}/cancel-registration': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Cancel the caller’s registered/waitlisted seat before the activity starts ***** [USED]
+     * @description Cancel the caller’s registered/waitlisted seat before the activity starts.
+     *     Releases any hold and promotes the oldest waitlisted candidate who can fund the seat.
+     *     HTTP POST /api/v1/khalli/activities/:id/cancel-registration.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/activities/activities.controller.ts (ActivitiesController.cancel).
+     */
+    post: operations['ActivitiesController_cancel']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/khalli/activities/{id}/participants/{registrationId}/attendance': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Mark a registered participant attended after the activity starts, in the owning provider scope ***** [USED]
+     * @description Mark a registered participant attended after the activity starts, in the owning provider scope.
+     *     Settles the held activity price, opens reciprocal evaluation eligibility and returns the
+     *     registration.
+     *     HTTP POST /api/v1/khalli/activities/:id/participants/:registrationId/attendance.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/activities/activities.controller.ts (ActivitiesController.attend).
+     */
+    post: operations['ActivitiesController_attend']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/khalli/activities/{id}/participants/{registrationId}/absence': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Mark a registered participant absent after the activity starts and release their hold ***** [USED]
+     * @description Mark a registered participant absent after the activity starts and release their hold.
+     *     Owner-only counterpart of attendance; this handler currently uses the default POST status 201.
+     *     HTTP POST /api/v1/khalli/activities/:id/participants/:registrationId/absence.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/activities/activities.controller.ts (ActivitiesController.absent).
+     */
+    post: operations['ActivitiesController_absent']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/khalli/activities/{id}/preview': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Read personal funding allocations and booking/cancellation eligibility before registering ***** [USED]
+     * @description Read personal funding allocations and booking/cancellation eligibility before registering.
+     *     No seat or funds are reserved; this activity preview is separate from the removed
+     *     offer-form price preview.
+     *     HTTP GET /api/v1/khalli/activities/:id/preview.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/activities/activities.controller.ts (ActivitiesController.preview).
+     */
+    get: operations['ActivitiesController_preview']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/ratings': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Submit evaluation (final — no edits allowed)
+     * @description basic = أحسن عندك (3.5), pro = كريم (4.2), elite = عامر (5). overallBadge is mandatory. Detailed criteria and written feedback are optional. A complete directional breakdown determines the calculated score. Obtain exchangeId, direction and evaluatedEntityId from GET /ratings/pending after closure.
+     */
+    post: operations['RatingController_submitEvaluation']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/ratings/entity/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Entity's satisfaction indexes */
+    get: operations['RatingController_getEntityIndexes']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/ratings/entity/{id}/breakdown': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Detailed breakdown with time-decay info */
+    get: operations['RatingController_getEntityBreakdown']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/ratings/entity/{id}/reviews': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Written reviews for entity */
+    get: operations['RatingController_getEntityReviews']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/ratings/exchange/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Ratings for an exchange */
+    get: operations['RatingController_getExchangeRatings']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/ratings/pending': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Pending ratings for current user */
+    get: operations['RatingController_getPendingRatings']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/ratings/profile-badges': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['RatingController_getProfileBadges']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/marketplace/offers/{id}/images': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Append an atomic image batch to an existing editable offer (panels 27/28/36/37) ***** [READY]
+     * @description Append an atomic image batch to an existing editable offer (panels 27/28/36/37).
+     *     Returns the new {imageId,url,position} items; owning organization offers require
+     *     administrator editing.
+     *     HTTP POST /api/v1/marketplace/offers/:id/images.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Upload repeated files fields containing JPEG/PNG images. At most six attachments are allowed per parent, including existing images. The byte limit comes from offer-form constraints. Uploading to a draft increments revision and reopens its review state.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/offer-images/offer-images.controller.ts (OfferImagesController.uploadOffer).
+     */
+    post: operations['OfferImagesController_uploadOffer']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/marketplace/drafts/{id}/images': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Append images to an editable draft as its author or an owning organization administrator ***** [READY]
+     * @description Append images to an editable draft as its author or an owning organization administrator.
+     *     Returns the new batch, increments revision and reopens review; approved drafts cannot be
+     *     edited.
+     *     HTTP POST /api/v1/marketplace/drafts/:id/images.
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Namlya drafts start pending, and worker-author edits and image uploads return the draft to review with a new revision. Approval validates completeness and publishes the exact revision reviewed. Khalli drafts use the submit action to enter review.
+     *
+     *     Upload repeated files fields containing JPEG/PNG images. At most six attachments are allowed per parent, including existing images. The byte limit comes from offer-form constraints. Uploading to a draft increments revision and reopens its review state.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/offer-images/offer-images.controller.ts (OfferImagesController.uploadDraft).
+     */
+    post: operations['OfferImagesController_uploadDraft']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/requests': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['RequestsController_create']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/requests/{id}/accept': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put: operations['RequestsController_accept']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/requests/{id}/decline': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put: operations['RequestsController_decline']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/requests/{id}/withdraw': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put: operations['RequestsController_withdraw']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/namlya/my-asks': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Page Namlya requests submitted for the active organization, with provider/requester and lifecycle ***** [USED]
+     * @description Page Namlya requests submitted for the active organization, with provider/requester and
+     *     lifecycle.
+     *     Administrators see organization requests; workers see only those they personally submitted.
+     *     HTTP GET /api/v1/namlya/my-asks.
+     *
+     *     **Example queries**
+     *     - Confirmed or ongoing requests
+     *       `?status=accepted&stage=in_progress`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Use an active organization context. Organization workers are scoped to permitted authored/assigned offers and their own drafts; organization administrators manage their organization’s content.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/exchange/requests/namlya-views.controller.ts (NamlyaViewsController.asks).
+     */
+    get: operations['NamlyaViewsController_asks']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/khalli/my-asks': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * Page Khalli requests with provider/listing/badge and exchange lifecycle (panels 40/42) ***** [USED]
+     * @description Page Khalli requests with provider/listing/badge and exchange lifecycle (panels 40/42).
+     *     Organization workers see their own submitted requests; community reads exclude organization
+     *     requests.
+     *     HTTP GET /api/v1/khalli/my-asks.
+     *
+     *     **Example queries**
+     *     - My unanswered requests
+     *       `?status=pending`
+     *
+     *     Authentication: sign in through the gateway and send its session cookie. The gateway supplies verified user, organization and active-context headers; do not manufacture those headers in browser clients.
+     *
+     *     Path identifiers must refer to resources visible to the signed-in actor. Inaccessible resources may be concealed with 404.
+     *
+     *     Khalli visibility follows the verified organization/community context and the offer audience. Registration and funding previews require a personal community context; participant management and attendance require the owning provider context.
+     *
+     *     Success and error examples are illustrative service contracts, not recorded live responses. The documented HTTP status follows the controller, including POST actions that retain Nest’s default 201.
+     *
+     *     Implementation: src/exchange/requests/khalli-views.controller.ts (KhalliViewsController.asks).
+     */
+    get: operations['KhalliViewsController_asks']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/organizations/{id}/assignments': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Paged assignments in the active organization; workers see only their assignments */
+    get: operations['WorkspaceController_assignments']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/operations': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Caller-assigned operations */
+    get: operations['WorkspaceController_operations']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/personal-asks': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Private caller-owned asks, independent of organization management */
+    get: operations['WorkspaceController_asks']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/conversations': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Paged visible conversation cards without loading histories */
+    get: operations['WorkspaceController_conversations']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/conversations/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Authorized conversation header and agreement reference */
+    get: operations['WorkspaceController_conversation']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/conversations/{id}/messages': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Separately paged messages; newest first */
+    get: operations['WorkspaceController_messages']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/conversations/{id}/attachments': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Separately paged permitted attachment references */
+    get: operations['WorkspaceController_files']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/agreements/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Current agreement terms and party confirmations */
+    get: operations['WorkspaceController_agreement']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/mine': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['ExchangesController_mine']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['ExchangesController_detail']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{id}/start': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /** Start work within the confirmed agreement dates, including both boundaries */
+    put: operations['ExchangesController_start']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{id}/assign': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Assign an active organization member after both parties confirm */
+    post: operations['ExchangesController_assign']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{id}/reassign': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /** Hand off the active assignment within the remaining hour budget */
+    put: operations['ExchangesController_reassign']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{id}/milestones': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['ExchangesController_milestone']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{id}/complete': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put: operations['ExchangesController_complete']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{id}/return': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put: operations['ExchangesController_rework']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{id}/resource': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['ExchangesController_resource']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{id}/cancel': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put: operations['ExchangesController_cancel']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{id}/dispute': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['ExchangesController_dispute']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{id}/close': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /** Close a free completed exchange as the recipient manager */
+    put: operations['ExchangesController_close']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{id}/release-receipt': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['ExchangesController_receipt']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{id}/release': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /** Release a completed exchange as the signed-in recipient manager */
+    put: operations['ExchangesController_release']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/conversations': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['ConversationsController_list']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/conversations/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['ConversationsController_detail']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/conversations/{id}/messages': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['ConversationsController_history']
+    put?: never
+    post: operations['ConversationsController_send']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/conversations/{id}/messages/{messageId}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['ConversationsController_message']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/conversations/{id}/read': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put: operations['ConversationsController_read']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/conversations/{id}/files': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['ConversationsController_files']
+    put?: never
+    post: operations['ConversationsController_upload']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/conversations/{id}/files/{fileId}/download': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['ConversationsController_download']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{exchangeId}/agreement': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['AgreementsController_detail']
+    put?: never
+    post: operations['AgreementsController_draft']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/exchanges/{exchangeId}/agreement/confirm': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put: operations['AgreementsController_confirm']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/dashboard/network': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['DashboardController_network']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/dashboard/{section}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['DashboardController_section']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/balances/shahamham': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Caller-owned personal or managed organization balance with separately paged ledger history */
+    get: operations['BalanceViewsController_balance']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/balances/{entityId}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get current balance for entity */
+    get: operations['BalanceController_getBalance']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/balances/{entityId}/history': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get transaction history for entity */
+    get: operations['BalanceController_getHistory']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/balances/{entityId}/caps': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get spending cap info for entity */
+    get: operations['BalanceController_getCaps']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/balances/{entityId}/decay': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Preview upcoming balance decay */
+    get: operations['BalanceController_getDecay']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/balances/{entityId}/multiplier': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get dynamic multiplier for entity */
+    get: operations['BalanceController_getMultiplier']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/balances/{entityId}/credit-status': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get credit limit status for entity */
+    get: operations['BalanceController_getCreditStatus']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/balances/transfer': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Transfer Shahamhams between entities */
+    post: operations['TransferController_transfer']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/balances/deposits/lock': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Lock a deposit for arbitration */
+    post: operations['DepositsController_lockDeposit']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/balances/deposits/{depositId}/unlock': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /** Unlock a deposit after dispute resolution */
+    post: operations['DepositsController_unlockDeposit']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/notifications': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Paged visible notifications and caller-scoped unread count */
+    get: operations['NotificationViewsController_list']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/views/management/announcements': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Platform-only paginated announcement drafts and publication history */
+    get: operations['NotificationViewsController_announcements']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/internal/notification-summary': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['NotificationViewsController_summary']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/notifications': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['NotificationsController_list']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/notifications/unread-count': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['NotificationsController_unreadCount']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/notifications/{id}/read': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch: operations['NotificationsController_markRead']
+    trace?: never
+  }
+  '/api/v1/announcements': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['AnnouncementsController_list']
+    put?: never
+    post: operations['AnnouncementsController_create']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/announcements/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['AnnouncementsController_findOne']
+    put: operations['AnnouncementsController_update']
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/announcements/{id}/publish': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['AnnouncementsController_publish']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/wishes/{family}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Browse active wishes */
+    get: operations['WishesController_browse']
+    put?: never
+    post: operations['WishesController_create']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/wishes/{family}/mine': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** List wishes proposed or endorsed by the current actor */
+    get: operations['WishesController_mine']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/wishes/{family}/categories': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** List active wish categories */
+    get: operations['WishesController_categories']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/wishes/{family}/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['WishesController_findOne']
+    put: operations['WishesController_update']
+    post?: never
+    delete: operations['WishesController_remove']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/wishes/{family}/{id}/endorse': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post: operations['WishesController_endorse']
+    delete: operations['WishesController_unendorse']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/wishes/{family}/{id}/endorsers': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get: operations['WishesController_endorsers']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
 }
 export type webhooks = Record<string, never>
 export interface components {
@@ -946,6 +3801,5499 @@ export interface components {
       /** @example newSecurePassword123 */
       newPassword: string
     }
+    FormOptionsDto: {
+      category: string[]
+      activitySubtype: string[]
+      audience: string[]
+      durationMode: string[]
+      durationUnit: string[]
+      pricingMode: string[]
+    }
+    FormConstraintsDto: {
+      titleMaxLength: number
+      scheduleTextMaxLength: number
+      maxImages: number
+      imageMaxBytes: number
+      imageMimeTypes: string[]
+      paidHourlyRateMin: number
+      paidHourlyRateMax: number
+      integerMax: number
+      depositDecimalPlaces: number
+    }
+    FormMemberDto: {
+      /** Format: uuid */
+      userId: string
+      name: string
+      headline: string | null
+    }
+    FormPageDto: {
+      hasMore: boolean
+      nextCursor: string | null
+    }
+    FormMembersDto: {
+      items: components['schemas']['FormMemberDto'][]
+      page: components['schemas']['FormPageDto']
+    }
+    OfferFormDataDto: {
+      /** @enum {string} */
+      action: 'publish' | 'submit_draft'
+      options: components['schemas']['FormOptionsDto']
+      constraints: components['schemas']['FormConstraintsDto']
+      members: components['schemas']['FormMembersDto'] | null
+    }
+    OfferFormResponseDto: {
+      data: components['schemas']['OfferFormDataDto']
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    SupervisionDto: {
+      /** @description Optional calculated supervision total; must match hours × hourlyRate */
+      shahamhamValue?: number
+      hours?: number
+      hourlyRate?: number
+    }
+    CreateOfferDto: {
+      /**
+       * @description Open means unrestricted service duration or open-ended resource lending. New offers default to open.
+       * @enum {string}
+       */
+      durationMode?: 'open' | 'fixed'
+      /** @description Positive whole quantity, required for fixed duration; null for open duration. */
+      duration?: number | null
+      /**
+       * @description Required for fixed duration. Material resources permit only hours or days.
+       * @enum {string|null}
+       */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      /** @enum {string|null} */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /** @enum {string} */
+      pricingMode?: 'paid' | 'free'
+      /** @enum {string} */
+      audience?: 'org' | 'member' | 'public'
+      /** Format: uuid */
+      assignedWorkerId?: string | null
+      hours?: number | null
+      hourlyRate?: number | null
+      instructorHours?: number | null
+      capacity?: number | null
+      /** Format: date-time */
+      startsAt?: string | null
+      /** Format: date-time */
+      endsAt?: string | null
+      /** Format: date-time */
+      registrationDeadline?: string | null
+      scheduleText?: string | null
+      cashDepositEgp?: number | null
+      supervision?: components['schemas']['SupervisionDto'] | null
+      totalShahamhamValue?: number
+      hasExternalVat14Percent?: boolean
+      /** @example Two edited videos and their source files */
+      deliverables?: string
+      /** @description Existing attachment IDs in display order. Upload files after creation. On update, omission preserves images; [] removes all. */
+      imageIds?: string[]
+      /**
+       * @description Tag names. Existing tags are reused; new names are created automatically. [] clears tags.
+       * @example [
+       *       "معدات",
+       *       "مساحات",
+       *       "موارد",
+       *       "تدريب",
+       *       "مونتاج"
+       *     ]
+       */
+      tags?: string[]
+      /** @example Math Tutoring Session */
+      title: string
+      /** @example One-on-one math tutoring for primary students */
+      description?: string
+      /**
+       * @example human_service
+       * @enum {string}
+       */
+      category: 'human_service' | 'material_resource' | 'activity'
+      /**
+       * @example namlya
+       * @enum {string}
+       */
+      marketplaceType: 'namlya' | 'khalli_khales'
+      /** @example 3 */
+      shahamhamValue?: number
+    }
+    UpdateOfferDto: {
+      /**
+       * @description Open means unrestricted service duration or open-ended resource lending. New offers default to open.
+       * @enum {string}
+       */
+      durationMode?: 'open' | 'fixed'
+      /** @description Positive whole quantity, required for fixed duration; null for open duration. */
+      duration?: number | null
+      /**
+       * @description Required for fixed duration. Material resources permit only hours or days.
+       * @enum {string|null}
+       */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      /** @enum {string|null} */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /** @enum {string} */
+      pricingMode?: 'paid' | 'free'
+      /** @enum {string} */
+      audience?: 'org' | 'member' | 'public'
+      /** Format: uuid */
+      assignedWorkerId?: string | null
+      hours?: number | null
+      hourlyRate?: number | null
+      instructorHours?: number | null
+      capacity?: number | null
+      /** Format: date-time */
+      startsAt?: string | null
+      /** Format: date-time */
+      endsAt?: string | null
+      /** Format: date-time */
+      registrationDeadline?: string | null
+      scheduleText?: string | null
+      cashDepositEgp?: number | null
+      supervision?: components['schemas']['SupervisionDto'] | null
+      totalShahamhamValue?: number
+      hasExternalVat14Percent?: boolean
+      /** @example Two edited videos and their source files */
+      deliverables?: string
+      /** @description Existing attachment IDs in display order. Upload files after creation. On update, omission preserves images; [] removes all. */
+      imageIds?: string[]
+      /**
+       * @description Tag names. Existing tags are reused; new names are created automatically. [] clears tags.
+       * @example [
+       *       "معدات",
+       *       "مساحات",
+       *       "موارد",
+       *       "تدريب",
+       *       "مونتاج"
+       *     ]
+       */
+      tags?: string[]
+      title?: string
+      description?: string
+      /** @enum {string} */
+      category?: 'human_service' | 'material_resource' | 'activity'
+      shahamhamValue?: number
+    }
+    ListingDto: Record<string, never>
+    QueryDto: Record<string, never>
+    CreateListingDto: {
+      title: string
+      description?: string
+      category: string
+      /** @enum {string} */
+      requestType: 'human_service' | 'material_resource'
+      expectedHours?: number
+      hourlyRate?: number
+      /** @enum {string} */
+      marketplaceType: 'namlya' | 'khalli_khales'
+      /**
+       * @description Defaults to network for Namlya and community for Khalli
+       * @enum {string}
+       */
+      audience?: 'network' | 'community'
+      requestedFrom?: string
+      requestedUntil?: string
+      /**
+       * @description Proposed rental value for a material resource
+       * @example 40
+       */
+      offeredValue?: number
+      location?: string
+    }
+    UpdateListingDto: {
+      title?: string
+      description?: string
+      category?: string
+      /** @enum {string} */
+      requestType?: 'human_service' | 'material_resource'
+      expectedHours?: number
+      hourlyRate?: number
+      /** @enum {string} */
+      marketplaceType?: 'namlya' | 'khalli_khales'
+      /**
+       * @description Defaults to network for Namlya and community for Khalli
+       * @enum {string}
+       */
+      audience?: 'network' | 'community'
+      requestedFrom?: string
+      requestedUntil?: string
+      /**
+       * @description Proposed rental value for a material resource
+       * @example 40
+       */
+      offeredValue?: number
+      location?: string
+    }
+    RespondToListingDto: {
+      message: string
+      /**
+       * Format: uuid
+       * @description Published offer to use if this reply is selected for conversion
+       */
+      offerId?: string
+    }
+    ConvertListingDto: {
+      /** Format: uuid */
+      responseId: string
+    }
+    CreateKhalliOfferDto: {
+      /**
+       * @description Open means unrestricted service duration or open-ended resource lending. New offers default to open.
+       * @enum {string}
+       */
+      durationMode?: 'open' | 'fixed'
+      /** @description Positive whole quantity, required for fixed duration; null for open duration. */
+      duration?: number | null
+      /**
+       * @description Required for fixed duration. Material resources permit only hours or days.
+       * @enum {string|null}
+       */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      /** @enum {string|null} */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /** @enum {string} */
+      pricingMode?: 'paid' | 'free'
+      /** @enum {string} */
+      audience?: 'org' | 'member' | 'public'
+      /** Format: uuid */
+      assignedWorkerId?: string | null
+      hours?: number | null
+      hourlyRate?: number | null
+      instructorHours?: number | null
+      capacity?: number | null
+      /** Format: date-time */
+      startsAt?: string | null
+      /** Format: date-time */
+      endsAt?: string | null
+      /** Format: date-time */
+      registrationDeadline?: string | null
+      scheduleText?: string | null
+      cashDepositEgp?: number | null
+      supervision?: components['schemas']['SupervisionDto'] | null
+      totalShahamhamValue?: number
+      hasExternalVat14Percent?: boolean
+      /** @example Two edited videos and their source files */
+      deliverables?: string
+      /** @description Existing attachment IDs in display order. Upload files after creation. On update, omission preserves images; [] removes all. */
+      imageIds?: string[]
+      /**
+       * @description Tag names. Existing tags are reused; new names are created automatically. [] clears tags.
+       * @example [
+       *       "معدات",
+       *       "مساحات",
+       *       "موارد",
+       *       "تدريب",
+       *       "مونتاج"
+       *     ]
+       */
+      tags?: string[]
+      /** @example Carpentry Workshop */
+      title: string
+      /** @example Basic carpentry skills workshop */
+      description?: string
+      /** @enum {string} */
+      category: 'human_service' | 'material_resource' | 'activity'
+      /** @example 2 */
+      shahamhamValue?: number
+    }
+    UpdateKhalliOfferDto: {
+      /**
+       * @description Open means unrestricted service duration or open-ended resource lending. New offers default to open.
+       * @enum {string}
+       */
+      durationMode?: 'open' | 'fixed'
+      /** @description Positive whole quantity, required for fixed duration; null for open duration. */
+      duration?: number | null
+      /**
+       * @description Required for fixed duration. Material resources permit only hours or days.
+       * @enum {string|null}
+       */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      /** @enum {string|null} */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /** @enum {string} */
+      pricingMode?: 'paid' | 'free'
+      /** @enum {string} */
+      audience?: 'org' | 'member' | 'public'
+      /** Format: uuid */
+      assignedWorkerId?: string | null
+      hours?: number | null
+      hourlyRate?: number | null
+      instructorHours?: number | null
+      capacity?: number | null
+      /** Format: date-time */
+      startsAt?: string | null
+      /** Format: date-time */
+      endsAt?: string | null
+      /** Format: date-time */
+      registrationDeadline?: string | null
+      scheduleText?: string | null
+      cashDepositEgp?: number | null
+      supervision?: components['schemas']['SupervisionDto'] | null
+      totalShahamhamValue?: number
+      hasExternalVat14Percent?: boolean
+      /** @example Two edited videos and their source files */
+      deliverables?: string
+      /** @description Existing attachment IDs in display order. Upload files after creation. On update, omission preserves images; [] removes all. */
+      imageIds?: string[]
+      /**
+       * @description Tag names. Existing tags are reused; new names are created automatically. [] clears tags.
+       * @example [
+       *       "معدات",
+       *       "مساحات",
+       *       "موارد",
+       *       "تدريب",
+       *       "مونتاج"
+       *     ]
+       */
+      tags?: string[]
+      title?: string
+      description?: string
+      /** @enum {string} */
+      category?: 'human_service' | 'material_resource' | 'activity'
+      shahamhamValue?: number
+    }
+    CreateDraftDto: {
+      /**
+       * @description Open means unrestricted service duration or open-ended resource lending. New offers default to open.
+       * @enum {string}
+       */
+      durationMode?: 'open' | 'fixed'
+      /** @description Positive whole quantity, required for fixed duration; null for open duration. */
+      duration?: number | null
+      /**
+       * @description Required for fixed duration. Material resources permit only hours or days.
+       * @enum {string|null}
+       */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      /** @enum {string|null} */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /** @enum {string} */
+      pricingMode?: 'paid' | 'free'
+      /** @enum {string} */
+      audience?: 'org' | 'member' | 'public'
+      /** Format: uuid */
+      assignedWorkerId?: string | null
+      hours?: number | null
+      hourlyRate?: number | null
+      instructorHours?: number | null
+      capacity?: number | null
+      /** Format: date-time */
+      startsAt?: string | null
+      /** Format: date-time */
+      endsAt?: string | null
+      /** Format: date-time */
+      registrationDeadline?: string | null
+      scheduleText?: string | null
+      cashDepositEgp?: number | null
+      supervision?: components['schemas']['SupervisionDto'] | null
+      totalShahamhamValue?: number
+      hasExternalVat14Percent?: boolean
+      /** @example Two edited videos and their source files */
+      deliverables?: string
+      /** @description Existing attachment IDs in display order. Upload files after creation. On update, omission preserves images; [] removes all. */
+      imageIds?: string[]
+      /**
+       * @description Tag names. Existing tags are reused; new names are created automatically. [] clears tags.
+       * @example [
+       *       "معدات",
+       *       "مساحات",
+       *       "موارد",
+       *       "تدريب",
+       *       "مونتاج"
+       *     ]
+       */
+      tags?: string[]
+      /** @enum {string} */
+      marketplaceType?: 'namlya' | 'khalli_khales'
+      /** @example Cooking Class Session */
+      title?: string
+      /** @example Traditional cooking class for families */
+      description?: string
+      /**
+       * @example human_service
+       * @enum {string}
+       */
+      category?: 'human_service' | 'material_resource' | 'activity'
+      /** @example 12 */
+      shahamhamValue?: number
+    }
+    UpdateDraftDto: {
+      /**
+       * @description Open means unrestricted service duration or open-ended resource lending. New offers default to open.
+       * @enum {string}
+       */
+      durationMode?: 'open' | 'fixed'
+      /** @description Positive whole quantity, required for fixed duration; null for open duration. */
+      duration?: number | null
+      /**
+       * @description Required for fixed duration. Material resources permit only hours or days.
+       * @enum {string|null}
+       */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      /** @enum {string|null} */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /** @enum {string} */
+      pricingMode?: 'paid' | 'free'
+      /** @enum {string} */
+      audience?: 'org' | 'member' | 'public'
+      /** Format: uuid */
+      assignedWorkerId?: string | null
+      hours?: number | null
+      hourlyRate?: number | null
+      instructorHours?: number | null
+      capacity?: number | null
+      /** Format: date-time */
+      startsAt?: string | null
+      /** Format: date-time */
+      endsAt?: string | null
+      /** Format: date-time */
+      registrationDeadline?: string | null
+      scheduleText?: string | null
+      cashDepositEgp?: number | null
+      supervision?: components['schemas']['SupervisionDto'] | null
+      totalShahamhamValue?: number
+      hasExternalVat14Percent?: boolean
+      /** @example Two edited videos and their source files */
+      deliverables?: string
+      /** @description Existing attachment IDs in display order. Upload files after creation. On update, omission preserves images; [] removes all. */
+      imageIds?: string[]
+      /**
+       * @description Tag names. Existing tags are reused; new names are created automatically. [] clears tags.
+       * @example [
+       *       "معدات",
+       *       "مساحات",
+       *       "موارد",
+       *       "تدريب",
+       *       "مونتاج"
+       *     ]
+       */
+      tags?: string[]
+      title?: string
+      description?: string
+      /** @enum {string} */
+      category?: 'human_service' | 'material_resource' | 'activity'
+      shahamhamValue?: number
+    }
+    Tag: {
+      tagId: string
+      name: string
+      normalizedName: string
+    }
+    OfferDraft: {
+      /** @enum {string|null} */
+      activitySubtype: 'workshop' | 'course' | 'program' | 'event' | null
+      /** @enum {string} */
+      pricingMode: 'paid' | 'free'
+      hours: number | null
+      hourlyRate: number | null
+      instructorHours: number | null
+      /** Format: date-time */
+      registrationDeadline: string | null
+      scheduleText: string | null
+      cashDepositEgp: number | null
+      supervision: {
+        hours: number
+        hourlyRate: number
+        shahamhamValue?: number
+      }
+      /** @enum {string|null} */
+      audience: 'org' | 'member' | 'public' | null
+      assignedWorkerId: string | null
+      capacity: number | null
+      /** Format: date-time */
+      startsAt: string | null
+      /** Format: date-time */
+      endsAt: string | null
+      draftId: string
+      title: string
+      description: string
+      deliverables: string | null
+      /** @enum {string} */
+      category: 'human_service' | 'material_resource' | 'activity'
+      /** @enum {string} */
+      marketplaceType: 'namlya' | 'khalli_khales'
+      providerId: string
+      authorId: string
+      /** @enum {string} */
+      status: 'draft' | 'pending' | 'approved' | 'rejected'
+      shahamhamValue: number
+      duration: number | null
+      /** @enum {string|null} */
+      durationMode: 'open' | 'fixed' | null
+      /** @enum {string|null} */
+      durationUnit: 'hours' | 'days' | 'sessions' | null
+      images: components['schemas']['OfferDraftImage'][]
+      tags: components['schemas']['Tag'][]
+      revision: number
+      /** Format: date-time */
+      reviewedAt: string | null
+      rejectionReason: string | null
+      hasExternalVat14Percent: boolean
+      publishedOfferId: string | null
+      /** Format: date-time */
+      createdAt: string
+      /** Format: date-time */
+      updatedAt: string
+    }
+    OfferDraftImage: {
+      imageId: string
+      draftId: string
+      owner: components['schemas']['OfferDraft']
+      url: string
+      position: number
+    }
+    ReviewDraftDto: {
+      /** @description Revision the administrator reviewed */
+      revision: number
+    }
+    RejectDraftDto: {
+      /** @example Description is incomplete */
+      reason: string
+    }
+    CreateFavouriteDto: {
+      /** @example 550e8400-e29b-41d4-a716-446655440000 */
+      offerId: string
+    }
+    ActivityRegistration: {
+      registrationId: string
+      offerId: string
+      userId: string
+      userOrgId: string
+      /** @enum {string} */
+      status: 'registered' | 'waitlisted' | 'attended' | 'absent' | 'cancelled'
+      /** Format: date-time */
+      registeredAt: string
+    }
+    SubmitEvaluationDto: {
+      /**
+       * Format: uuid
+       * @example 5a0ea77f-363d-4167-bf00-646d7133d749
+       */
+      exchangeId: string
+      /**
+       * Format: uuid
+       * @description Entity being evaluated
+       * @example e3a553ed-7ed1-403e-87c0-167d7355b5ee
+       */
+      evaluatedEntityId: string
+      /**
+       * @example recipient_to_provider
+       * @enum {string}
+       */
+      direction: 'recipient_to_provider' | 'provider_to_recipient'
+      /**
+       * @description basic = أحسن عندك (3.5), pro = كريم (4.2), elite = عامر (5). overallBadge is mandatory. Detailed criteria and written feedback are optional. A complete directional breakdown determines the calculated score. Obtain exchangeId, direction and evaluatedEntityId from GET /ratings/pending after closure.
+       * @enum {string}
+       */
+      overallBadge: 'basic' | 'pro' | 'elite'
+      /**
+       * @description basic = أحسن عندك (3.5), pro = كريم (4.2), elite = عامر (5). overallBadge is mandatory. Detailed criteria and written feedback are optional. A complete directional breakdown determines the calculated score. Obtain exchangeId, direction and evaluatedEntityId from GET /ratings/pending after closure.
+       * @example {
+       *       "deliverables_completed": "elite",
+       *       "quality": "pro",
+       *       "attitude": "elite",
+       *       "timeliness": "pro",
+       *       "communication": "basic"
+       *     }
+       */
+      criterionBadges?: {
+        [key: string]: unknown
+      } & (
+        | {
+            /**
+             * @description التسليمات كما اتفقنا — 35%
+             * @enum {string}
+             */
+            deliverables_completed: 'basic' | 'pro' | 'elite'
+            /**
+             * @description جودة التسليمات وتلبية الحاجة — 35%
+             * @enum {string}
+             */
+            quality: 'basic' | 'pro' | 'elite'
+            /**
+             * @description التعامل والأخلاق المهنية — 10%
+             * @enum {string}
+             */
+            attitude: 'basic' | 'pro' | 'elite'
+            /**
+             * @description الالتزام بالمواعيد — 10%
+             * @enum {string}
+             */
+            timeliness: 'basic' | 'pro' | 'elite'
+            /**
+             * @description التواصل ومشاركة المعلومات — 10%
+             * @enum {string}
+             */
+            communication: 'basic' | 'pro' | 'elite'
+          }
+        | {
+            /**
+             * @description التعامل والأخلاق المهنية — 60%
+             * @enum {string}
+             */
+            attitude: 'basic' | 'pro' | 'elite'
+            /**
+             * @description الالتزام بالمواعيد — 20%
+             * @enum {string}
+             */
+            timeliness: 'basic' | 'pro' | 'elite'
+            /**
+             * @description التواصل ومشاركة المعلومات — 20%
+             * @enum {string}
+             */
+            communication: 'basic' | 'pro' | 'elite'
+          }
+      )
+      /** @description Written review (optional) */
+      review?: string
+    }
+    BulkBadgeDto: {
+      /** @description Entity IDs to look up */
+      entityIds: string[]
+    }
+    ReviewsQueryDto: Record<string, never>
+    CreateRequestDto: {
+      /** Format: uuid */
+      clientRequestId?: string
+      /**
+       * Format: uuid
+       * @description Offer ID to request
+       */
+      offerId: string
+      /**
+       * Format: uuid
+       * @description Provider entity ID (org or user)
+       */
+      providerEntityId?: string
+      notes?: string
+      duration?: number
+      preferredDates?: string
+    }
+    Exchange: {
+      exchangeId: string
+      boardListingId: string | null
+      boardRequesterId: string | null
+      boardResponseId: string | null
+      requestId: string | null
+      offerId: string | null
+      providerEntityId: string
+      recipientEntityId: string
+      /** @enum {string} */
+      marketplaceType: 'namlya' | 'khalli_khales'
+      ratingContext: {
+        /** @enum {string} */
+        providerType: 'user' | 'organization'
+        /** @enum {string} */
+        recipientType: 'user' | 'organization'
+        providerOrganizationId: string | null
+        recipientOrganizationId: string | null
+      }
+      /** @enum {string} */
+      exchangeType: 'human_service' | 'material_resource' | 'activity'
+      /** @enum {string} */
+      status: 'pending' | 'in_progress' | 'completed' | 'released' | 'disputed' | 'cancelled'
+      /** @enum {string|null} */
+      statusBeforeDispute:
+        'pending' | 'in_progress' | 'completed' | 'released' | 'disputed' | 'cancelled' | null
+      agreementLocked: boolean
+      assignedWorkerId: string | null
+      shahamhamValue: number
+      /** Format: date-time */
+      completedAt: string
+      /** Format: date-time */
+      releasedAt: string
+      /** Format: date-time */
+      workStartedAt: string | null
+      /** Format: date-time */
+      createdAt: string
+      /** Format: date-time */
+      updatedAt: string
+    }
+    AssignmentDto: {
+      /** @enum {string} */
+      role?: 'coordination' | 'delivery' | 'takeover' | 'resource_supervision'
+      /**
+       * Format: date-time
+       * @description At or before the agreement end
+       */
+      deadline?: string
+      /**
+       * @description Required for delivery, takeover and resource supervision. Omit for coordination.
+       * @example 4
+       */
+      allocatedHours?: number
+      /**
+       * Format: uuid
+       * @description Current assignment ID for a handoff
+       */
+      replaces?: string
+      /** Format: uuid */
+      workerId: string
+    }
+    WorkDto: {
+      notes?: string
+      evidence?: string[]
+    }
+    ResourceDto: {
+      notes?: string
+      evidence?: string[]
+      /** @enum {string} */
+      kind: 'handover' | 'return' | 'inspection'
+    }
+    HoursDto: {
+      /** Format: uuid */
+      workerId: string
+      hours: number
+    }
+    ApprovalDto: {
+      workers?: components['schemas']['HoursDto'][]
+    }
+    MessageDto: {
+      /** Format: uuid */
+      clientMessageId: string
+      /** @enum {string} */
+      kind?: 'text' | 'link' | 'image' | 'file'
+      content?: string
+      /** Format: uuid */
+      attachmentId?: string
+    }
+    ReadPositionDto: {
+      sequence: string
+    }
+    DraftTermsDto: {
+      rentalShahamhamValue?: number
+      supervision?: components['schemas']['SupervisionDto'] | null
+      /** @example Return the equipment with all accessories */
+      deliverables?: string
+      /** @example 2 cameras */
+      quantity?: string
+      hours?: number
+      duration?: string
+      /**
+       * Format: date-time
+       * @description Send with endDate. A UTC offset or Z is required.
+       * @example 2027-01-15T08:00:00Z
+       */
+      startDate?: string
+      /**
+       * Format: date-time
+       * @description Send with startDate. Must be at or after startDate.
+       * @example 2027-01-15T15:00:00+02:00
+       */
+      endDate?: string
+      hourlyRate?: number
+      shahamhamValue?: number
+      conditions?: string
+      cashDepositEgp?: number
+      /**
+       * Format: date-time
+       * @description Material resources only. A UTC offset or Z is required.
+       * @example 2027-01-16T12:00:00Z
+       */
+      returnDueAt?: string
+      version?: number
+      /** @example Updated the pickup and return details */
+      reason?: string
+    }
+    Agreement: {
+      agreementId: string
+      exchangeId: string
+      deliverables: string
+      duration: string
+      /** Format: date-time */
+      startDate: string
+      /** Format: date-time */
+      endDate: string
+      conditions: string
+      shahamhamValue: number
+      providerConfirmed: boolean
+      recipientConfirmed: boolean
+      /** @enum {string} */
+      status: 'draft' | 'confirmed'
+      version: number
+      terms: Record<string, never>
+      authorId: string | null
+      reason: string | null
+      /** Format: date-time */
+      createdAt: string
+      /** Format: date-time */
+      updatedAt: string
+    }
+    VersionDto: {
+      version: number
+    }
+    TransferDto: {
+      /**
+       * Format: uuid
+       * @description Stable retry identifier scoped to the paying organization
+       */
+      clientTransferId: string
+      /**
+       * Format: uuid
+       * @example uuid-org-from
+       */
+      fromEntityId: string
+      /**
+       * Format: uuid
+       * @example uuid-org-to
+       */
+      toEntityId: string
+      /** @example 10 */
+      amount: number
+      /**
+       * Format: uuid
+       * @example uuid-exchange-1234
+       */
+      relatedExchangeId?: string
+      /**
+       * Format: uuid
+       * @description Originating user for audit
+       */
+      originatingUserId?: string
+      /**
+       * Format: uuid
+       * @description Originating org for audit
+       */
+      originatingOrgId?: string
+    }
+    LockDepositDto: {
+      /**
+       * Format: uuid
+       * @example uuid-org-1234
+       */
+      entityId: string
+      /** @example 5 */
+      amount: number
+      /** @example uuid-dispute-1234 */
+      relatedDisputeId: string
+    }
+    offerCardScreen: {
+      /**
+       * Format: uuid
+       * @description Open offer; edit, unpublish or request actions
+       */
+      offerId: string | null
+      /** @description Card heading */
+      title: string | null
+      /** @description Card description preview, at most 240 characters */
+      description: string | null
+      /** @description Human service, material resource or activity label and filter */
+      kind: string | null
+      /** @description Marketplace label and navigation */
+      market: string | null
+      /** @description Publication state and available actions */
+      status: string | null
+      /** @description Service total, activity per-seat price or resource rental price */
+      shahamhamValue: number | null
+      /** @description External VAT indicator */
+      hasExternalVat14Percent: boolean
+      /**
+       * Format: date-time
+       * @description Activity start date
+       */
+      startsAt: string | null
+      /**
+       * Format: date-time
+       * @description Activity end date
+       */
+      endsAt: string | null
+      /** @description Service or lending quantity independent of calendar dates */
+      duration: number | null
+      /** @description Open or fixed service/lending duration */
+      durationMode: string | null
+      /** @description Hours, days or sessions beside service/lending quantity */
+      durationUnit: string | null
+      /** @description Card illustration, at most one image */
+      images: {
+        /** Format: uuid */
+        imageId?: string | null
+        url?: string | null
+        position?: number
+      }[]
+      /** @description Displayed category chips */
+      tags: {
+        /** Format: uuid */
+        tagId?: string | null
+        name?: string | null
+      }[]
+      /** @description Provider name, image and profile navigation */
+      provider: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Save action state */
+      saved: boolean
+      /** @description Provider badge */
+      rating: {
+        /** @enum {string} */
+        status?: 'rated' | 'unrated'
+        /** @enum {string|null} */
+        badge?: 'basic' | 'pro' | 'elite' | null
+      } | null
+      /** @description Service total, activity per-seat price or rental plus supervision */
+      totalShahamhamValue: number | null
+    }
+    offerDetailScreen: {
+      /**
+       * Format: uuid
+       * @description Open offer; edit, unpublish or request actions
+       */
+      offerId?: string | null
+      /** @description Card heading */
+      title?: string | null
+      /** @description Full description */
+      description?: string | null
+      /** @description Human service, material resource or activity label and filter */
+      kind?: string | null
+      /** @description Marketplace label and navigation */
+      market?: string | null
+      /** @description Publication state and available actions */
+      status?: string | null
+      /** @description Service total, activity per-seat price or resource rental price */
+      shahamhamValue?: number | null
+      /** @description External VAT indicator */
+      hasExternalVat14Percent?: boolean
+      /**
+       * Format: date-time
+       * @description Activity start date
+       */
+      startsAt?: string | null
+      /**
+       * Format: date-time
+       * @description Activity end date
+       */
+      endsAt?: string | null
+      /** @description Service or lending quantity independent of calendar dates */
+      duration?: number | null
+      /** @description Open or fixed service/lending duration */
+      durationMode?: string | null
+      /** @description Hours, days or sessions beside service/lending quantity */
+      durationUnit?: string | null
+      /** @description Full image gallery */
+      images?: {
+        /** Format: uuid */
+        imageId?: string | null
+        url?: string | null
+        position?: number
+      }[]
+      /** @description Displayed category chips */
+      tags?: {
+        /** Format: uuid */
+        tagId?: string | null
+        name?: string | null
+      }[]
+      /** @description Provider name, image and profile navigation */
+      provider?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Save action state */
+      saved?: boolean
+      /** @description Provider badge */
+      rating?: {
+        /** @enum {string} */
+        status?: 'rated' | 'unrated'
+        /** @enum {string|null} */
+        badge?: 'basic' | 'pro' | 'elite' | null
+      } | null
+      /** @description Service total, activity per-seat price or rental plus supervision */
+      totalShahamhamValue?: number | null
+      /** @description Offer text copied into the initial agreement draft */
+      deliverables?: string | null
+      /** @description Named responsible worker and profile navigation */
+      assignedWorker?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Responsible worker badge */
+      assignedWorkerRating?: {
+        /** @enum {string} */
+        status?: 'rated' | 'unrated'
+        /** @enum {string|null} */
+        badge?: 'basic' | 'pro' | 'elite' | null
+      } | null
+      /** @description Organizations, team members or public according to context */
+      audience?: string | null
+      /** @description Khalli section and navigation */
+      direction?: string | null
+      /** @description Capacity, registrations, remaining seats, waitlist, personal registration and registration eligibility */
+      participation?: Record<string, never> | null
+      /** @description Activity subtype: workshop (ورشة), course (كورس), program (برنامج), event (فعالية) */
+      activitySubtype?: string | null
+      /** @description Paid or free, retained for editing */
+      pricingMode?: string | null
+      /**
+       * Format: uuid
+       * @description Responsible member identifier for editing
+       */
+      assignedWorkerId?: string | null
+      /** @description Human-service priced whole hours, separate from duration and dates */
+      hours?: number | null
+      /** @description Whole-unit hourly rate; zero for free services/activities */
+      hourlyRate?: number | null
+      /** @description Activity teaching hours used in per-seat pricing */
+      instructorHours?: number | null
+      /** @description Activity seats; null for unlimited free activities */
+      capacity?: number | null
+      /** @description Activity registration cutoff, no later than start */
+      registrationDeadline?: string | null
+      /** @description Displayed session times independent of dates or duration quantity */
+      scheduleText?: string | null
+      /** @description Cash collateral in EGP, at most two decimals, separate from price */
+      cashDepositEgp?: number | null
+      /** @description Resource supervision hours, hourly rate and calculated shahamhamValue */
+      supervision?: Record<string, never> | null
+      /** @enum {string} */
+      category?: 'human_service' | 'material_resource' | 'activity'
+      /** @description Canonical marketplace for editing */
+      marketplaceType?: string | null
+    }
+    askScreen: {
+      /**
+       * Format: uuid
+       * @description Decline or withdraw action
+       */
+      requestId?: string | null
+      /**
+       * Format: uuid
+       * @description Offer navigation
+       */
+      offerId?: string | null
+      /** @description Request state and available actions */
+      status?: string | null
+      /**
+       * Format: date-time
+       * @description Request date
+       */
+      createdAt?: string | null
+      /** @description Provider name, image and profile navigation */
+      provider?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Requesting person name and profile navigation */
+      requester?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      listing?: {
+        title?: string | null
+        kind?: string | null
+        shahamhamValue?: number | null
+      } | null
+      /** @description Provider badge */
+      rating?: {
+        /** @enum {string} */
+        status?: 'rated' | 'unrated'
+        /** @enum {string|null} */
+        badge?: 'basic' | 'pro' | 'elite' | null
+      } | null
+      exchange?: {
+        /** Format: uuid */
+        exchangeId?: string | null
+        status?: string | null
+        /** Format: uuid */
+        assignedWorkerId?: string | null
+        /** Format: date-time */
+        completedAt?: string | null
+        /** Format: date-time */
+        releasedAt?: string | null
+      } | null
+    }
+    requestPostScreen: {
+      /**
+       * Format: uuid
+       * @description Open, edit, withdraw or convert this post
+       */
+      listingId?: string | null
+      /** @description Post heading */
+      title?: string | null
+      category?: string | null
+      /** @description Canonical service or material resource type */
+      requestType?: string | null
+      /** @description Estimated whole service hours */
+      expectedHours?: number | null
+      /** @description Proposed Shahamham per service hour */
+      hourlyRate?: number | null
+      /** @description Marketplace navigation */
+      market?: string | null
+      /** @description Open, withdrawn or converted state */
+      status?: string | null
+      /**
+       * Format: date-time
+       * @description Post age
+       */
+      createdAt?: string | null
+      /**
+       * Format: date-time
+       * @description Requested start date
+       */
+      requestedFrom?: string | null
+      /**
+       * Format: date-time
+       * @description Requested deadline
+       */
+      requestedUntil?: string | null
+      /** @description Proposed whole-unit value */
+      offeredValue?: number | null
+      /** @description Requested location */
+      location?: string | null
+      /** @description Network or community section */
+      audience?: string | null
+      /** @description Converted exchange and conversation navigation */
+      transaction?: Record<string, never> | null
+      /** @description Disable duplicate conversion */
+      conversionPending?: boolean
+      /** @description Requester name, image and profile navigation */
+      author?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Requester badge */
+      rating?: {
+        /** @enum {string} */
+        status?: 'rated' | 'unrated'
+        /** @enum {string|null} */
+        badge?: 'basic' | 'pro' | 'elite' | null
+      } | null
+      /** @description Response count */
+      responseCount?: number | null
+      /** @description Response action state */
+      hasResponded?: boolean
+      /** @description Owner actions */
+      own?: boolean
+      /** @description Reply action availability */
+      canReply?: boolean
+      /** @description Full request description */
+      description?: string | null
+    }
+    replyScreen: {
+      /**
+       * Format: uuid
+       * @description Select reply for conversion
+       */
+      responseId?: string | null
+      /** @description Reply text */
+      message?: string | null
+      /**
+       * Format: date-time
+       * @description Reply date
+       */
+      respondedAt?: string | null
+      /**
+       * Format: uuid
+       * @description Proposed offer navigation
+       */
+      offerId?: string | null
+      /** @description Responder identity */
+      author?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Conversion action state */
+      selected?: boolean
+    }
+    registrationScreen: {
+      /**
+       * Format: uuid
+       * @description Cancel, attend or mark absent
+       */
+      registrationId?: string | null
+      /**
+       * Format: uuid
+       * @description Activity navigation
+       */
+      offerId?: string | null
+      /** @description Registered, waitlisted, attended, absent or cancelled */
+      status?: string | null
+      /**
+       * Format: date-time
+       * @description Registration date
+       */
+      registeredAt?: string | null
+      /** @description Compact activity card */
+      listing?: Record<string, never> | null
+      /** @description Roster identity, for activity owners */
+      participant?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Provider identity, for personal registrations */
+      provider?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+    }
+    draftScreen: {
+      /**
+       * Format: uuid
+       * @description Edit, submit, approve or reject
+       */
+      draftId?: string | null
+      /** @description Draft heading */
+      title?: string | null
+      /** @description Type chip */
+      kind?: string | null
+      category?: string | null
+      /** @description Marketplace navigation */
+      market?: string | null
+      /** @description Draft thumbnail */
+      images?: {
+        /** Format: uuid */
+        imageId?: string | null
+        url?: string | null
+        position?: number
+      }[]
+      /** @description Category chips */
+      tags?: {
+        /** Format: uuid */
+        tagId?: string | null
+        name?: string | null
+      }[]
+      /** @description Person who submitted the draft */
+      author?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description draft, pending, approved or rejected */
+      status?: string | null
+      /** @description Proposed value */
+      shahamhamValue?: number | null
+      /** @description Availability quantity */
+      duration?: number | null
+      /** @description Availability mode */
+      durationMode?: string | null
+      /** @description Availability unit */
+      durationUnit?: string | null
+      /** @description Rejection feedback */
+      rejectionReason?: string | null
+      /**
+       * Format: date-time
+       * @description Submission date
+       */
+      createdAt?: string | null
+      /**
+       * Format: uuid
+       * @description Published offer navigation
+       */
+      publishedOfferId?: string | null
+      /** @description Reviewed revision required for approval */
+      revision?: number | null
+      /** @description Actions available to the caller for this draft */
+      actions?: string[]
+    }
+    assignmentScreen: {
+      /**
+       * Format: uuid
+       * @description Conversation, delivery and approval navigation
+       */
+      exchangeId?: string | null
+      /** @description Operation state */
+      status?: string | null
+      /** @description Marketplace grouping */
+      market?: string | null
+      /**
+       * Format: date-time
+       * @description Assignment age
+       */
+      createdAt?: string | null
+      /** @description Assigned worker identity */
+      worker?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Hours allocated to the active assignment, or null for coordination */
+      allocatedHours?: number | null
+      /** @description Total effective agreement hours, or null for coordination */
+      agreementHours?: number | null
+      /** @description Recipient identity */
+      recipient?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /**
+       * Format: uuid
+       * @description Offer navigation
+       */
+      offerId?: string | null
+      /** @description Related offer title */
+      listing?: Record<string, never> | null
+      /**
+       * Format: date-time
+       * @description Completion date
+       */
+      completedAt?: string | null
+      /**
+       * Format: date-time
+       * @description Approval date
+       */
+      releasedAt?: string | null
+    }
+    conversationCardScreen: {
+      /**
+       * Format: uuid
+       * @description Open conversation
+       */
+      conversationId?: string | null
+      /**
+       * Format: uuid
+       * @description Open exchange
+       */
+      exchangeId?: string | null
+      /** @description Exchange state */
+      status?: string | null
+      /** @description Marketplace grouping */
+      market?: string | null
+      /** @description Other participant identity */
+      counterparty?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /**
+       * Format: date-time
+       * @description Latest message date
+       */
+      lastMessageAt?: string | null
+      /** @description Unread indicator */
+      unreadCount?: number | null
+      /**
+       * Format: date-time
+       * @description Disable sending on archived conversation
+       */
+      archivedAt?: string | null
+    }
+    messageScreen: {
+      /**
+       * Format: uuid
+       * @description Stable message identity
+       */
+      messageId?: string | null
+      /**
+       * Format: uuid
+       * @description Sender alignment and profile navigation
+       */
+      senderId?: string | null
+      /** @description Sender name from the Identity user profile, or null if unavailable */
+      senderName: string | null
+      /** @description Sender display identity on composed history */
+      sender?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Message text or link */
+      content?: string | null
+      /**
+       * Format: date-time
+       * @description Message time
+       */
+      sentAt?: string | null
+      /** @description Advance read position and HTTP catch-up cursor */
+      sequence?: string
+      /** @description Text, link, system or attachment rendering */
+      kind?: string | null
+      /**
+       * Format: uuid
+       * @description Download attachment
+       */
+      attachmentId?: string | null
+      /** @description Legacy attachment download */
+      fileUrl?: string | null
+      /** @description Attachment label */
+      fileName?: string | null
+    }
+    agreementScreen: {
+      /**
+       * Format: uuid
+       * @description Agreement navigation
+       */
+      agreementId?: string | null
+      /**
+       * Format: uuid
+       * @description Exchange navigation
+       */
+      exchangeId?: string | null
+      /** @description Version displayed and required for confirmation */
+      version?: number | null
+      /** @description Reason supplied for this agreement draft edit, or null */
+      reason?: string | null
+      terms?: {
+        deliverables?: string
+        /** @example 2 cameras */
+        quantity?: string
+        hours?: number
+        duration?: string
+        /**
+         * Format: date-time
+         * @description ISO 8601 with Z or an explicit UTC offset
+         * @example 2027-01-15T08:00:00Z
+         */
+        startDate?: string
+        /**
+         * Format: date-time
+         * @description ISO 8601 with Z or an explicit UTC offset
+         * @example 2027-01-15T15:00:00+02:00
+         */
+        endDate?: string
+        hourlyRate?: number
+        shahamhamValue?: number
+        conditions?: string
+        rentalShahamhamValue?: number
+        supervision?: {
+          hours?: number
+          hourlyRate?: number
+          shahamhamValue?: number
+        } | null
+        cashDepositEgp?: number
+        /**
+         * Format: date-time
+         * @description ISO 8601 with Z or an explicit UTC offset
+         * @example 2027-01-16T12:00:00Z
+         */
+        returnDueAt?: string
+        hasExternalVat14Percent?: boolean
+      }
+      /** @description Draft or effective agreement */
+      status?: string | null
+      /** @description Provider confirmation state */
+      providerConfirmed?: boolean
+      /** @description Recipient confirmation state */
+      recipientConfirmed?: boolean
+      /** @description Provider identity */
+      provider?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Recipient identity */
+      recipient?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Effective agreement */
+      current?: string | null
+      /** @description Independently paginated version navigation */
+      versions?: Record<string, never> | null
+      /** @description Independently paginated proposed changes, reason, author, decisions and state */
+      amendments?: Record<string, never> | null
+    }
+    favouriteScreen: {
+      /**
+       * Format: uuid
+       * @description Remove favourite
+       */
+      favouriteId?: string | null
+      /**
+       * Format: date-time
+       * @description Saved date
+       */
+      savedAt?: string | null
+      /** @description Person who saved it */
+      savedBy?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Compact offer with provider identity */
+      listing?: Record<string, never> | null
+    }
+    balanceScreen: {
+      /** @description Current posted balance */
+      postedBalance?: number | null
+      /** @description Credit ceiling */
+      creditLimit?: number | null
+      /** @description Remaining credit */
+      availableCredit?: number | null
+      /** @description Availability of financial actions */
+      frozen?: boolean
+      /** @description Committed funds */
+      reservedAmount?: number | null
+      /** @description Available funds */
+      spendableAmount?: number | null
+      /** @description Total earnings */
+      lifetimeEarnings?: number | null
+      /** @description Current month earnings */
+      monthlyEarnings?: number | null
+      /** @description Hours delivered */
+      deliveredHours?: number | null
+      /** @description Monthly usage and allowance preview */
+      monthlyAllowance?: Record<string, never> | null
+      /** @description Eligible earnings, projected deduction and eligibility date */
+      upcomingDecay?: Record<string, never> | null
+    }
+    financialHistoryScreen: {
+      /**
+       * Format: uuid
+       * @description Stable transaction row identity
+       */
+      transactionId: string | null
+      /** @description Financial movement label */
+      type: string | null
+      /** @description Whole-unit movement */
+      amount: number | null
+      /**
+       * Format: uuid
+       * @description Counterparty profile navigation
+       */
+      counterpartyId: string | null
+      /**
+       * Format: uuid
+       * @description Exchange navigation
+       */
+      relatedExchangeId: string | null
+      /** @description Movement description */
+      description: string | null
+      /**
+       * Format: date-time
+       * @description Movement date
+       */
+      createdAt: string | null
+    }
+    requestPostCardScreen: {
+      /**
+       * Format: uuid
+       * @description Open, edit, withdraw or convert this post
+       */
+      listingId?: string | null
+      /** @description Post heading */
+      title?: string | null
+      category?: string | null
+      /** @description Canonical service or material resource type */
+      requestType?: string | null
+      /** @description Estimated whole service hours */
+      expectedHours?: number | null
+      /** @description Proposed Shahamham per service hour */
+      hourlyRate?: number | null
+      /** @description Marketplace navigation */
+      market?: string | null
+      /** @description Open, withdrawn or converted state */
+      status?: string | null
+      /**
+       * Format: date-time
+       * @description Post age
+       */
+      createdAt?: string | null
+      /**
+       * Format: date-time
+       * @description Requested start date
+       */
+      requestedFrom?: string | null
+      /**
+       * Format: date-time
+       * @description Requested deadline
+       */
+      requestedUntil?: string | null
+      /** @description Proposed whole-unit value */
+      offeredValue?: number | null
+      /** @description Requested location */
+      location?: string | null
+      /** @description Network or community section */
+      audience?: string | null
+      /** @description Converted exchange and conversation navigation */
+      transaction?: Record<string, never> | null
+      /** @description Disable duplicate conversion */
+      conversionPending?: boolean
+      /** @description Requester name, image and profile navigation */
+      author?: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Requester badge */
+      rating?: {
+        /** @enum {string} */
+        status?: 'rated' | 'unrated'
+        /** @enum {string|null} */
+        badge?: 'basic' | 'pro' | 'elite' | null
+      } | null
+      /** @description Response count */
+      responseCount?: number | null
+      /** @description Response action state */
+      hasResponded?: boolean
+      /** @description Owner actions */
+      own?: boolean
+      /** @description Reply action availability */
+      canReply?: boolean
+    }
+    khalliOfferCardScreen: {
+      /**
+       * Format: uuid
+       * @description Open offer; edit, unpublish or request actions
+       */
+      offerId: string | null
+      /** @description Card heading */
+      title: string | null
+      /** @description Card description preview, at most 240 characters */
+      description: string | null
+      /** @description Human service, material resource or activity label and filter */
+      kind: string | null
+      /** @description Marketplace label and navigation */
+      market: string | null
+      /** @description Publication state and available actions */
+      status: string | null
+      /** @description Service total, activity per-seat price or resource rental price */
+      shahamhamValue: number | null
+      /** @description External VAT indicator */
+      hasExternalVat14Percent: boolean
+      /**
+       * Format: date-time
+       * @description Activity start date
+       */
+      startsAt: string | null
+      /**
+       * Format: date-time
+       * @description Activity end date
+       */
+      endsAt: string | null
+      /** @description Service or lending quantity independent of calendar dates */
+      duration: number | null
+      /** @description Open or fixed service/lending duration */
+      durationMode: string | null
+      /** @description Hours, days or sessions beside service/lending quantity */
+      durationUnit: string | null
+      /** @description Card illustration, at most one image */
+      images: {
+        /** Format: uuid */
+        imageId?: string | null
+        url?: string | null
+        position?: number
+      }[]
+      /** @description Displayed category chips */
+      tags: {
+        /** Format: uuid */
+        tagId?: string | null
+        name?: string | null
+      }[]
+      /** @description Provider name, image and profile navigation */
+      provider: {
+        /** Format: uuid */
+        id?: string | null
+        /** @enum {string} */
+        type?: 'organization' | 'user'
+        name?: string | null
+        imageUrl?: string | null
+        headline?: string | null
+        city?: string | null
+      } | null
+      /** @description Save action state */
+      saved: boolean
+      /** @description Provider badge */
+      rating: {
+        /** @enum {string} */
+        status?: 'rated' | 'unrated'
+        /** @enum {string|null} */
+        badge?: 'basic' | 'pro' | 'elite' | null
+      } | null
+      /** @description Service total, activity per-seat price or rental plus supervision */
+      totalShahamhamValue: number | null
+      audience?: string | null
+      direction?: string | null
+      participation?: Record<string, never> | null
+      transactions?: Record<string, never> | null
+    }
+    MarketplaceCreateDraftRequest: {
+      /**
+       * @description IsOptional(); IsIn([DurationMode.OPEN, DurationMode.FIXED])
+       * @enum {string}
+       */
+      durationMode?: 'open' | 'fixed'
+      /** @description IsOptional(); IsInt(); Min(1); Max(2147483647) */
+      duration?: number | null
+      /**
+       * @description IsOptional(); IsIn([DurationUnit.HOURS, DurationUnit.DAYS, DurationUnit.SESSIONS])
+       * @enum {string|null}
+       */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      /**
+       * @description IsOptional(); IsEnum(ActivitySubtype)
+       * @enum {string|null}
+       */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /**
+       * @description IsOptional(); IsEnum(PricingMode)
+       * @enum {string}
+       */
+      pricingMode?: 'paid' | 'free'
+      /**
+       * @description IsOptional(); IsEnum(OfferAudience)
+       * @enum {string}
+       */
+      audience?: 'org' | 'member' | 'public'
+      /**
+       * Format: uuid
+       * @description IsOptional(); IsUUID()
+       */
+      assignedWorkerId?: string | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      hours?: number | null
+      /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+      hourlyRate?: number | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      instructorHours?: number | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(2147483647) */
+      capacity?: number | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      startsAt?: string | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      endsAt?: string | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      registrationDeadline?: string | null
+      /** @description IsOptional(); IsString(); MaxLength(200) */
+      scheduleText?: string | null
+      /** @description IsOptional(); IsNumber({ maxDecimalPlaces: 2 }); Min(0) */
+      cashDepositEgp?: number | null
+      /** @description IsOptional(); ValidateNested() */
+      supervision?: {
+        /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+        shahamhamValue?: number
+        /** @description IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+        hours: number
+        /** @description IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+        hourlyRate: number
+      } | null
+      /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+      totalShahamhamValue?: number
+      /** @description IsOptional(); IsBoolean() */
+      hasExternalVat14Percent?: boolean
+      /** @description IsOptional(); IsString(); MaxLength(5000) */
+      deliverables?: string
+      /** @description ValidateIf((_object, value) => value !== undefined); IsArray(); ArrayMaxSize(6); ArrayUnique(); IsUUID('all', { each: true }) */
+      imageIds?: string[]
+      /** @description ValidateIf((_object, value) => value !== undefined); IsArray(); IsString({ each: true }); MaxLength(100, { each: true }); Matches(/\S/u, { each: true }) */
+      tags?: string[]
+      /**
+       * @description IsOptional(); IsEnum(MarketplaceType)
+       * @enum {string}
+       */
+      marketplaceType?: 'namlya' | 'khalli_khales'
+      /** @description IsOptional(); IsString(); MaxLength(255) */
+      title?: string
+      /** @description IsString(); IsOptional() */
+      description?: string
+      /**
+       * @description IsOptional(); IsEnum(OfferCategory)
+       * @enum {string}
+       */
+      category?: 'human_service' | 'material_resource' | 'activity'
+      /** @description IsInt(); IsOptional() */
+      shahamhamValue?: number
+    }
+    MarketplaceUpdateDraftRequest: {
+      /**
+       * @description IsOptional(); IsIn([DurationMode.OPEN, DurationMode.FIXED])
+       * @enum {string}
+       */
+      durationMode?: 'open' | 'fixed'
+      /** @description IsOptional(); IsInt(); Min(1); Max(2147483647) */
+      duration?: number | null
+      /**
+       * @description IsOptional(); IsIn([DurationUnit.HOURS, DurationUnit.DAYS, DurationUnit.SESSIONS])
+       * @enum {string|null}
+       */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      /**
+       * @description IsOptional(); IsEnum(ActivitySubtype)
+       * @enum {string|null}
+       */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /**
+       * @description IsOptional(); IsEnum(PricingMode)
+       * @enum {string}
+       */
+      pricingMode?: 'paid' | 'free'
+      /**
+       * @description IsOptional(); IsEnum(OfferAudience)
+       * @enum {string}
+       */
+      audience?: 'org' | 'member' | 'public'
+      /**
+       * Format: uuid
+       * @description IsOptional(); IsUUID()
+       */
+      assignedWorkerId?: string | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      hours?: number | null
+      /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+      hourlyRate?: number | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      instructorHours?: number | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(2147483647) */
+      capacity?: number | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      startsAt?: string | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      endsAt?: string | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      registrationDeadline?: string | null
+      /** @description IsOptional(); IsString(); MaxLength(200) */
+      scheduleText?: string | null
+      /** @description IsOptional(); IsNumber({ maxDecimalPlaces: 2 }); Min(0) */
+      cashDepositEgp?: number | null
+      /** @description IsOptional(); ValidateNested() */
+      supervision?: {
+        /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+        shahamhamValue?: number
+        /** @description IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+        hours: number
+        /** @description IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+        hourlyRate: number
+      } | null
+      /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+      totalShahamhamValue?: number
+      /** @description IsOptional(); IsBoolean() */
+      hasExternalVat14Percent?: boolean
+      /** @description IsOptional(); IsString(); MaxLength(5000) */
+      deliverables?: string
+      /** @description ValidateIf((_object, value) => value !== undefined); IsArray(); ArrayMaxSize(6); ArrayUnique(); IsUUID('all', { each: true }) */
+      imageIds?: string[]
+      /** @description ValidateIf((_object, value) => value !== undefined); IsArray(); IsString({ each: true }); MaxLength(100, { each: true }); Matches(/\S/u, { each: true }) */
+      tags?: string[]
+      /** @description IsString(); IsOptional(); MaxLength(255) */
+      title?: string
+      /** @description IsString(); IsOptional() */
+      description?: string
+      /**
+       * @description IsEnum(OfferCategory); IsOptional()
+       * @enum {string}
+       */
+      category?: 'human_service' | 'material_resource' | 'activity'
+      /** @description IsInt(); IsOptional() */
+      shahamhamValue?: number
+    }
+    MarketplaceReviewDraftRequest: {
+      /** @description IsInt(); Min(1) */
+      revision: number
+    }
+    MarketplaceRejectDraftRequest: {
+      /** @description IsString() */
+      reason: string
+    }
+    MarketplaceCreateFavouriteRequest: {
+      /** @description IsString() */
+      offerId: string
+    }
+    MarketplaceCreateKhalliOfferRequest: {
+      /**
+       * @description IsOptional(); IsIn([DurationMode.OPEN, DurationMode.FIXED])
+       * @enum {string}
+       */
+      durationMode?: 'open' | 'fixed'
+      /** @description IsOptional(); IsInt(); Min(1); Max(2147483647) */
+      duration?: number | null
+      /**
+       * @description IsOptional(); IsIn([DurationUnit.HOURS, DurationUnit.DAYS, DurationUnit.SESSIONS])
+       * @enum {string|null}
+       */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      /**
+       * @description IsOptional(); IsEnum(ActivitySubtype)
+       * @enum {string|null}
+       */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /**
+       * @description IsOptional(); IsEnum(PricingMode)
+       * @enum {string}
+       */
+      pricingMode?: 'paid' | 'free'
+      /**
+       * @description IsOptional(); IsEnum(OfferAudience)
+       * @enum {string}
+       */
+      audience?: 'org' | 'member' | 'public'
+      /**
+       * Format: uuid
+       * @description IsOptional(); IsUUID()
+       */
+      assignedWorkerId?: string | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      hours?: number | null
+      /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+      hourlyRate?: number | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      instructorHours?: number | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(2147483647) */
+      capacity?: number | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      startsAt?: string | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      endsAt?: string | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      registrationDeadline?: string | null
+      /** @description IsOptional(); IsString(); MaxLength(200) */
+      scheduleText?: string | null
+      /** @description IsOptional(); IsNumber({ maxDecimalPlaces: 2 }); Min(0) */
+      cashDepositEgp?: number | null
+      /** @description IsOptional(); ValidateNested() */
+      supervision?: {
+        /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+        shahamhamValue?: number
+        /** @description IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+        hours: number
+        /** @description IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+        hourlyRate: number
+      } | null
+      /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+      totalShahamhamValue?: number
+      /** @description IsOptional(); IsBoolean() */
+      hasExternalVat14Percent?: boolean
+      /** @description IsOptional(); IsString(); MaxLength(5000) */
+      deliverables?: string
+      /** @description ValidateIf((_object, value) => value !== undefined); IsArray(); ArrayMaxSize(6); ArrayUnique(); IsUUID('all', { each: true }) */
+      imageIds?: string[]
+      /** @description ValidateIf((_object, value) => value !== undefined); IsArray(); IsString({ each: true }); MaxLength(100, { each: true }); Matches(/\S/u, { each: true }) */
+      tags?: string[]
+      /** @description IsString(); MaxLength(255) */
+      title: string
+      /** @description IsString(); IsOptional() */
+      description?: string
+      /**
+       * @description IsEnum(OfferCategory)
+       * @enum {string}
+       */
+      category: 'human_service' | 'material_resource' | 'activity'
+      /** @description IsInt(); IsOptional() */
+      shahamhamValue?: number
+    }
+    MarketplaceUpdateKhalliOfferRequest: {
+      /**
+       * @description IsOptional(); IsIn([DurationMode.OPEN, DurationMode.FIXED])
+       * @enum {string}
+       */
+      durationMode?: 'open' | 'fixed'
+      /** @description IsOptional(); IsInt(); Min(1); Max(2147483647) */
+      duration?: number | null
+      /**
+       * @description IsOptional(); IsIn([DurationUnit.HOURS, DurationUnit.DAYS, DurationUnit.SESSIONS])
+       * @enum {string|null}
+       */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      /**
+       * @description IsOptional(); IsEnum(ActivitySubtype)
+       * @enum {string|null}
+       */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /**
+       * @description IsOptional(); IsEnum(PricingMode)
+       * @enum {string}
+       */
+      pricingMode?: 'paid' | 'free'
+      /**
+       * @description IsOptional(); IsEnum(OfferAudience)
+       * @enum {string}
+       */
+      audience?: 'org' | 'member' | 'public'
+      /**
+       * Format: uuid
+       * @description IsOptional(); IsUUID()
+       */
+      assignedWorkerId?: string | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      hours?: number | null
+      /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+      hourlyRate?: number | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      instructorHours?: number | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(2147483647) */
+      capacity?: number | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      startsAt?: string | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      endsAt?: string | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      registrationDeadline?: string | null
+      /** @description IsOptional(); IsString(); MaxLength(200) */
+      scheduleText?: string | null
+      /** @description IsOptional(); IsNumber({ maxDecimalPlaces: 2 }); Min(0) */
+      cashDepositEgp?: number | null
+      /** @description IsOptional(); ValidateNested() */
+      supervision?: {
+        /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+        shahamhamValue?: number
+        /** @description IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+        hours: number
+        /** @description IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+        hourlyRate: number
+      } | null
+      /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+      totalShahamhamValue?: number
+      /** @description IsOptional(); IsBoolean() */
+      hasExternalVat14Percent?: boolean
+      /** @description IsOptional(); IsString(); MaxLength(5000) */
+      deliverables?: string
+      /** @description ValidateIf((_object, value) => value !== undefined); IsArray(); ArrayMaxSize(6); ArrayUnique(); IsUUID('all', { each: true }) */
+      imageIds?: string[]
+      /** @description ValidateIf((_object, value) => value !== undefined); IsArray(); IsString({ each: true }); MaxLength(100, { each: true }); Matches(/\S/u, { each: true }) */
+      tags?: string[]
+      /** @description IsString(); IsOptional(); MaxLength(255) */
+      title?: string
+      /** @description IsString(); IsOptional() */
+      description?: string
+      /**
+       * @description IsEnum(OfferCategory); IsOptional()
+       * @enum {string}
+       */
+      category?: 'human_service' | 'material_resource' | 'activity'
+      /** @description IsInt(); IsOptional() */
+      shahamhamValue?: number
+    }
+    MarketplaceCreateOfferRequest: {
+      /**
+       * @description IsOptional(); IsIn([DurationMode.OPEN, DurationMode.FIXED])
+       * @enum {string}
+       */
+      durationMode?: 'open' | 'fixed'
+      /** @description IsOptional(); IsInt(); Min(1); Max(2147483647) */
+      duration?: number | null
+      /**
+       * @description IsOptional(); IsIn([DurationUnit.HOURS, DurationUnit.DAYS, DurationUnit.SESSIONS])
+       * @enum {string|null}
+       */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      /**
+       * @description IsOptional(); IsEnum(ActivitySubtype)
+       * @enum {string|null}
+       */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /**
+       * @description IsOptional(); IsEnum(PricingMode)
+       * @enum {string}
+       */
+      pricingMode?: 'paid' | 'free'
+      /**
+       * @description IsOptional(); IsEnum(OfferAudience)
+       * @enum {string}
+       */
+      audience?: 'org' | 'member' | 'public'
+      /**
+       * Format: uuid
+       * @description IsOptional(); IsUUID()
+       */
+      assignedWorkerId?: string | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      hours?: number | null
+      /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+      hourlyRate?: number | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      instructorHours?: number | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(2147483647) */
+      capacity?: number | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      startsAt?: string | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      endsAt?: string | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      registrationDeadline?: string | null
+      /** @description IsOptional(); IsString(); MaxLength(200) */
+      scheduleText?: string | null
+      /** @description IsOptional(); IsNumber({ maxDecimalPlaces: 2 }); Min(0) */
+      cashDepositEgp?: number | null
+      /** @description IsOptional(); ValidateNested() */
+      supervision?: {
+        /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+        shahamhamValue?: number
+        /** @description IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+        hours: number
+        /** @description IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+        hourlyRate: number
+      } | null
+      /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+      totalShahamhamValue?: number
+      /** @description IsOptional(); IsBoolean() */
+      hasExternalVat14Percent?: boolean
+      /** @description IsOptional(); IsString(); MaxLength(5000) */
+      deliverables?: string
+      /** @description ValidateIf((_object, value) => value !== undefined); IsArray(); ArrayMaxSize(6); ArrayUnique(); IsUUID('all', { each: true }) */
+      imageIds?: string[]
+      /** @description ValidateIf((_object, value) => value !== undefined); IsArray(); IsString({ each: true }); MaxLength(100, { each: true }); Matches(/\S/u, { each: true }) */
+      tags?: string[]
+      /** @description IsString(); MaxLength(255) */
+      title: string
+      /** @description IsString(); IsOptional() */
+      description?: string
+      /**
+       * @description IsEnum(OfferCategory)
+       * @enum {string}
+       */
+      category: 'human_service' | 'material_resource' | 'activity'
+      /**
+       * @description IsEnum(MarketplaceType)
+       * @enum {string}
+       */
+      marketplaceType: 'namlya' | 'khalli_khales'
+      /** @description IsInt(); IsOptional() */
+      shahamhamValue?: number
+    }
+    MarketplaceUpdateOfferRequest: {
+      /**
+       * @description IsOptional(); IsIn([DurationMode.OPEN, DurationMode.FIXED])
+       * @enum {string}
+       */
+      durationMode?: 'open' | 'fixed'
+      /** @description IsOptional(); IsInt(); Min(1); Max(2147483647) */
+      duration?: number | null
+      /**
+       * @description IsOptional(); IsIn([DurationUnit.HOURS, DurationUnit.DAYS, DurationUnit.SESSIONS])
+       * @enum {string|null}
+       */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      /**
+       * @description IsOptional(); IsEnum(ActivitySubtype)
+       * @enum {string|null}
+       */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /**
+       * @description IsOptional(); IsEnum(PricingMode)
+       * @enum {string}
+       */
+      pricingMode?: 'paid' | 'free'
+      /**
+       * @description IsOptional(); IsEnum(OfferAudience)
+       * @enum {string}
+       */
+      audience?: 'org' | 'member' | 'public'
+      /**
+       * Format: uuid
+       * @description IsOptional(); IsUUID()
+       */
+      assignedWorkerId?: string | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      hours?: number | null
+      /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+      hourlyRate?: number | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      instructorHours?: number | null
+      /** @description IsOptional(); IsInt(); Min(1); Max(2147483647) */
+      capacity?: number | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      startsAt?: string | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      endsAt?: string | null
+      /**
+       * Format: date-time
+       * @description IsOptional(); IsDateString({ strict: true })
+       */
+      registrationDeadline?: string | null
+      /** @description IsOptional(); IsString(); MaxLength(200) */
+      scheduleText?: string | null
+      /** @description IsOptional(); IsNumber({ maxDecimalPlaces: 2 }); Min(0) */
+      cashDepositEgp?: number | null
+      /** @description IsOptional(); ValidateNested() */
+      supervision?: {
+        /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+        shahamhamValue?: number
+        /** @description IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+        hours: number
+        /** @description IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+        hourlyRate: number
+      } | null
+      /** @description IsOptional(); IsInt(); Min(0); Max(Number.MAX_SAFE_INTEGER) */
+      totalShahamhamValue?: number
+      /** @description IsOptional(); IsBoolean() */
+      hasExternalVat14Percent?: boolean
+      /** @description IsOptional(); IsString(); MaxLength(5000) */
+      deliverables?: string
+      /** @description ValidateIf((_object, value) => value !== undefined); IsArray(); ArrayMaxSize(6); ArrayUnique(); IsUUID('all', { each: true }) */
+      imageIds?: string[]
+      /** @description ValidateIf((_object, value) => value !== undefined); IsArray(); IsString({ each: true }); MaxLength(100, { each: true }); Matches(/\S/u, { each: true }) */
+      tags?: string[]
+      /** @description IsString(); IsOptional(); MaxLength(255) */
+      title?: string
+      /** @description IsString(); IsOptional() */
+      description?: string
+      /**
+       * @description IsEnum(OfferCategory); IsOptional()
+       * @enum {string}
+       */
+      category?: 'human_service' | 'material_resource' | 'activity'
+      /** @description IsInt(); IsOptional() */
+      shahamhamValue?: number
+    }
+    MarketplaceCreateListingRequest: {
+      /** @description IsString(); IsNotEmpty(); MaxLength(255) */
+      title: string
+      /** @description IsString(); MaxLength(10000); IsOptional() */
+      description?: string
+      /** @description IsString(); IsNotEmpty(); MaxLength(100) */
+      category: string
+      /**
+       * @description IsIn(requestTypes)
+       * @enum {string}
+       */
+      requestType: 'human_service' | 'material_resource'
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      expectedHours?: number
+      /** @description IsOptional(); IsInt(); Min(1); Max(5) */
+      hourlyRate?: number
+      /**
+       * @description IsIn([MarketplaceType.NAMLYA, MarketplaceType.KHALLI_KHALES])
+       * @enum {string}
+       */
+      marketplaceType: 'namlya' | 'khalli_khales'
+      /**
+       * @description IsIn(['network', 'community']); IsOptional()
+       * @enum {string}
+       */
+      audience?: 'network' | 'community'
+      /**
+       * Format: date-time
+       * @description IsISO8601({ strict: true }); IsOptional()
+       */
+      requestedFrom?: string
+      /**
+       * Format: date-time
+       * @description IsISO8601({ strict: true }); IsOptional()
+       */
+      requestedUntil?: string
+      /** @description IsInt(); Min(0); IsOptional() */
+      offeredValue?: number
+      /** @description IsString(); MaxLength(255); IsOptional() */
+      location?: string
+    }
+    MarketplaceUpdateListingRequest: {
+      /** @description IsString(); IsNotEmpty(); MaxLength(255) */
+      title?: string
+      /** @description IsString(); MaxLength(10000); IsOptional() */
+      description?: string
+      /** @description IsString(); IsNotEmpty(); MaxLength(100) */
+      category?: string
+      /**
+       * @description IsIn(requestTypes)
+       * @enum {string}
+       */
+      requestType?: 'human_service' | 'material_resource'
+      /** @description IsOptional(); IsInt(); Min(1); Max(Number.MAX_SAFE_INTEGER) */
+      expectedHours?: number
+      /** @description IsOptional(); IsInt(); Min(1); Max(5) */
+      hourlyRate?: number
+      /**
+       * @description IsIn([MarketplaceType.NAMLYA, MarketplaceType.KHALLI_KHALES])
+       * @enum {string}
+       */
+      marketplaceType?: 'namlya' | 'khalli_khales'
+      /**
+       * @description IsIn(['network', 'community']); IsOptional()
+       * @enum {string}
+       */
+      audience?: 'network' | 'community'
+      /**
+       * Format: date-time
+       * @description IsISO8601({ strict: true }); IsOptional()
+       */
+      requestedFrom?: string
+      /**
+       * Format: date-time
+       * @description IsISO8601({ strict: true }); IsOptional()
+       */
+      requestedUntil?: string
+      /** @description IsInt(); Min(0); IsOptional() */
+      offeredValue?: number
+      /** @description IsString(); MaxLength(255); IsOptional() */
+      location?: string
+    }
+    MarketplaceRespondToListingRequest: {
+      /** @description IsString(); IsNotEmpty(); MaxLength(4000) */
+      message: string
+      /**
+       * Format: uuid
+       * @description IsUUID(); IsOptional()
+       */
+      offerId?: string
+    }
+    MarketplaceConvertListingRequest: {
+      /**
+       * Format: uuid
+       * @description IsUUID()
+       */
+      responseId: string
+    }
+    MarketplaceOfferRecord: {
+      deliverables?: string | null
+      /** @enum {string|null} */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /** @enum {string} */
+      pricingMode?: 'paid' | 'free'
+      hours?: number | null
+      hourlyRate?: number | null
+      instructorHours?: number | null
+      capacity?: number | null
+      /** Format: date-time */
+      registrationDeadline?: string | null
+      scheduleText?: string | null
+      cashDepositEgp?: number | null
+      supervision?: {
+        hours: number
+        hourlyRate: number
+        shahamhamValue?: number
+      } | null
+      /** @enum {string|null} */
+      audience?: 'org' | 'member' | 'public' | null
+      /** Format: uuid */
+      assignedWorkerId?: string | null
+      totalShahamhamValue?: number
+      /** Format: uuid */
+      offerId: string
+      title: string
+      description?: string | null
+      /** @enum {string} */
+      category: 'human_service' | 'material_resource' | 'activity'
+      /** @enum {string} */
+      marketplaceType: 'namlya' | 'khalli_khales'
+      /** Format: uuid */
+      providerId?: string
+      /** @enum {string|null} */
+      providerType?: 'organization' | 'user' | null
+      /** Format: uuid */
+      authorId?: string | null
+      /** @enum {string} */
+      status: 'active' | 'unpublished'
+      shahamhamValue?: number | null
+      requestCount?: number
+      hasExternalVat14Percent?: boolean
+      /** Format: date-time */
+      startsAt?: string | null
+      /** Format: date-time */
+      endsAt?: string | null
+      duration?: number | null
+      /** @enum {string|null} */
+      durationMode?: 'open' | 'fixed' | null
+      /** @enum {string|null} */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      images?: ({
+        /** Format: uuid */
+        imageId: string
+        url: string
+        position: number
+      } & {
+        [key: string]: unknown
+      })[]
+      tags?: ({
+        /** Format: uuid */
+        tagId: string
+        name: string
+      } & {
+        [key: string]: unknown
+      })[]
+      /** Format: date-time */
+      publishedAt?: string
+      /** Format: date-time */
+      createdAt?: string
+      /** Format: date-time */
+      updatedAt?: string
+    } & {
+      [key: string]: unknown
+    }
+    MarketplaceOfferRecords: components['schemas']['MarketplaceOfferRecord'][]
+    MarketplaceDraftRecord: {
+      deliverables?: string | null
+      /** @enum {string|null} */
+      activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+      /** @enum {string} */
+      pricingMode?: 'paid' | 'free'
+      hours?: number | null
+      hourlyRate?: number | null
+      instructorHours?: number | null
+      capacity?: number | null
+      /** Format: date-time */
+      registrationDeadline?: string | null
+      scheduleText?: string | null
+      cashDepositEgp?: number | null
+      supervision?: {
+        hours: number
+        hourlyRate: number
+        shahamhamValue?: number
+      } | null
+      /** @enum {string|null} */
+      audience?: 'org' | 'member' | 'public' | null
+      /** Format: uuid */
+      assignedWorkerId?: string | null
+      totalShahamhamValue?: number
+      title: string
+      description?: string | null
+      /** @enum {string|null} */
+      category?: 'human_service' | 'material_resource' | 'activity' | null
+      /** @enum {string} */
+      marketplaceType: 'namlya' | 'khalli_khales'
+      /** Format: uuid */
+      providerId?: string
+      /** Format: uuid */
+      authorId?: string | null
+      /** @enum {string} */
+      status: 'draft' | 'pending' | 'approved' | 'rejected'
+      shahamhamValue?: number | null
+      hasExternalVat14Percent?: boolean
+      /** Format: date-time */
+      startsAt?: string | null
+      /** Format: date-time */
+      endsAt?: string | null
+      duration?: number | null
+      /** @enum {string|null} */
+      durationMode?: 'open' | 'fixed' | null
+      /** @enum {string|null} */
+      durationUnit?: 'hours' | 'days' | 'sessions' | null
+      images?: ({
+        /** Format: uuid */
+        imageId: string
+        url: string
+        position: number
+      } & {
+        [key: string]: unknown
+      })[]
+      tags?: ({
+        /** Format: uuid */
+        tagId: string
+        name: string
+      } & {
+        [key: string]: unknown
+      })[]
+      /** Format: date-time */
+      createdAt?: string
+      /** Format: date-time */
+      updatedAt?: string
+      /** Format: uuid */
+      draftId: string
+      revision: number
+      /** Format: date-time */
+      reviewedAt?: string | null
+      rejectionReason?: string | null
+      /** Format: uuid */
+      publishedOfferId?: string | null
+    } & {
+      [key: string]: unknown
+    }
+    MarketplaceDraftDetail:
+      | {
+          /** Format: uuid */
+          offerId: string | null
+          title: string
+          description: string | null
+          /** @enum {string|null} */
+          kind: 'human_service' | 'material_resource' | 'activity' | null
+          /** @enum {string} */
+          market: 'namlya' | 'khalli_khales'
+          /** @enum {string|null} */
+          status: 'active' | 'unpublished' | null
+          /** @enum {string} */
+          pricingMode: 'paid' | 'free'
+          shahamhamValue: number | null
+          totalShahamhamValue: number
+          hasExternalVat14Percent: boolean
+          /** Format: date-time */
+          startsAt: string | null
+          /** Format: date-time */
+          endsAt: string | null
+          duration: number | null
+          /** @enum {string|null} */
+          durationMode: 'open' | 'fixed' | null
+          /** @enum {string|null} */
+          durationUnit: 'hours' | 'days' | 'sessions' | null
+          images: {
+            /** Format: uuid */
+            imageId: string
+            url: string
+            position: number
+          }[]
+          tags: {
+            /** Format: uuid */
+            tagId: string
+            name: string
+          }[]
+          deliverables: string | null
+          /** @enum {string|null} */
+          activitySubtype: 'workshop' | 'course' | 'program' | 'event' | null
+          hours: number | null
+          hourlyRate: number | null
+          instructorHours: number | null
+          capacity: number | null
+          /** Format: date-time */
+          registrationDeadline: string | null
+          scheduleText: string | null
+          cashDepositEgp: number | null
+          supervision: {
+            hours: number
+            hourlyRate: number
+            shahamhamValue?: number
+          } | null
+          /** @enum {string|null} */
+          audience: 'org' | 'member' | 'public' | null
+          /** Format: uuid */
+          assignedWorkerId: string | null
+          /** @enum {string|null} */
+          category: 'human_service' | 'material_resource' | 'activity' | null
+          /** @enum {string} */
+          marketplaceType: 'namlya' | 'khalli_khales'
+          provider: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          saved: boolean
+          rating: {
+            /** @enum {string} */
+            status: 'rated' | 'unrated'
+            /** @enum {string|null} */
+            badge: 'basic' | 'pro' | 'elite' | null
+          } | null
+          assignedWorker: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          assignedWorkerRating: {
+            /** @enum {string} */
+            status: 'rated' | 'unrated'
+            /** @enum {string|null} */
+            badge: 'basic' | 'pro' | 'elite' | null
+          } | null
+          /** Format: uuid */
+          draftId: string
+          /** @enum {string} */
+          draftStatus: 'draft' | 'pending' | 'approved' | 'rejected'
+          revision: number
+          rejectionReason: string | null
+        }
+      | ({
+          deliverables?: string | null
+          /** @enum {string|null} */
+          activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+          /** @enum {string} */
+          pricingMode?: 'paid' | 'free'
+          hours?: number | null
+          hourlyRate?: number | null
+          instructorHours?: number | null
+          capacity?: number | null
+          /** Format: date-time */
+          registrationDeadline?: string | null
+          scheduleText?: string | null
+          cashDepositEgp?: number | null
+          supervision?: {
+            hours: number
+            hourlyRate: number
+            shahamhamValue?: number
+          } | null
+          /** @enum {string|null} */
+          audience?: 'org' | 'member' | 'public' | null
+          /** Format: uuid */
+          assignedWorkerId?: string | null
+          totalShahamhamValue?: number
+          title: string
+          description?: string | null
+          /** @enum {string|null} */
+          category?: 'human_service' | 'material_resource' | 'activity' | null
+          /** @enum {string} */
+          marketplaceType: 'namlya' | 'khalli_khales'
+          /** Format: uuid */
+          providerId?: string
+          /** Format: uuid */
+          authorId?: string | null
+          /** @enum {string} */
+          status: 'draft' | 'pending' | 'approved' | 'rejected'
+          shahamhamValue?: number | null
+          hasExternalVat14Percent?: boolean
+          /** Format: date-time */
+          startsAt?: string | null
+          /** Format: date-time */
+          endsAt?: string | null
+          duration?: number | null
+          /** @enum {string|null} */
+          durationMode?: 'open' | 'fixed' | null
+          /** @enum {string|null} */
+          durationUnit?: 'hours' | 'days' | 'sessions' | null
+          images?: ({
+            /** Format: uuid */
+            imageId: string
+            url: string
+            position: number
+          } & {
+            [key: string]: unknown
+          })[]
+          tags?: ({
+            /** Format: uuid */
+            tagId: string
+            name: string
+          } & {
+            [key: string]: unknown
+          })[]
+          /** Format: date-time */
+          createdAt?: string
+          /** Format: date-time */
+          updatedAt?: string
+          /** Format: uuid */
+          draftId: string
+          revision: number
+          /** Format: date-time */
+          reviewedAt?: string | null
+          rejectionReason?: string | null
+          /** Format: uuid */
+          publishedOfferId?: string | null
+        } & {
+          [key: string]: unknown
+        })
+    MarketplaceOfferPage: {
+      data: {
+        items: {
+          /** Format: uuid */
+          offerId: string
+          title: string
+          description: string | null
+          /** @enum {string} */
+          kind: 'human_service' | 'material_resource' | 'activity'
+          /** @enum {string} */
+          market: 'namlya' | 'khalli_khales'
+          /** @enum {string} */
+          status: 'active' | 'unpublished'
+          /** @enum {string} */
+          pricingMode: 'paid' | 'free'
+          shahamhamValue: number | null
+          totalShahamhamValue: number
+          hasExternalVat14Percent: boolean
+          /** Format: date-time */
+          startsAt: string | null
+          /** Format: date-time */
+          endsAt: string | null
+          duration: number | null
+          /** @enum {string|null} */
+          durationMode: 'open' | 'fixed' | null
+          /** @enum {string|null} */
+          durationUnit: 'hours' | 'days' | 'sessions' | null
+          images: {
+            /** Format: uuid */
+            imageId: string
+            url: string
+            position: number
+          }[]
+          tags: {
+            /** Format: uuid */
+            tagId: string
+            name: string
+          }[]
+          provider: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          saved: boolean
+          rating: {
+            /** @enum {string} */
+            status: 'rated' | 'unrated'
+            /** @enum {string|null} */
+            badge: 'basic' | 'pro' | 'elite' | null
+          } | null
+        }[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceNamlyaBrowse: {
+      data: {
+        items: {
+          /** Format: uuid */
+          offerId: string
+          title: string
+          description: string | null
+          /** @enum {string} */
+          kind: 'human_service' | 'material_resource' | 'activity'
+          /** @enum {string} */
+          market: 'namlya' | 'khalli_khales'
+          /** @enum {string} */
+          status: 'active' | 'unpublished'
+          /** @enum {string} */
+          pricingMode: 'paid' | 'free'
+          shahamhamValue: number | null
+          totalShahamhamValue: number
+          hasExternalVat14Percent: boolean
+          /** Format: date-time */
+          startsAt: string | null
+          /** Format: date-time */
+          endsAt: string | null
+          duration: number | null
+          /** @enum {string|null} */
+          durationMode: 'open' | 'fixed' | null
+          /** @enum {string|null} */
+          durationUnit: 'hours' | 'days' | 'sessions' | null
+          images: {
+            /** Format: uuid */
+            imageId: string
+            url: string
+            position: number
+          }[]
+          tags: {
+            /** Format: uuid */
+            tagId: string
+            name: string
+          }[]
+          provider: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          saved: boolean
+          rating: {
+            /** @enum {string} */
+            status: 'rated' | 'unrated'
+            /** @enum {string|null} */
+            badge: 'basic' | 'pro' | 'elite' | null
+          } | null
+        }[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+        totals: {
+          humanServices: number
+          materialResources: number
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceNamlyaOwnOffers: {
+      data: {
+        items: (
+          | {
+              /** Format: uuid */
+              offerId: string
+              title: string
+              description: string | null
+              /** @enum {string} */
+              kind: 'human_service' | 'material_resource' | 'activity'
+              /** @enum {string} */
+              market: 'namlya' | 'khalli_khales'
+              /** @enum {string} */
+              status: 'active' | 'unpublished'
+              /** @enum {string} */
+              pricingMode: 'paid' | 'free'
+              shahamhamValue: number | null
+              totalShahamhamValue: number
+              hasExternalVat14Percent: boolean
+              /** Format: date-time */
+              startsAt: string | null
+              /** Format: date-time */
+              endsAt: string | null
+              duration: number | null
+              /** @enum {string|null} */
+              durationMode: 'open' | 'fixed' | null
+              /** @enum {string|null} */
+              durationUnit: 'hours' | 'days' | 'sessions' | null
+              images: {
+                /** Format: uuid */
+                imageId: string
+                url: string
+                position: number
+              }[]
+              tags: {
+                /** Format: uuid */
+                tagId: string
+                name: string
+              }[]
+              provider: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              saved: boolean
+              rating: {
+                /** @enum {string} */
+                status: 'rated' | 'unrated'
+                /** @enum {string|null} */
+                badge: 'basic' | 'pro' | 'elite' | null
+              } | null
+              activity: {
+                /** Format: uuid */
+                offerId: string
+                pendingRequests: number
+                activeExchanges: number
+                completedExchanges: number
+                assignments: {
+                  /** Format: uuid */
+                  exchangeId: string
+                  /** Format: uuid */
+                  assignedWorkerId: string | null
+                  status: string
+                }[]
+              } | null
+            }
+          | {
+              /** Format: uuid */
+              offerId: string | null
+              title: string
+              /** @enum {string} */
+              kind: 'human_service' | 'material_resource'
+              images: {
+                /** Format: uuid */
+                imageId: string
+                url: string
+                position: number
+              }[]
+              /** @enum {string|null} */
+              pricingMode: 'paid' | 'free' | null
+              /** @description The offer price in Shahamham. */
+              shahamhamValue: number | null
+              /** @enum {string} */
+              state: 'no_open_transaction'
+              description: string | null
+              tags: {
+                /** Format: uuid */
+                tagId: string
+                name: string
+              }[]
+              totalShahamhamValue: number | null
+              hasExternalVat14Percent: boolean
+              /** Format: date-time */
+              publishedAt: string
+              favoriteCount: number
+              assignedWorker?: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              supervisor?: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              cashDepositEgp?: number | null
+            }
+          | {
+              /** Format: uuid */
+              offerId: string | null
+              title: string
+              /** @enum {string} */
+              kind: 'human_service' | 'material_resource'
+              images: {
+                /** Format: uuid */
+                imageId: string
+                url: string
+                position: number
+              }[]
+              /** @enum {string|null} */
+              pricingMode: 'paid' | 'free' | null
+              /** @description The listed price before an agreement, or the agreement amount when available. */
+              shahamhamValue: number | null
+              /** Format: uuid */
+              requestId: string | null
+              /** Format: uuid */
+              exchangeId: string | null
+              requestStatus: string | null
+              counterparty: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              /** @enum {string} */
+              state: 'awaiting_response' | 'awaiting_confirmation'
+              /** Format: date-time */
+              requestedAt: string | null
+              preferredDates: string | null
+              /** Format: date-time */
+              requestedFrom: string | null
+              /** Format: date-time */
+              requestedUntil: string | null
+              duration: (number | string) | null
+              durationUnit: string | null
+              cashDepositEgp?: number | null
+              projectedQuota?: {
+                month: string
+                capacity: number
+                used: number
+                projected: number
+                withinCap: boolean
+              } | null
+            }
+          | {
+              /** Format: uuid */
+              offerId: string | null
+              title: string
+              /** @enum {string} */
+              kind: 'human_service' | 'material_resource'
+              images: {
+                /** Format: uuid */
+                imageId: string
+                url: string
+                position: number
+              }[]
+              /** @enum {string|null} */
+              pricingMode: 'paid' | 'free' | null
+              /** @description The listed price before an agreement, or the agreement amount when available. */
+              shahamhamValue: number | null
+              /** Format: uuid */
+              requestId: string | null
+              /** Format: uuid */
+              exchangeId: string | null
+              requestStatus: string | null
+              counterparty: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              /** @enum {string} */
+              state: 'ready_to_start' | 'in_progress' | 'awaiting_release'
+              assignedWorker?: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              coordinator?: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              /** @description The agreed duration, or the request or offer duration if none was agreed. */
+              duration: (number | string) | null
+              /**
+               * @description The unit for a numeric duration. Written durations can have a null unit.
+               * @enum {string|null}
+               */
+              durationUnit: 'hours' | 'days' | 'sessions' | null
+              /** Format: date-time */
+              endDate?: string | null
+              /** Format: date-time */
+              returnDueAt?: string | null
+            }
+          | {
+              /** Format: uuid */
+              offerId: string | null
+              title: string
+              /** @enum {string} */
+              kind: 'human_service' | 'material_resource'
+              images: {
+                /** Format: uuid */
+                imageId: string
+                url: string
+                position: number
+              }[]
+              /** @enum {string|null} */
+              pricingMode: 'paid' | 'free' | null
+              /** @description The amount recorded for this release. */
+              shahamhamValue: number | null
+              /** Format: uuid */
+              requestId: string | null
+              /** Format: uuid */
+              exchangeId: string | null
+              requestStatus: string | null
+              counterparty: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              /** @enum {string} */
+              state: 'released'
+              /** Format: date-time */
+              releasedAt: string
+              /**
+               * @description The overall badge submitted by the signed-in organization for this exchange.
+               * @enum {string|null}
+               */
+              submittedBadge: 'basic' | 'pro' | 'elite' | null
+            }
+        )[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceOfferDetail: {
+      data: {
+        /** Format: uuid */
+        offerId: string
+        title: string
+        description: string | null
+        /** @enum {string} */
+        kind: 'human_service' | 'material_resource' | 'activity'
+        /** @enum {string} */
+        market: 'namlya' | 'khalli_khales'
+        /** @enum {string} */
+        status: 'active' | 'unpublished'
+        /** @enum {string} */
+        pricingMode: 'paid' | 'free'
+        shahamhamValue: number | null
+        totalShahamhamValue: number
+        hasExternalVat14Percent: boolean
+        /** Format: date-time */
+        startsAt: string | null
+        /** Format: date-time */
+        endsAt: string | null
+        duration: number | null
+        /** @enum {string|null} */
+        durationMode: 'open' | 'fixed' | null
+        /** @enum {string|null} */
+        durationUnit: 'hours' | 'days' | 'sessions' | null
+        images: {
+          /** Format: uuid */
+          imageId: string
+          url: string
+          position: number
+        }[]
+        tags: {
+          /** Format: uuid */
+          tagId: string
+          name: string
+        }[]
+        deliverables: string | null
+        /** @enum {string|null} */
+        activitySubtype: 'workshop' | 'course' | 'program' | 'event' | null
+        hours: number | null
+        hourlyRate: number | null
+        instructorHours: number | null
+        capacity: number | null
+        /** Format: date-time */
+        registrationDeadline: string | null
+        scheduleText: string | null
+        cashDepositEgp: number | null
+        supervision: {
+          hours: number
+          hourlyRate: number
+          shahamhamValue?: number
+        } | null
+        /** @enum {string|null} */
+        audience: 'org' | 'member' | 'public' | null
+        /** Format: uuid */
+        assignedWorkerId: string | null
+        /** @enum {string} */
+        category: 'human_service' | 'material_resource' | 'activity'
+        /** @enum {string} */
+        marketplaceType: 'namlya' | 'khalli_khales'
+        provider: {
+          /** Format: uuid */
+          id: string
+          /** @enum {string} */
+          type: 'organization' | 'user'
+          name: string
+          imageUrl: string | null
+          headline?: string | null
+          city?: string | null
+        } | null
+        saved: boolean
+        rating: {
+          /** @enum {string} */
+          status: 'rated' | 'unrated'
+          /** @enum {string|null} */
+          badge: 'basic' | 'pro' | 'elite' | null
+        } | null
+        assignedWorker: {
+          /** Format: uuid */
+          id: string
+          /** @enum {string} */
+          type: 'organization' | 'user'
+          name: string
+          imageUrl: string | null
+          headline?: string | null
+          city?: string | null
+        } | null
+        assignedWorkerRating: {
+          /** @enum {string} */
+          status: 'rated' | 'unrated'
+          /** @enum {string|null} */
+          badge: 'basic' | 'pro' | 'elite' | null
+        } | null
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceKhalliPage: {
+      data: {
+        items: {
+          /** Format: uuid */
+          offerId: string
+          title: string
+          description: string | null
+          /** @enum {string} */
+          kind: 'human_service' | 'material_resource' | 'activity'
+          /** @enum {string} */
+          market: 'namlya' | 'khalli_khales'
+          /** @enum {string} */
+          status: 'active' | 'unpublished'
+          /** @enum {string} */
+          pricingMode: 'paid' | 'free'
+          shahamhamValue: number | null
+          totalShahamhamValue: number
+          hasExternalVat14Percent: boolean
+          /** Format: date-time */
+          startsAt: string | null
+          /** Format: date-time */
+          endsAt: string | null
+          duration: number | null
+          /** @enum {string|null} */
+          durationMode: 'open' | 'fixed' | null
+          /** @enum {string|null} */
+          durationUnit: 'hours' | 'days' | 'sessions' | null
+          images: {
+            /** Format: uuid */
+            imageId: string
+            url: string
+            position: number
+          }[]
+          tags: {
+            /** Format: uuid */
+            tagId: string
+            name: string
+          }[]
+          provider: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          saved: boolean
+          rating: {
+            /** @enum {string} */
+            status: 'rated' | 'unrated'
+            /** @enum {string|null} */
+            badge: 'basic' | 'pro' | 'elite' | null
+          } | null
+          /** @enum {string|null} */
+          audience: 'org' | 'member' | 'public' | null
+          /** @enum {string|null} */
+          direction: 'public-to-org' | 'public-to-member' | 'org-to-public' | null
+          participation: {
+            registrationClosed: boolean
+            canRegister: boolean
+            canCancel: boolean
+            capacity: number | null
+            registered: number
+            availableSeats: number | null
+            waitlisted: number
+            /** @enum {string|null} */
+            registration: 'registered' | 'waitlisted' | 'attended' | 'absent' | 'cancelled' | null
+            eligible: boolean
+          } | null
+        }[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceKhalliOwnOffers: {
+      data: {
+        items: {
+          /** Format: uuid */
+          offerId: string
+          title: string
+          description: string | null
+          /** @enum {string} */
+          kind: 'human_service' | 'material_resource' | 'activity'
+          /** @enum {string} */
+          market: 'namlya' | 'khalli_khales'
+          /** @enum {string} */
+          status: 'active' | 'unpublished'
+          /** @enum {string} */
+          pricingMode: 'paid' | 'free'
+          shahamhamValue: number | null
+          totalShahamhamValue: number
+          hasExternalVat14Percent: boolean
+          /** Format: date-time */
+          startsAt: string | null
+          /** Format: date-time */
+          endsAt: string | null
+          duration: number | null
+          /** @enum {string|null} */
+          durationMode: 'open' | 'fixed' | null
+          /** @enum {string|null} */
+          durationUnit: 'hours' | 'days' | 'sessions' | null
+          images: {
+            /** Format: uuid */
+            imageId: string
+            url: string
+            position: number
+          }[]
+          tags: {
+            /** Format: uuid */
+            tagId: string
+            name: string
+          }[]
+          provider: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          saved: boolean
+          rating: {
+            /** @enum {string} */
+            status: 'rated' | 'unrated'
+            /** @enum {string|null} */
+            badge: 'basic' | 'pro' | 'elite' | null
+          } | null
+          /** @enum {string|null} */
+          audience: 'org' | 'member' | 'public' | null
+          /** @enum {string|null} */
+          direction: 'public-to-org' | 'public-to-member' | 'org-to-public' | null
+          participation: {
+            registrationClosed: boolean
+            canRegister: boolean
+            canCancel: boolean
+            capacity: number | null
+            registered: number
+            availableSeats: number | null
+            waitlisted: number
+            /** @enum {string|null} */
+            registration: 'registered' | 'waitlisted' | 'attended' | 'absent' | 'cancelled' | null
+            eligible: boolean
+          } | null
+          transactions: {
+            pendingRequests: number
+            activeExchanges: number
+            completedExchanges: number
+          } | null
+        }[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceKhalliDetail: {
+      data: {
+        /** Format: uuid */
+        offerId: string
+        title: string
+        description: string | null
+        /** @enum {string} */
+        kind: 'human_service' | 'material_resource' | 'activity'
+        /** @enum {string} */
+        market: 'namlya' | 'khalli_khales'
+        /** @enum {string} */
+        status: 'active' | 'unpublished'
+        /** @enum {string} */
+        pricingMode: 'paid' | 'free'
+        shahamhamValue: number | null
+        totalShahamhamValue: number
+        hasExternalVat14Percent: boolean
+        /** Format: date-time */
+        startsAt: string | null
+        /** Format: date-time */
+        endsAt: string | null
+        duration: number | null
+        /** @enum {string|null} */
+        durationMode: 'open' | 'fixed' | null
+        /** @enum {string|null} */
+        durationUnit: 'hours' | 'days' | 'sessions' | null
+        images: {
+          /** Format: uuid */
+          imageId: string
+          url: string
+          position: number
+        }[]
+        tags: {
+          /** Format: uuid */
+          tagId: string
+          name: string
+        }[]
+        deliverables: string | null
+        /** @enum {string|null} */
+        activitySubtype: 'workshop' | 'course' | 'program' | 'event' | null
+        hours: number | null
+        hourlyRate: number | null
+        instructorHours: number | null
+        capacity: number | null
+        /** Format: date-time */
+        registrationDeadline: string | null
+        scheduleText: string | null
+        cashDepositEgp: number | null
+        supervision: {
+          hours: number
+          hourlyRate: number
+          shahamhamValue?: number
+        } | null
+        /** @enum {string|null} */
+        audience: 'org' | 'member' | 'public' | null
+        /** Format: uuid */
+        assignedWorkerId: string | null
+        /** @enum {string} */
+        category: 'human_service' | 'material_resource' | 'activity'
+        /** @enum {string} */
+        marketplaceType: 'namlya' | 'khalli_khales'
+        provider: {
+          /** Format: uuid */
+          id: string
+          /** @enum {string} */
+          type: 'organization' | 'user'
+          name: string
+          imageUrl: string | null
+          headline?: string | null
+          city?: string | null
+        } | null
+        saved: boolean
+        rating: {
+          /** @enum {string} */
+          status: 'rated' | 'unrated'
+          /** @enum {string|null} */
+          badge: 'basic' | 'pro' | 'elite' | null
+        } | null
+        /** @enum {string|null} */
+        direction: 'public-to-org' | 'public-to-member' | 'org-to-public' | null
+        participation: {
+          registrationClosed: boolean
+          canRegister: boolean
+          canCancel: boolean
+          capacity: number | null
+          registered: number
+          availableSeats: number | null
+          waitlisted: number
+          /** @enum {string|null} */
+          registration: 'registered' | 'waitlisted' | 'attended' | 'absent' | 'cancelled' | null
+          eligible: boolean
+        } | null
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceKhalliOverview: {
+      data: {
+        groups: {
+          [key: string]: {
+            items: {
+              /** Format: uuid */
+              offerId: string
+              title: string
+              description: string | null
+              /** @enum {string} */
+              kind: 'human_service' | 'material_resource' | 'activity'
+              /** @enum {string} */
+              market: 'namlya' | 'khalli_khales'
+              /** @enum {string} */
+              status: 'active' | 'unpublished'
+              /** @enum {string} */
+              pricingMode: 'paid' | 'free'
+              shahamhamValue: number | null
+              totalShahamhamValue: number
+              hasExternalVat14Percent: boolean
+              /** Format: date-time */
+              startsAt: string | null
+              /** Format: date-time */
+              endsAt: string | null
+              duration: number | null
+              /** @enum {string|null} */
+              durationMode: 'open' | 'fixed' | null
+              /** @enum {string|null} */
+              durationUnit: 'hours' | 'days' | 'sessions' | null
+              images: {
+                /** Format: uuid */
+                imageId: string
+                url: string
+                position: number
+              }[]
+              tags: {
+                /** Format: uuid */
+                tagId: string
+                name: string
+              }[]
+              provider: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              saved: boolean
+              rating: {
+                /** @enum {string} */
+                status: 'rated' | 'unrated'
+                /** @enum {string|null} */
+                badge: 'basic' | 'pro' | 'elite' | null
+              } | null
+              /** @enum {string|null} */
+              audience: 'org' | 'member' | 'public' | null
+              /** @enum {string|null} */
+              direction: 'public-to-org' | 'public-to-member' | 'org-to-public' | null
+              participation: {
+                registrationClosed: boolean
+                canRegister: boolean
+                canCancel: boolean
+                capacity: number | null
+                registered: number
+                availableSeats: number | null
+                waitlisted: number
+                /** @enum {string|null} */
+                registration:
+                  'registered' | 'waitlisted' | 'attended' | 'absent' | 'cancelled' | null
+                eligible: boolean
+              } | null
+            }[]
+            page: {
+              hasMore: boolean
+              nextCursor: string | null
+            }
+            href: string
+          }
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceRegistrations: {
+      data: {
+        items: {
+          /** Format: uuid */
+          registrationId: string
+          /** Format: uuid */
+          offerId: string
+          /** @enum {string} */
+          status: 'registered' | 'waitlisted' | 'attended' | 'absent' | 'cancelled'
+          /** Format: date-time */
+          registeredAt: string
+          listing: {
+            /** Format: uuid */
+            offerId: string
+            title: string
+            description: string | null
+            /** @enum {string} */
+            kind: 'human_service' | 'material_resource' | 'activity'
+            /** @enum {string} */
+            market: 'namlya' | 'khalli_khales'
+            /** @enum {string} */
+            status: 'active' | 'unpublished'
+            /** @enum {string} */
+            pricingMode: 'paid' | 'free'
+            shahamhamValue: number | null
+            totalShahamhamValue: number
+            hasExternalVat14Percent: boolean
+            /** Format: date-time */
+            startsAt: string | null
+            /** Format: date-time */
+            endsAt: string | null
+            duration: number | null
+            /** @enum {string|null} */
+            durationMode: 'open' | 'fixed' | null
+            /** @enum {string|null} */
+            durationUnit: 'hours' | 'days' | 'sessions' | null
+            images: {
+              /** Format: uuid */
+              imageId: string
+              url: string
+              position: number
+            }[]
+            tags: {
+              /** Format: uuid */
+              tagId: string
+              name: string
+            }[]
+          } | null
+          provider?: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          participant?: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+        }[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceRegistration: {
+      /** Format: uuid */
+      registrationId: string
+      /** Format: uuid */
+      offerId: string
+      /** Format: uuid */
+      userId: string
+      /** Format: uuid */
+      userOrgId?: string | null
+      /** @enum {string} */
+      status: 'registered' | 'waitlisted' | 'attended' | 'absent' | 'cancelled'
+      /** Format: date-time */
+      registeredAt: string
+    }
+    MarketplaceActivityPreview: {
+      data: {
+        price: number
+        registrationClosed: boolean
+        canRegister: boolean
+        canCancel: boolean
+        allocations: {
+          month: string
+          amount: number
+        }[]
+        covered: boolean
+        spendable: (string | number) | null
+        canFund: boolean
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceHistory: {
+      data: {
+        registrations: {
+          items: {
+            /** Format: uuid */
+            registrationId: string
+            /** Format: uuid */
+            offerId: string
+            /** @enum {string} */
+            status: 'registered' | 'waitlisted' | 'attended' | 'absent' | 'cancelled'
+            /** Format: date-time */
+            registeredAt: string
+            listing: {
+              /** Format: uuid */
+              offerId: string
+              title: string
+              description: string | null
+              /** @enum {string} */
+              kind: 'human_service' | 'material_resource' | 'activity'
+              /** @enum {string} */
+              market: 'namlya' | 'khalli_khales'
+              /** @enum {string} */
+              status: 'active' | 'unpublished'
+              /** @enum {string} */
+              pricingMode: 'paid' | 'free'
+              shahamhamValue: number | null
+              totalShahamhamValue: number
+              hasExternalVat14Percent: boolean
+              /** Format: date-time */
+              startsAt: string | null
+              /** Format: date-time */
+              endsAt: string | null
+              duration: number | null
+              /** @enum {string|null} */
+              durationMode: 'open' | 'fixed' | null
+              /** @enum {string|null} */
+              durationUnit: 'hours' | 'days' | 'sessions' | null
+              images: {
+                /** Format: uuid */
+                imageId: string
+                url: string
+                position: number
+              }[]
+              tags: {
+                /** Format: uuid */
+                tagId: string
+                name: string
+              }[]
+            } | null
+            provider?: {
+              /** Format: uuid */
+              id: string
+              /** @enum {string} */
+              type: 'organization' | 'user'
+              name: string
+              imageUrl: string | null
+              headline?: string | null
+              city?: string | null
+            } | null
+            participant?: {
+              /** Format: uuid */
+              id: string
+              /** @enum {string} */
+              type: 'organization' | 'user'
+              name: string
+              imageUrl: string | null
+              headline?: string | null
+              city?: string | null
+            } | null
+          }[]
+          page: {
+            hasMore: boolean
+            nextCursor: string | null
+          }
+        }
+        exchanges: {
+          items: {
+            /** Format: uuid */
+            exchangeId: string
+            /** Format: uuid */
+            offerId: string
+            /** @enum {string} */
+            status: 'completed' | 'released'
+            /** Format: date-time */
+            completedAt: string
+            /** Format: date-time */
+            releasedAt: string | null
+            shahamhamValue: (number | string) | null
+          }[]
+          page: {
+            hasMore: boolean
+            nextCursor: string | null
+          }
+        } | null
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceDraftPage: {
+      data: {
+        items: {
+          /** Format: uuid */
+          draftId: string
+          title: string
+          kind: string | null
+          author: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          revision: number
+          actions: ('edit' | 'submit' | 'delete' | 'approve' | 'reject')[]
+          /** @enum {string} */
+          status: 'draft' | 'pending' | 'approved' | 'rejected'
+          /** @enum {string} */
+          pricingMode: 'paid' | 'free'
+          shahamhamValue: number | null
+          images: {
+            /** Format: uuid */
+            imageId: string
+            url: string
+            position: number
+          }[]
+          tags: {
+            /** Format: uuid */
+            tagId: string
+            name: string
+          }[]
+          duration: number | null
+          durationMode: string | null
+          durationUnit: string | null
+          rejectionReason: string | null
+          /** Format: date-time */
+          createdAt: string
+        }[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceOwnDraftPage: {
+      data: {
+        items: {
+          /** Format: uuid */
+          draftId: string
+          title: string
+          category: string | null
+          /** @enum {string} */
+          market: 'namlya' | 'khalli_khales'
+          revision: number
+          actions: ('edit' | 'submit' | 'delete' | 'approve' | 'reject')[]
+          /** @enum {string} */
+          status: 'draft' | 'pending' | 'approved' | 'rejected'
+          /** Format: uuid */
+          publishedOfferId: string | null
+          rejectionReason: string | null
+          images: {
+            /** Format: uuid */
+            imageId: string
+            url: string
+            position: number
+          }[]
+          tags: {
+            /** Format: uuid */
+            tagId: string
+            name: string
+          }[]
+          /** Format: date-time */
+          createdAt: string
+        }[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceListingPage: {
+      data: {
+        items: {
+          /** Format: uuid */
+          listingId: string
+          title: string
+          description: string | null
+          category: string
+          /** @enum {string|null} */
+          requestType: 'human_service' | 'material_resource' | null
+          expectedHours: number | null
+          hourlyRate: number | null
+          /** @enum {string} */
+          market: 'namlya' | 'khalli_khales'
+          /** @enum {string} */
+          status: 'active' | 'converted' | 'withdrawn'
+          /** Format: date-time */
+          createdAt: string
+          /** Format: date-time */
+          requestedFrom: string | null
+          /** Format: date-time */
+          requestedUntil: string | null
+          offeredValue: number | null
+          location: string | null
+          /** @enum {string} */
+          audience: 'network' | 'community'
+          conversionPending: boolean
+          transaction: {
+            /** Format: uuid */
+            exchangeId: string
+            status: string
+            /** Format: uuid */
+            conversationId: string | null
+          } | null
+          author: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          rating: {
+            /** @enum {string} */
+            status: 'rated' | 'unrated'
+            /** @enum {string|null} */
+            badge: 'basic' | 'pro' | 'elite' | null
+          } | null
+          responseCount: number
+          hasResponded: boolean
+          own: boolean
+          canReply: boolean
+        }[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceListingDetail: {
+      data: {
+        /** Format: uuid */
+        listingId: string
+        title: string
+        description: string | null
+        category: string
+        /** @enum {string|null} */
+        requestType: 'human_service' | 'material_resource' | null
+        expectedHours: number | null
+        hourlyRate: number | null
+        /** @enum {string} */
+        market: 'namlya' | 'khalli_khales'
+        /** @enum {string} */
+        status: 'active' | 'converted' | 'withdrawn'
+        /** Format: date-time */
+        createdAt: string
+        /** Format: date-time */
+        requestedFrom: string | null
+        /** Format: date-time */
+        requestedUntil: string | null
+        offeredValue: number | null
+        location: string | null
+        /** @enum {string} */
+        audience: 'network' | 'community'
+        conversionPending: boolean
+        transaction: {
+          /** Format: uuid */
+          exchangeId: string
+          status: string
+          /** Format: uuid */
+          conversationId: string | null
+        } | null
+        author: {
+          /** Format: uuid */
+          id: string
+          /** @enum {string} */
+          type: 'organization' | 'user'
+          name: string
+          imageUrl: string | null
+          headline?: string | null
+          city?: string | null
+        } | null
+        rating: {
+          /** @enum {string} */
+          status: 'rated' | 'unrated'
+          /** @enum {string|null} */
+          badge: 'basic' | 'pro' | 'elite' | null
+        } | null
+        responseCount: number
+        hasResponded: boolean
+        own: boolean
+        canReply: boolean
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceMyResponsePage: {
+      data: {
+        items: {
+          /** Format: uuid */
+          responseId?: string
+          /** Format: date-time */
+          respondedAt?: string
+          /** Format: uuid */
+          offerId?: string | null
+          message?: string
+          selected?: boolean
+          /** @enum {string} */
+          status?:
+            | 'awaiting_selection'
+            | 'selected'
+            | 'not_selected'
+            | 'withdrawn'
+            | 'pending'
+            | 'in_progress'
+            | 'completed'
+            | 'released'
+            | 'disputed'
+            | 'cancelled'
+          listing?: {
+            /** Format: uuid */
+            listingId?: string
+            title?: string
+            description?: string | null
+            category?: string
+            /** @enum {string|null} */
+            requestType?: 'human_service' | 'material_resource' | null
+            expectedHours?: number | null
+            hourlyRate?: number | null
+            /** @enum {string} */
+            market?: 'namlya' | 'khalli_khales'
+            /** @enum {string} */
+            status?: 'active' | 'converted' | 'withdrawn'
+            /** Format: date-time */
+            requestedFrom?: string | null
+            /** Format: date-time */
+            requestedUntil?: string | null
+            /** @description Proposed value only */
+            offeredValue?: number | null
+            location?: string | null
+            /** @enum {string} */
+            audience?: 'network' | 'community'
+            /** Format: date-time */
+            createdAt?: string
+            author?: {
+              /** Format: uuid */
+              id: string
+              /** @enum {string} */
+              type: 'organization' | 'user'
+              name: string
+              imageUrl: string | null
+              headline?: string | null
+              city?: string | null
+            } | null
+            rating?: {
+              /** @enum {string} */
+              status: 'rated' | 'unrated'
+              /** @enum {string|null} */
+              badge: 'basic' | 'pro' | 'elite' | null
+            } | null
+          }
+          transaction?: {
+            /** Format: uuid */
+            exchangeId?: string
+            status?: string
+            /** Format: uuid */
+            conversationId?: string | null
+          } | null
+        }[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceMyResponseDetail: {
+      data: {
+        /** Format: uuid */
+        responseId?: string
+        /** Format: date-time */
+        respondedAt?: string
+        /** Format: uuid */
+        offerId?: string | null
+        message?: string
+        selected?: boolean
+        /** @enum {string} */
+        status?:
+          | 'awaiting_selection'
+          | 'selected'
+          | 'not_selected'
+          | 'withdrawn'
+          | 'pending'
+          | 'in_progress'
+          | 'completed'
+          | 'released'
+          | 'disputed'
+          | 'cancelled'
+        listing?: {
+          /** Format: uuid */
+          listingId?: string
+          title?: string
+          description?: string | null
+          category?: string
+          /** @enum {string|null} */
+          requestType?: 'human_service' | 'material_resource' | null
+          expectedHours?: number | null
+          hourlyRate?: number | null
+          /** @enum {string} */
+          market?: 'namlya' | 'khalli_khales'
+          /** @enum {string} */
+          status?: 'active' | 'converted' | 'withdrawn'
+          /** Format: date-time */
+          requestedFrom?: string | null
+          /** Format: date-time */
+          requestedUntil?: string | null
+          /** @description Proposed value only */
+          offeredValue?: number | null
+          location?: string | null
+          /** @enum {string} */
+          audience?: 'network' | 'community'
+          /** Format: date-time */
+          createdAt?: string
+          author?: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          rating?: {
+            /** @enum {string} */
+            status: 'rated' | 'unrated'
+            /** @enum {string|null} */
+            badge: 'basic' | 'pro' | 'elite' | null
+          } | null
+        }
+        transaction?: {
+          /** Format: uuid */
+          exchangeId?: string
+          status?: string
+          /** Format: uuid */
+          conversationId?: string | null
+        } | null
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceReplies: {
+      data: {
+        items: {
+          /** Format: uuid */
+          responseId: string
+          message: string
+          /** Format: date-time */
+          respondedAt: string
+          /** Format: uuid */
+          offerId: string | null
+          author: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          selected: boolean
+        }[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceListingResult: {
+      /** Format: uuid */
+      listingId: string
+      /** @enum {string} */
+      status: 'active' | 'withdrawn'
+    }
+    MarketplaceReplyResult: {
+      /** Format: uuid */
+      responseId: string
+      /** Format: uuid */
+      listingId: string
+      /** Format: date-time */
+      respondedAt: string
+    }
+    MarketplaceConversionResult: {
+      /** Format: uuid */
+      listingId: string
+      /** @enum {string} */
+      status: 'converted'
+      /** Format: uuid */
+      exchangeId: string
+      /** Format: uuid */
+      conversationId: string
+    }
+    MarketplaceFavourite: {
+      /** Format: uuid */
+      favouriteId: string
+      /** Format: uuid */
+      offerId: string
+      /** Format: uuid */
+      providerId: string
+      /** Format: uuid */
+      savedByUserId: string
+      /** Format: date-time */
+      createdAt: string
+    }
+    MarketplaceFavourites: {
+      data: {
+        items: {
+          /** Format: uuid */
+          favouriteId: string
+          /** Format: date-time */
+          savedAt: string
+          savedBy: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          listing: {
+            /** Format: uuid */
+            offerId: string
+            title: string
+            description: string | null
+            /** @enum {string} */
+            kind: 'human_service' | 'material_resource' | 'activity'
+            /** @enum {string} */
+            market: 'namlya' | 'khalli_khales'
+            /** @enum {string} */
+            status: 'active' | 'unpublished'
+            /** @enum {string} */
+            pricingMode: 'paid' | 'free'
+            shahamhamValue: number | null
+            totalShahamhamValue: number
+            hasExternalVat14Percent: boolean
+            /** Format: date-time */
+            startsAt: string | null
+            /** Format: date-time */
+            endsAt: string | null
+            duration: number | null
+            /** @enum {string|null} */
+            durationMode: 'open' | 'fixed' | null
+            /** @enum {string|null} */
+            durationUnit: 'hours' | 'days' | 'sessions' | null
+            images: {
+              /** Format: uuid */
+              imageId: string
+              url: string
+              position: number
+            }[]
+            tags: {
+              /** Format: uuid */
+              tagId: string
+              name: string
+            }[]
+            provider: {
+              /** Format: uuid */
+              id: string
+              /** @enum {string} */
+              type: 'organization' | 'user'
+              name: string
+              imageUrl: string | null
+              headline?: string | null
+              city?: string | null
+            } | null
+          } | null
+        }[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceDeleted: {
+      /** @enum {boolean} */
+      deleted: true
+    }
+    MarketplaceForm: {
+      data: {
+        /** @enum {string} */
+        action: 'publish' | 'submit_draft'
+        options: {
+          category: string[]
+          activitySubtype: string[]
+          audience: string[]
+          durationMode: string[]
+          durationUnit: string[]
+          pricingMode: string[]
+        }
+        constraints: {
+          titleMaxLength: number
+          scheduleTextMaxLength: number
+          maxImages: number
+          imageMaxBytes: number
+          imageMimeTypes: string[]
+          paidHourlyRateMin: number
+          paidHourlyRateMax: number
+          integerMax: number
+          depositDecimalPlaces: number
+        }
+        members: {
+          items: {
+            /** Format: uuid */
+            userId: string
+            name: string
+            headline: string | null
+          }[]
+          page: {
+            hasMore: boolean
+            nextCursor: string | null
+          }
+        } | null
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceMembers: {
+      data: {
+        items: {
+          /** Format: uuid */
+          userId: string
+          name: string
+          headline: string | null
+        }[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceTags: {
+      /** Format: uuid */
+      tagId: string
+      name: string
+    }[]
+    MarketplaceImages: {
+      images: {
+        /** Format: uuid */
+        imageId: string
+        url: string
+        position: number
+      }[]
+    }
+    MarketplaceDraftImages: {
+      images: {
+        /** Format: uuid */
+        imageId: string
+        url: string
+        position: number
+      }[]
+      revision: number
+      /** @enum {string} */
+      status: 'draft' | 'pending' | 'approved' | 'rejected'
+    }
+    MarketplaceAsks: {
+      data: {
+        items: {
+          /** Format: uuid */
+          requestId: string
+          /** Format: uuid */
+          offerId: string
+          /** @enum {string} */
+          status: 'pending' | 'accepted' | 'declined' | 'cancelled'
+          /** Format: date-time */
+          createdAt: string
+          provider: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          requester: {
+            /** Format: uuid */
+            id: string
+            /** @enum {string} */
+            type: 'organization' | 'user'
+            name: string
+            imageUrl: string | null
+            headline?: string | null
+            city?: string | null
+          } | null
+          rating: {
+            /** @enum {string} */
+            status: 'rated' | 'unrated'
+            /** @enum {string|null} */
+            badge: 'basic' | 'pro' | 'elite' | null
+          } | null
+          listing: {
+            title: string
+            kind: string
+            shahamhamValue?: (number | string) | null
+          } | null
+          exchange: {
+            /** Format: uuid */
+            exchangeId: string
+            status: string
+            /** Format: uuid */
+            assignedWorkerId: string | null
+            /** Format: date-time */
+            completedAt: string | null
+            /** Format: date-time */
+            releasedAt: string | null
+          } | null
+        }[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceNamlyaAsks: {
+      data: {
+        items: (
+          | {
+              /** Format: uuid */
+              requestId: string
+              /** Format: uuid */
+              offerId: string
+              /** @enum {string} */
+              status: 'pending' | 'accepted' | 'declined' | 'cancelled'
+              /** Format: date-time */
+              createdAt: string
+              provider: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              requester: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              rating: {
+                /** @enum {string} */
+                status: 'rated' | 'unrated'
+                /** @enum {string|null} */
+                badge: 'basic' | 'pro' | 'elite' | null
+              } | null
+              listing: {
+                title: string
+                kind: string
+                /** @enum {string|null} */
+                pricingMode: 'paid' | 'free' | null
+                shahamhamValue: (number | string) | null
+              } | null
+              exchange: {
+                /** Format: uuid */
+                exchangeId: string
+                status: string
+                /** Format: uuid */
+                assignedWorkerId: string | null
+                /** Format: date-time */
+                completedAt: string | null
+                /** Format: date-time */
+                releasedAt: string | null
+              } | null
+              /** @enum {string|null} */
+              pricingMode: 'paid' | 'free' | null
+              /** @description The listed price, agreement amount, or recorded release amount. */
+              shahamhamValue: number | null
+            }
+          | {
+              /** Format: uuid */
+              offerId: string | null
+              title: string
+              /** @enum {string} */
+              kind: 'human_service' | 'material_resource'
+              images: {
+                /** Format: uuid */
+                imageId: string
+                url: string
+                position: number
+              }[]
+              /** @enum {string|null} */
+              pricingMode: 'paid' | 'free' | null
+              /** @description The listed price before an agreement, or the agreement amount when available. */
+              shahamhamValue: number | null
+              /** Format: uuid */
+              requestId: string | null
+              /** Format: uuid */
+              exchangeId: string | null
+              requestStatus: string | null
+              counterparty: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              /** @enum {string} */
+              state: 'awaiting_response' | 'awaiting_confirmation'
+              /** Format: date-time */
+              requestedAt: string | null
+              preferredDates: string | null
+              /** Format: date-time */
+              requestedFrom: string | null
+              /** Format: date-time */
+              requestedUntil: string | null
+              duration: (number | string) | null
+              durationUnit: string | null
+              cashDepositEgp?: number | null
+              projectedQuota?: {
+                month: string
+                capacity: number
+                used: number
+                projected: number
+                withinCap: boolean
+              } | null
+            }
+          | {
+              /** Format: uuid */
+              offerId: string | null
+              title: string
+              /** @enum {string} */
+              kind: 'human_service' | 'material_resource'
+              images: {
+                /** Format: uuid */
+                imageId: string
+                url: string
+                position: number
+              }[]
+              /** @enum {string|null} */
+              pricingMode: 'paid' | 'free' | null
+              /** @description The listed price before an agreement, or the agreement amount when available. */
+              shahamhamValue: number | null
+              /** Format: uuid */
+              requestId: string | null
+              /** Format: uuid */
+              exchangeId: string | null
+              requestStatus: string | null
+              counterparty: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              /** @enum {string} */
+              state: 'ready_to_start' | 'in_progress' | 'awaiting_release'
+              assignedWorker?: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              coordinator?: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              /** @description The agreed duration, or the request or offer duration if none was agreed. */
+              duration: (number | string) | null
+              /**
+               * @description The unit for a numeric duration. Written durations can have a null unit.
+               * @enum {string|null}
+               */
+              durationUnit: 'hours' | 'days' | 'sessions' | null
+              /** Format: date-time */
+              endDate?: string | null
+              /** Format: date-time */
+              returnDueAt?: string | null
+            }
+          | {
+              /** Format: uuid */
+              offerId: string | null
+              title: string
+              /** @enum {string} */
+              kind: 'human_service' | 'material_resource'
+              images: {
+                /** Format: uuid */
+                imageId: string
+                url: string
+                position: number
+              }[]
+              /** @enum {string|null} */
+              pricingMode: 'paid' | 'free' | null
+              /** @description The amount recorded for this release. */
+              shahamhamValue: number | null
+              /** Format: uuid */
+              requestId: string | null
+              /** Format: uuid */
+              exchangeId: string | null
+              requestStatus: string | null
+              counterparty: {
+                /** Format: uuid */
+                id: string
+                /** @enum {string} */
+                type: 'organization' | 'user'
+                name: string
+                imageUrl: string | null
+                headline?: string | null
+                city?: string | null
+              } | null
+              /** @enum {string} */
+              state: 'released'
+              /** Format: date-time */
+              releasedAt: string
+              /**
+               * @description The overall badge submitted by the signed-in organization for this exchange.
+               * @enum {string|null}
+               */
+              submittedBadge: 'basic' | 'pro' | 'elite' | null
+            }
+        )[]
+        page: {
+          hasMore: boolean
+          nextCursor: string | null
+        }
+      }
+      /** @description Present only for failed optional enrichment; maps section names to failure codes. Authorization failures fail the whole request. */
+      unavailable?: {
+        [key: string]: string
+      }
+    }
+    MarketplaceProfilePreviews: {
+      humanServices: {
+        items: {
+          /** Format: uuid */
+          offerId: string
+          title: string
+          description: string | null
+          kind: string
+          /** @enum {string} */
+          market: 'namlya' | 'khalli_khales'
+          /** Format: uuid */
+          providerId: string
+          /** Format: uuid */
+          assignedWorkerId: string | null
+          /** Format: date-time */
+          publishedAt: string
+          shahamhamValue: number | null
+          totalShahamhamValue: number
+          hasExternalVat14Percent: boolean
+          /** Format: date-time */
+          startsAt: string | null
+          /** Format: date-time */
+          endsAt: string | null
+          duration: number | null
+          durationMode: string | null
+          durationUnit: string | null
+          images: {
+            /** Format: uuid */
+            imageId: string
+            url: string
+            position: number
+          }[]
+          tags: {
+            /** Format: uuid */
+            tagId: string
+            name: string
+          }[]
+        }[]
+        total: number
+      }
+      materialResources: {
+        items: {
+          /** Format: uuid */
+          offerId: string
+          title: string
+          description: string | null
+          kind: string
+          /** @enum {string} */
+          market: 'namlya' | 'khalli_khales'
+          /** Format: uuid */
+          providerId: string
+          /** Format: uuid */
+          assignedWorkerId: string | null
+          /** Format: date-time */
+          publishedAt: string
+          shahamhamValue: number | null
+          totalShahamhamValue: number
+          hasExternalVat14Percent: boolean
+          /** Format: date-time */
+          startsAt: string | null
+          /** Format: date-time */
+          endsAt: string | null
+          duration: number | null
+          durationMode: string | null
+          durationUnit: string | null
+          images: {
+            /** Format: uuid */
+            imageId: string
+            url: string
+            position: number
+          }[]
+          tags: {
+            /** Format: uuid */
+            tagId: string
+            name: string
+          }[]
+        }[]
+        total: number
+      } | null
+      memberOffers?: {
+        items: {
+          /** Format: uuid */
+          offerId: string
+          title: string
+          description: string | null
+          kind: string
+          /** @enum {string} */
+          market: 'namlya' | 'khalli_khales'
+          /** Format: uuid */
+          providerId: string
+          /** Format: uuid */
+          assignedWorkerId: string | null
+          /** Format: date-time */
+          publishedAt: string
+          shahamhamValue: number | null
+          totalShahamhamValue: number
+          hasExternalVat14Percent: boolean
+          /** Format: date-time */
+          startsAt: string | null
+          /** Format: date-time */
+          endsAt: string | null
+          duration: number | null
+          durationMode: string | null
+          durationUnit: string | null
+          images: {
+            /** Format: uuid */
+            imageId: string
+            url: string
+            position: number
+          }[]
+          tags: {
+            /** Format: uuid */
+            tagId: string
+            name: string
+          }[]
+        }[]
+        total: number
+      }
+    }
+    MarketplaceOrganizationCatalog: {
+      data:
+        | {
+            items: (
+              | {
+                  /** Format: uuid */
+                  offerId: string
+                  title: string
+                  description?: string | null
+                  /** @enum {string} */
+                  kind: 'human_service' | 'material_resource' | 'activity'
+                  /** @enum {string} */
+                  market: 'namlya' | 'khalli_khales'
+                  /** @enum {string} */
+                  status?: 'active' | 'unpublished'
+                  /** @enum {string} */
+                  pricingMode?: 'paid' | 'free'
+                  shahamhamValue?: number | null
+                  totalShahamhamValue?: number
+                  hasExternalVat14Percent?: boolean
+                  /** Format: date-time */
+                  startsAt?: string | null
+                  /** Format: date-time */
+                  endsAt?: string | null
+                  duration?: number | null
+                  /** @enum {string|null} */
+                  durationMode?: 'open' | 'fixed' | null
+                  /** @enum {string|null} */
+                  durationUnit?: 'hours' | 'days' | 'sessions' | null
+                  images?: {
+                    /** Format: uuid */
+                    imageId: string
+                    url: string
+                    position: number
+                  }[]
+                  tags?: {
+                    /** Format: uuid */
+                    tagId: string
+                    name: string
+                  }[]
+                  deliverables?: string | null
+                  /** @enum {string|null} */
+                  activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+                  hours?: number | null
+                  hourlyRate?: number | null
+                  instructorHours?: number | null
+                  capacity?: number | null
+                  /** Format: date-time */
+                  registrationDeadline?: string | null
+                  scheduleText?: string | null
+                  cashDepositEgp?: number | null
+                  supervision?: {
+                    hours: number
+                    hourlyRate: number
+                    shahamhamValue?: number
+                  } | null
+                  /** @enum {string|null} */
+                  audience?: 'org' | 'member' | 'public' | null
+                  /** Format: uuid */
+                  assignedWorkerId?: string | null
+                  /** @enum {string} */
+                  category?: 'human_service' | 'material_resource' | 'activity'
+                  /** @enum {string} */
+                  marketplaceType?: 'namlya' | 'khalli_khales'
+                  /** Format: date-time */
+                  publishedAt?: string
+                  saved?: boolean
+                  assignedWorker?: {
+                    /** Format: uuid */
+                    id: string
+                    /** @enum {string} */
+                    type: 'organization' | 'user'
+                    name: string
+                    imageUrl: string | null
+                    headline?: string | null
+                    city?: string | null
+                  } | null
+                  assignedWorkerRating?: {
+                    /** Format: uuid */
+                    subjectId: string
+                    /** @enum {string} */
+                    subjectType: 'organization' | 'user'
+                    context: string
+                    /** @enum {string} */
+                    status: 'rated' | 'unrated'
+                    /** @enum {string|null} */
+                    badge: 'basic' | 'pro' | 'elite' | null
+                  } | null
+                  activity?: {
+                    /** Format: uuid */
+                    offerId: string
+                    pendingRequests: number
+                    activeExchanges: number
+                    completedExchanges: number
+                    assignments: {
+                      /** Format: uuid */
+                      exchangeId: string
+                      /** Format: uuid */
+                      assignedWorkerId: string | null
+                      status: string
+                    }[]
+                  } | null
+                }
+              | {
+                  /** Format: uuid */
+                  listingId: string
+                  title: string
+                  description?: string | null
+                  category: string
+                  /** @enum {string|null} */
+                  requestType?: 'human_service' | 'material_resource' | null
+                  expectedHours?: number | null
+                  hourlyRate?: number | null
+                  /** @enum {string} */
+                  market: 'namlya' | 'khalli_khales'
+                  /** @enum {string} */
+                  status?: 'active' | 'converted' | 'withdrawn'
+                  /** Format: date-time */
+                  createdAt?: string
+                  /** Format: date-time */
+                  requestedFrom?: string | null
+                  /** Format: date-time */
+                  requestedUntil?: string | null
+                  offeredValue?: number | null
+                  location?: string | null
+                  /** @enum {string} */
+                  audience?: 'network' | 'community'
+                  conversionPending?: boolean
+                  transaction?: {
+                    /** Format: uuid */
+                    exchangeId: string
+                    status: string
+                    /** Format: uuid */
+                    conversationId: string | null
+                  } | null
+                  author?: {
+                    /** Format: uuid */
+                    id: string
+                    /** @enum {string} */
+                    type: 'organization' | 'user'
+                    name: string
+                    imageUrl: string | null
+                    headline?: string | null
+                    city?: string | null
+                  } | null
+                  responseCount?: number
+                  hasResponded?: boolean
+                  own?: boolean
+                  canReply?: boolean
+                  /** Format: uuid */
+                  authorId?: string
+                  /** @enum {string} */
+                  authorType?: 'organization' | 'user'
+                  /** Format: date-time */
+                  updatedAt?: string
+                }
+            )[]
+            page: {
+              hasMore: boolean
+              nextCursor: string | null
+            }
+          }
+        | {
+            namlya: {
+              items: {
+                /** Format: uuid */
+                offerId: string
+                title: string
+                description?: string | null
+                /** @enum {string} */
+                kind: 'human_service' | 'material_resource' | 'activity'
+                /** @enum {string} */
+                market: 'namlya' | 'khalli_khales'
+                /** @enum {string} */
+                status?: 'active' | 'unpublished'
+                /** @enum {string} */
+                pricingMode?: 'paid' | 'free'
+                shahamhamValue?: number | null
+                totalShahamhamValue?: number
+                hasExternalVat14Percent?: boolean
+                /** Format: date-time */
+                startsAt?: string | null
+                /** Format: date-time */
+                endsAt?: string | null
+                duration?: number | null
+                /** @enum {string|null} */
+                durationMode?: 'open' | 'fixed' | null
+                /** @enum {string|null} */
+                durationUnit?: 'hours' | 'days' | 'sessions' | null
+                images?: {
+                  /** Format: uuid */
+                  imageId: string
+                  url: string
+                  position: number
+                }[]
+                tags?: {
+                  /** Format: uuid */
+                  tagId: string
+                  name: string
+                }[]
+                deliverables?: string | null
+                /** @enum {string|null} */
+                activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+                hours?: number | null
+                hourlyRate?: number | null
+                instructorHours?: number | null
+                capacity?: number | null
+                /** Format: date-time */
+                registrationDeadline?: string | null
+                scheduleText?: string | null
+                cashDepositEgp?: number | null
+                supervision?: {
+                  hours: number
+                  hourlyRate: number
+                  shahamhamValue?: number
+                } | null
+                /** @enum {string|null} */
+                audience?: 'org' | 'member' | 'public' | null
+                /** Format: uuid */
+                assignedWorkerId?: string | null
+                /** @enum {string} */
+                category?: 'human_service' | 'material_resource' | 'activity'
+                /** @enum {string} */
+                marketplaceType?: 'namlya' | 'khalli_khales'
+                /** Format: date-time */
+                publishedAt?: string
+                saved?: boolean
+                assignedWorker?: {
+                  /** Format: uuid */
+                  id: string
+                  /** @enum {string} */
+                  type: 'organization' | 'user'
+                  name: string
+                  imageUrl: string | null
+                  headline?: string | null
+                  city?: string | null
+                } | null
+                assignedWorkerRating?: {
+                  /** Format: uuid */
+                  subjectId: string
+                  /** @enum {string} */
+                  subjectType: 'organization' | 'user'
+                  context: string
+                  /** @enum {string} */
+                  status: 'rated' | 'unrated'
+                  /** @enum {string|null} */
+                  badge: 'basic' | 'pro' | 'elite' | null
+                } | null
+                activity?: {
+                  /** Format: uuid */
+                  offerId: string
+                  pendingRequests: number
+                  activeExchanges: number
+                  completedExchanges: number
+                  assignments: {
+                    /** Format: uuid */
+                    exchangeId: string
+                    /** Format: uuid */
+                    assignedWorkerId: string | null
+                    status: string
+                  }[]
+                } | null
+              }[]
+              page: {
+                hasMore: boolean
+                nextCursor: string | null
+              }
+            }
+            khalli: {
+              items: {
+                /** Format: uuid */
+                offerId: string
+                title: string
+                description?: string | null
+                /** @enum {string} */
+                kind: 'human_service' | 'material_resource' | 'activity'
+                /** @enum {string} */
+                market: 'namlya' | 'khalli_khales'
+                /** @enum {string} */
+                status?: 'active' | 'unpublished'
+                /** @enum {string} */
+                pricingMode?: 'paid' | 'free'
+                shahamhamValue?: number | null
+                totalShahamhamValue?: number
+                hasExternalVat14Percent?: boolean
+                /** Format: date-time */
+                startsAt?: string | null
+                /** Format: date-time */
+                endsAt?: string | null
+                duration?: number | null
+                /** @enum {string|null} */
+                durationMode?: 'open' | 'fixed' | null
+                /** @enum {string|null} */
+                durationUnit?: 'hours' | 'days' | 'sessions' | null
+                images?: {
+                  /** Format: uuid */
+                  imageId: string
+                  url: string
+                  position: number
+                }[]
+                tags?: {
+                  /** Format: uuid */
+                  tagId: string
+                  name: string
+                }[]
+                deliverables?: string | null
+                /** @enum {string|null} */
+                activitySubtype?: 'workshop' | 'course' | 'program' | 'event' | null
+                hours?: number | null
+                hourlyRate?: number | null
+                instructorHours?: number | null
+                capacity?: number | null
+                /** Format: date-time */
+                registrationDeadline?: string | null
+                scheduleText?: string | null
+                cashDepositEgp?: number | null
+                supervision?: {
+                  hours: number
+                  hourlyRate: number
+                  shahamhamValue?: number
+                } | null
+                /** @enum {string|null} */
+                audience?: 'org' | 'member' | 'public' | null
+                /** Format: uuid */
+                assignedWorkerId?: string | null
+                /** @enum {string} */
+                category?: 'human_service' | 'material_resource' | 'activity'
+                /** @enum {string} */
+                marketplaceType?: 'namlya' | 'khalli_khales'
+                /** Format: date-time */
+                publishedAt?: string
+                saved?: boolean
+                assignedWorker?: {
+                  /** Format: uuid */
+                  id: string
+                  /** @enum {string} */
+                  type: 'organization' | 'user'
+                  name: string
+                  imageUrl: string | null
+                  headline?: string | null
+                  city?: string | null
+                } | null
+                assignedWorkerRating?: {
+                  /** Format: uuid */
+                  subjectId: string
+                  /** @enum {string} */
+                  subjectType: 'organization' | 'user'
+                  context: string
+                  /** @enum {string} */
+                  status: 'rated' | 'unrated'
+                  /** @enum {string|null} */
+                  badge: 'basic' | 'pro' | 'elite' | null
+                } | null
+                activity?: {
+                  /** Format: uuid */
+                  offerId: string
+                  pendingRequests: number
+                  activeExchanges: number
+                  completedExchanges: number
+                  assignments: {
+                    /** Format: uuid */
+                    exchangeId: string
+                    /** Format: uuid */
+                    assignedWorkerId: string | null
+                    status: string
+                  }[]
+                } | null
+              }[]
+              page: {
+                hasMore: boolean
+                nextCursor: string | null
+              }
+            }
+            requestBoard: {
+              items: {
+                /** Format: uuid */
+                listingId: string
+                title: string
+                description?: string | null
+                category: string
+                /** @enum {string|null} */
+                requestType?: 'human_service' | 'material_resource' | null
+                expectedHours?: number | null
+                hourlyRate?: number | null
+                /** @enum {string} */
+                market: 'namlya' | 'khalli_khales'
+                /** @enum {string} */
+                status?: 'active' | 'converted' | 'withdrawn'
+                /** Format: date-time */
+                createdAt?: string
+                /** Format: date-time */
+                requestedFrom?: string | null
+                /** Format: date-time */
+                requestedUntil?: string | null
+                offeredValue?: number | null
+                location?: string | null
+                /** @enum {string} */
+                audience?: 'network' | 'community'
+                conversionPending?: boolean
+                transaction?: {
+                  /** Format: uuid */
+                  exchangeId: string
+                  status: string
+                  /** Format: uuid */
+                  conversationId: string | null
+                } | null
+                author?: {
+                  /** Format: uuid */
+                  id: string
+                  /** @enum {string} */
+                  type: 'organization' | 'user'
+                  name: string
+                  imageUrl: string | null
+                  headline?: string | null
+                  city?: string | null
+                } | null
+                responseCount?: number
+                hasResponded?: boolean
+                own?: boolean
+                canReply?: boolean
+                /** Format: uuid */
+                authorId?: string
+                /** @enum {string} */
+                authorType?: 'organization' | 'user'
+                /** Format: date-time */
+                updatedAt?: string
+              }[]
+              page: {
+                hasMore: boolean
+                nextCursor: string | null
+              }
+            }
+          }
+      meta: {
+        requestId: string
+        partial: boolean
+        sections: {
+          [key: string]: {
+            /** @enum {string} */
+            status: 'ok' | 'unavailable'
+            code?: string
+            message?: string
+          }
+        }
+      }
+    }
+    MarketplaceError: {
+      statusCode: number
+      message: string | string[]
+      error?: string
+    }
+    SaveAnnouncementDto: {
+      title: string
+      body: string
+      audiences: ('organizations' | 'team_members' | 'public')[]
+      /** @enum {string} */
+      status: 'draft' | 'published'
+    }
+    Announcement: {
+      announcementId: string
+      createdBy: string
+      title: string
+      body: string
+      audiences: ('organizations' | 'team_members' | 'public')[]
+      /** @enum {string} */
+      status: 'draft' | 'published'
+      /** Format: date-time */
+      publishedAt: string | null
+      /** Format: date-time */
+      createdAt: string
+      /** Format: date-time */
+      updatedAt: string
+    }
+    notificationScreen: {
+      /**
+       * Format: uuid
+       * @description Mark read
+       */
+      notificationId: string | null
+      /** @description Notification category */
+      type: string | null
+      /** @description Notification heading */
+      title: string | null
+      /** @description Notification message */
+      body: string | null
+      /** @description Open related screen */
+      actionUrl: string | null
+      /**
+       * Format: date-time
+       * @description Notification age
+       */
+      createdAt: string | null
+      /**
+       * Format: date-time
+       * @description Read action state
+       */
+      readAt: string | null
+      /** @description Allowlisted request, exchange, conversation, marketplace, provider, agreement and announcement navigation references */
+      references: {
+        /** Format: uuid */
+        requestId?: string | null
+        /** Format: uuid */
+        exchangeId?: string | null
+        /** Format: uuid */
+        conversationId?: string | null
+        /** Format: uuid */
+        offerId?: string | null
+        marketplaceType?: string | null
+        providerType?: string | null
+        /** Format: uuid */
+        agreementId?: string | null
+        version?: number
+        /** Format: uuid */
+        amendmentId?: string | null
+        /** Format: uuid */
+        announcementId?: string | null
+      }
+    }
+    announcementScreen: {
+      /**
+       * Format: uuid
+       * @description Edit, publish or open
+       */
+      announcementId: string | null
+      /** @description Heading */
+      title: string | null
+      /** @description Announcement text */
+      body: string | null
+      /** @description Selected recipients */
+      audiences: string[]
+      /** @description Draft or published state */
+      status: string | null
+      /**
+       * Format: date-time
+       * @description Publication date
+       */
+      publishedAt: string | null
+    }
+    Object: Record<string, never>
+    CreateWishDto: {
+      title: string
+      /** @description One or two wish tags; each tag contains one or two words */
+      category: string[]
+      description: string
+      impact?: string
+    }
+    UpdateWishDto: {
+      title?: string
+      /** @description One or two wish tags; each tag contains one or two words */
+      category?: string[]
+      description?: string
+      impact?: string
+    }
+    wishScreen: {
+      /**
+       * Format: uuid
+       * @description Endorse, edit, delete or withdraw
+       */
+      id?: string | null
+      /** @description Wish heading */
+      title?: string | null
+      /** @description Category chips and filters */
+      category?: string[]
+      /** @description Wish description */
+      description?: string | null
+      /** @description Network impact */
+      impact?: string | null
+      /**
+       * Format: date-time
+       * @description Wish age
+       */
+      createdAt?: string | null
+      /** @description Support count */
+      endorsementCount?: number | null
+      /** @description Endorse action state */
+      endorsedByMe?: boolean
+      /** @description Editing availability after first endorsement */
+      locked?: boolean
+      /** @description Edit action */
+      canEdit?: boolean
+      /** @description Delete action */
+      canDelete?: boolean
+      /** @description Withdraw action */
+      canWithdraw?: boolean
+    }
   }
   responses: never
   parameters: never
@@ -955,7 +9303,7 @@ export interface components {
 }
 export type $defs = Record<string, never>
 export interface operations {
-  HealthController_check: {
+  HealthController_health: {
     parameters: {
       query?: never
       header?: never
@@ -964,7 +9312,6 @@ export interface operations {
     }
     requestBody?: never
     responses: {
-      /** @description Identity service is up. */
       200: {
         headers: {
           [name: string]: unknown
@@ -2071,6 +10418,7153 @@ export interface operations {
           [name: string]: unknown
         }
         content?: never
+      }
+    }
+  }
+  HealthController_ready: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  OfferFormController_form: {
+    parameters: {
+      query: {
+        /** @description Required marketplace for the form. Namlya requires an active organization context. */
+        marketplaceType: 'namlya' | 'khalli_khales'
+        /** @description Select the form category. Omit for human service in Namlya and personal Khalli, or activity in organization Khalli. Only organization Khalli supports activity. */
+        category?: 'human_service' | 'material_resource' | 'activity'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceForm']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  OfferFormController_members: {
+    parameters: {
+      query?: {
+        /** @description Case-insensitive search by active organization member name or headline. */
+        q?: string
+        /** @description Pass the member UUID from `data.page.nextCursor` to continue in ascending member ID order. Omit for the first page. */
+        cursor?: string
+        /** @description Maximum member suggestions per page. Default 10, allowed range 1–50. */
+        limit?: number
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceMembers']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  NamlyaController_profilePreviews: {
+    parameters: {
+      query?: {
+        /** @description Select active offers assigned to this worker. Omit to return the provider’s service and resource previews. */
+        workerId?: string
+      }
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        providerId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceProfilePreviews']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  NamlyaViewsController_browse: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Filter by offer kind. Omit to include services and resources. */
+        kind?: 'human_service' | 'material_resource'
+        /** @description Browse returns active offers only. */
+        status?: 'active'
+        /** @description Case-insensitive substring search across the offer title and description. Surrounding whitespace is ignored. */
+        q?: string
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceNamlyaBrowse']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  NamlyaController_create: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Validated JSON input. Unknown fields are rejected. Optional update fields can be omitted; values are still subject to publication, pricing and ownership rules. */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceCreateOfferRequest']
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceOfferRecord']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  NamlyaViewsController_detail: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceOfferDetail']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Offer not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  NamlyaController_update: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Validated JSON input. Unknown fields are rejected. Optional update fields can be omitted; values are still subject to publication, pricing and ownership rules. */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceUpdateOfferRequest']
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceOfferRecord']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Not your offer. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  NamlyaController_unpublish: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceOfferRecord']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Not your offer. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  OrganizationOffersController_humanServices: {
+    parameters: {
+      query?: {
+        /** @description Select one catalog section. Omit to return Namlya, Khalli, and Request Board sections with independent pages. This route uses `khalli` as the catalog selector. */
+        market?: 'namlya' | 'khalli' | 'request-board'
+        /** @description Maximum items in the selected section, or in each section when market is omitted. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Use with an explicit market only. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Pass the opaque token from `data.namlya.page.nextCursor`. Use when market is omitted. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        namlyaCursor?: string
+        /** @description Pass the opaque token from `data.khalli.page.nextCursor`. Use when market is omitted. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        khalliCursor?: string
+        /** @description Pass the opaque token from `data.requestBoard.page.nextCursor`. Use when market is omitted. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        requestBoardCursor?: string
+      }
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceOrganizationCatalog']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Offer not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  OrganizationOffersController_materialResources: {
+    parameters: {
+      query?: {
+        /** @description Select one catalog section. Omit to return Namlya, Khalli, and Request Board sections with independent pages. This route uses `khalli` as the catalog selector. */
+        market?: 'namlya' | 'khalli' | 'request-board'
+        /** @description Maximum items in the selected section, or in each section when market is omitted. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Use with an explicit market only. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Pass the opaque token from `data.namlya.page.nextCursor`. Use when market is omitted. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        namlyaCursor?: string
+        /** @description Pass the opaque token from `data.khalli.page.nextCursor`. Use when market is omitted. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        khalliCursor?: string
+        /** @description Pass the opaque token from `data.requestBoard.page.nextCursor`. Use when market is omitted. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        requestBoardCursor?: string
+      }
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceOrganizationCatalog']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Offer not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  TagsController_list: {
+    parameters: {
+      query?: {
+        /** @description Case-insensitive substring search across normalized tag names. */
+        q?: string
+        /** @description Maximum tag suggestions. This response is a single array. Default 20, allowed range 1–100. */
+        limit?: number
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceTags']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  NamlyaViewsController_mine: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Filter by offer kind. Omit to include services and resources. */
+        kind?: 'human_service' | 'material_resource'
+        /** @description Filter by publication state. Omit to include both active and unpublished offers in your scope. */
+        status?: 'active' | 'unpublished'
+        /** @description Case-insensitive substring search across the offer title and description. Surrounding whitespace is ignored. */
+        q?: string
+        /** @description Pick an exchange tab. Omit for the regular offer list with activity counts. `none` returns one `no_open_transaction` card per offer with no unanswered request or open exchange. An open dispute keeps an exchange open. Each card has a `state`. The `pending` tab (هيحصل) has `awaiting_response` and `awaiting_confirmation` cards. The `in_progress` tab (بيحصل) has `ready_to_start`, `in_progress`, and `awaiting_release` cards. The `released` tab (حصل) has `released` cards. Cancelled requests, declined requests, and open disputes stay out of these three tabs. Each card in the other tabs is for one request or exchange. */
+        stage?: 'none' | 'pending' | 'in_progress' | 'released'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceNamlyaOwnOffers']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  NamlyaViewsController_drafts: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description In Namlya, managers see pending drafts and workers see their own pending and rejected drafts. Omit to show both worker statuses or the manager pending queue. Khalli accepts every listed status and defaults to pending. */
+        status?: 'draft' | 'pending' | 'approved' | 'rejected'
+        /** @description Select the workflow. The default is Namlya. */
+        marketplaceType?: 'namlya' | 'khalli_khales'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceDraftPage']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  DraftsController_create: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Validated JSON input. Unknown fields are rejected. Optional update fields can be omitted; values are still subject to publication, pricing and ownership rules. */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceCreateDraftRequest']
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceDraftRecord']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  RequestBoardViewsController_myResponses: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Filter by marketplace. Organization context can use either value. Personal context supports only `khalli_khales`. Omit to include the markets available in the active context. */
+        market?: 'namlya' | 'khalli_khales'
+        /** @description `open` includes replies awaiting selection or conversion and replies linked to ongoing or disputed exchanges. `history` includes withdrawn posts, unselected replies after a choice, and released or cancelled exchanges. The default is open. */
+        status?: 'open' | 'history'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceMyResponsePage']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  RequestBoardViewsController_myResponse: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        responseId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceMyResponseDetail']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  RequestBoardViewsController_browse: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Filter by marketplace. Organization context can use either value. Personal context supports only `khalli_khales`. Omit to include the markets available in the active context. */
+        market?: 'namlya' | 'khalli_khales'
+        /** @description Exact match on the post’s display category, with surrounding whitespace trimmed. Use the stored label, such as `معدات`. Omit to include all categories. */
+        category?: string
+        /** @description Browse returns active posts only. */
+        status?: 'active'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceListingPage']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  RequestBoardViewsController_mine: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Filter by marketplace. Organization context can use either value. Personal context supports only `khalli_khales`. Omit to include the markets available in the active context. */
+        market?: 'namlya' | 'khalli_khales'
+        /** @description Exact match on the post’s display category, with surrounding whitespace trimmed. Use the stored label, such as `معدات`. Omit to include all categories. */
+        category?: string
+        /** @description Filter your managed posts by listing status. Omit to include active, converted, and withdrawn posts. */
+        status?: 'active' | 'converted' | 'withdrawn'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceListingPage']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  RequestBoardViewsController_responders: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+      }
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceReplies']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Listing not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  RequestBoardViewsController_detail: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceListingDetail']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Listing not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  RequestBoardController_create: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Validated JSON input. Unknown fields are rejected. Optional update fields can be omitted; values are still subject to publication, pricing and ownership rules. */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceCreateListingRequest']
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceListingResult']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  RequestBoardController_update: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Validated JSON input. Unknown fields are rejected. Optional update fields can be omitted; values are still subject to publication, pricing and ownership rules. */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceUpdateListingRequest']
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceListingResult']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Listing not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Conflict. Listing is no longer editable. */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  RequestBoardController_withdraw: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceListingResult']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Listing not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Conflict. Listing is no longer editable. */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  RequestBoardController_respond: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Validated JSON input. Unknown fields are rejected. Optional update fields can be omitted; values are still subject to publication, pricing and ownership rules. */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceRespondToListingRequest']
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceReplyResult']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Listing not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Conflict. Already responded in this context. */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  RequestBoardController_convert: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Validated JSON input. Unknown fields are rejected. Optional update fields can be omitted; values are still subject to publication, pricing and ownership rules. */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceConvertListingRequest']
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceConversionResult']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Listing not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Conflict. A different reply was selected or the post was withdrawn. */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  KhalliViewsController_offers: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Select a visible publication direction. Organization context supports `public-to-org`. Personal context supports `org-to-public`, plus `public-to-member` for active organization members. Omit to include all permitted directions. */
+        direction?: 'public-to-org' | 'public-to-member' | 'org-to-public'
+        /** @description Filter by offer kind. Omit to include all kinds visible in the active context. */
+        kind?: 'human_service' | 'material_resource' | 'activity'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceKhalliPage']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  KhalliController_create: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Validated JSON input. Unknown fields are rejected. Optional update fields can be omitted; values are still subject to publication, pricing and ownership rules. */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceCreateKhalliOfferRequest']
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceOfferRecord']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  KhalliViewsController_detail: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceKhalliDetail']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Offer not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  KhalliController_update: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Validated JSON input. Unknown fields are rejected. Optional update fields can be omitted; values are still subject to publication, pricing and ownership rules. */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceUpdateKhalliOfferRequest']
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceOfferRecord']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Not your offer. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  KhalliController_unpublish: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceOfferRecord']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Not your offer. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  KhalliViewsController_overview: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceKhalliOverview']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  KhalliViewsController_mine: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Filter your offers by their publication audience. Organization offers use `org-to-public`. Personal offers use `public-to-org` or `public-to-member`. Omit to include all your offers. */
+        direction?: 'public-to-org' | 'public-to-member' | 'org-to-public'
+        /** @description Filter by offer kind. Omit to include all kinds visible in the active context. */
+        kind?: 'human_service' | 'material_resource' | 'activity'
+        /** @description Filter by publication state. Omit to include both active and unpublished offers in your scope. */
+        status?: 'active' | 'unpublished'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceKhalliOwnOffers']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  KhalliViewsController_registrations: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Filter by registration or attendance status. Omit to include all statuses in this list. */
+        status?: 'registered' | 'waitlisted' | 'attended' | 'absent' | 'cancelled'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceRegistrations']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  KhalliViewsController_participants: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Filter by registration or attendance status. Omit to include all statuses in this list. */
+        status?: 'registered' | 'waitlisted' | 'attended' | 'absent' | 'cancelled'
+      }
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceRegistrations']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Activity not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  KhalliViewsController_history: {
+    parameters: {
+      query?: {
+        /** @description Maximum items in each of the two independently paged history sections. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.registrations.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        registrationCursor?: string
+        /** @description Pass the opaque token from `data.exchanges.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        exchangeCursor?: string
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceHistory']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  DraftViewsController_drafts: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Omit to include all visible draft statuses. Team workers see only pending and rejected Namlya drafts. */
+        status?: 'draft' | 'pending' | 'approved' | 'rejected'
+        /** @description Omit to include authored drafts from both marketplaces. */
+        market?: 'namlya' | 'khalli_khales'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceOwnDraftPage']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  DraftsController_detail: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceDraftDetail']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Draft not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  DraftsController_update: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Validated JSON input. Unknown fields are rejected. Optional update fields can be omitted; values are still subject to publication, pricing and ownership rules. */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceUpdateDraftRequest']
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceDraftRecord']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Draft not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  DraftsController_remove: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceDeleted']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Draft not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  DraftsController_submit: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceDraftRecord']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Draft not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  DraftsController_approve: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Validated JSON input. Unknown fields are rejected. Optional update fields can be omitted; values are still subject to publication, pricing and ownership rules. */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceReviewDraftRequest']
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceOfferRecord']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Draft not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Conflict. Draft revision changed. */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  DraftsController_reject: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    /** @description Validated JSON input. Unknown fields are rejected. Optional update fields can be omitted; values are still subject to publication, pricing and ownership rules. */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceRejectDraftRequest']
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceDraftRecord']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Draft not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  FavouritesController_findForOrg: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceFavourites']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  FavouritesController_create: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description Validated JSON input. Unknown fields are rejected. Optional update fields can be omitted; values are still subject to publication, pricing and ownership rules. */
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceCreateFavouriteRequest']
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceFavourite']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  FavouritesController_remove: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        offerId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceDeleted']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  ActivitiesController_register: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceRegistration']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Activity not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Conflict. Registration closed. */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  ActivitiesController_cancel: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceRegistration']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Activity not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Conflict. Cancellation period ended. */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  ActivitiesController_attend: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        registrationId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceRegistration']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Activity not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Conflict. Activity has not started. */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  ActivitiesController_absent: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        registrationId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceRegistration']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Activity not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Conflict. Activity has not started. */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  ActivitiesController_preview: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceActivityPreview']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Activity not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Read storage is temporarily unavailable. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  RatingController_submitEvaluation: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id': string
+        'X-User-Role': string
+      }
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json':
+          | (components['schemas']['SubmitEvaluationDto'] & {
+              /** @enum {string} */
+              direction?: 'recipient_to_provider'
+              criterionBadges?: {
+                /**
+                 * @description التسليمات كما اتفقنا — 35%
+                 * @enum {string}
+                 */
+                deliverables_completed: 'basic' | 'pro' | 'elite'
+                /**
+                 * @description جودة التسليمات وتلبية الحاجة — 35%
+                 * @enum {string}
+                 */
+                quality: 'basic' | 'pro' | 'elite'
+                /**
+                 * @description التعامل والأخلاق المهنية — 10%
+                 * @enum {string}
+                 */
+                attitude: 'basic' | 'pro' | 'elite'
+                /**
+                 * @description الالتزام بالمواعيد — 10%
+                 * @enum {string}
+                 */
+                timeliness: 'basic' | 'pro' | 'elite'
+                /**
+                 * @description التواصل ومشاركة المعلومات — 10%
+                 * @enum {string}
+                 */
+                communication: 'basic' | 'pro' | 'elite'
+              }
+            })
+          | (components['schemas']['SubmitEvaluationDto'] & {
+              /** @enum {string} */
+              direction?: 'provider_to_recipient'
+              criterionBadges?: {
+                /**
+                 * @description التعامل والأخلاق المهنية — 60%
+                 * @enum {string}
+                 */
+                attitude: 'basic' | 'pro' | 'elite'
+                /**
+                 * @description الالتزام بالمواعيد — 20%
+                 * @enum {string}
+                 */
+                timeliness: 'basic' | 'pro' | 'elite'
+                /**
+                 * @description التواصل ومشاركة المعلومات — 20%
+                 * @enum {string}
+                 */
+                communication: 'basic' | 'pro' | 'elite'
+              }
+            })
+      }
+    }
+    responses: {
+      /** @description Evaluation submitted */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Invalid criteria */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Already submitted */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  RatingController_getEntityIndexes: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id'?: string
+        'X-User-Role': string
+      }
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Satisfaction indexes retrieved */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** @enum {string|null} */
+            overallIndex: 'basic' | 'pro' | 'elite' | null
+            uniqueEvaluatorCount: number
+            provider: {
+              /** @enum {string|null} */
+              overallIndex: 'basic' | 'pro' | 'elite' | null
+              evaluationCount: number
+              counts: {
+                basic: number
+                pro: number
+                elite: number
+              }
+            }
+            recipient: {
+              /** @enum {string|null} */
+              overallIndex: 'basic' | 'pro' | 'elite' | null
+              evaluationCount: number
+              counts: {
+                basic: number
+                pro: number
+                elite: number
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  RatingController_getEntityBreakdown: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id'?: string
+        'X-User-Role': string
+      }
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Breakdown retrieved */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            reviews: {
+              items: {
+                /** @enum {string|null} */
+                badge: 'basic' | 'pro' | 'elite' | null
+                /** @enum {string|null} */
+                evaluatorType: 'user' | 'organization' | null
+                profilePhotoUrl: string | null
+                logoUrl: string | null
+                /** @enum {string} */
+                evaluatorProfileStatus: 'ok' | 'not_found' | 'unavailable'
+                /** Format: uuid */
+                reviewId: string
+                /** Format: uuid */
+                exchangeId: string
+                /** Format: uuid */
+                evaluatorEntityId: string
+                evaluatorName: string
+                /** Format: uuid */
+                evaluatedEntityId: string
+                content: string
+                /** Format: date-time */
+                createdAt: string
+              }[]
+              total: number
+            }
+            /** @enum {string|null} */
+            overallIndex: 'basic' | 'pro' | 'elite' | null
+            uniqueEvaluatorCount: number
+            all: {
+              /** @enum {string|null} */
+              overallIndex: 'basic' | 'pro' | 'elite' | null
+              evaluationCount: number
+              counts: {
+                basic: number
+                pro: number
+                elite: number
+              }
+            }
+            humanServices: {
+              /** @enum {string|null} */
+              overallIndex: 'basic' | 'pro' | 'elite' | null
+              evaluationCount: number
+              counts: {
+                basic: number
+                pro: number
+                elite: number
+              }
+              provider: {
+                /** @enum {string|null} */
+                overallIndex: 'basic' | 'pro' | 'elite' | null
+                evaluationCount: number
+                counts: {
+                  basic: number
+                  pro: number
+                  elite: number
+                }
+              }
+              recipient: {
+                /** @enum {string|null} */
+                overallIndex: 'basic' | 'pro' | 'elite' | null
+                evaluationCount: number
+                counts: {
+                  basic: number
+                  pro: number
+                  elite: number
+                }
+              }
+            }
+            materialResources: {
+              /** @enum {string|null} */
+              overallIndex: 'basic' | 'pro' | 'elite' | null
+              evaluationCount: number
+              counts: {
+                basic: number
+                pro: number
+                elite: number
+              }
+              resourceSharing: {
+                /** @enum {string|null} */
+                overallIndex: 'basic' | 'pro' | 'elite' | null
+                evaluationCount: number
+                counts: {
+                  basic: number
+                  pro: number
+                  elite: number
+                }
+              }
+              resourceUsage: {
+                /** @enum {string|null} */
+                overallIndex: 'basic' | 'pro' | 'elite' | null
+                evaluationCount: number
+                counts: {
+                  basic: number
+                  pro: number
+                  elite: number
+                }
+              }
+            }
+            community: {
+              /** @enum {string|null} */
+              overallIndex: 'basic' | 'pro' | 'elite' | null
+              evaluationCount: number
+              counts: {
+                basic: number
+                pro: number
+                elite: number
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  RatingController_getEntityReviews: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id'?: string
+        'X-User-Role': string
+      }
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Reviews retrieved */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  RatingController_getExchangeRatings: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id'?: string
+        'X-User-Role': string
+      }
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Exchange ratings retrieved */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  RatingController_getPendingRatings: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id': string
+        'X-User-Role': string
+      }
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Pending ratings retrieved */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  RatingController_getProfileBadges: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['BulkBadgeDto']
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            [key: string]: {
+              /** @enum {string|null} */
+              overallIndex: 'basic' | 'pro' | 'elite' | null
+              uniqueEvaluatorCount: number
+              provider: {
+                evaluationCount: number
+                counts: {
+                  basic: number
+                  pro: number
+                  elite: number
+                }
+              }
+              recipient: {
+                evaluationCount: number
+                counts: {
+                  basic: number
+                  pro: number
+                  elite: number
+                }
+              }
+              /** @enum {string} */
+              status: 'rated' | 'unrated'
+              /** @enum {string|null} */
+              badge: 'basic' | 'pro' | 'elite' | null
+            }
+          }
+        }
+      }
+    }
+  }
+  OfferImagesController_uploadOffer: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          files: string[]
+        }
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceImages']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Not your offer. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Payload Too Large. Payload Too Large. */
+      413: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Unsupported Media Type. Only PNG and JPEG images are supported. */
+      415: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  OfferImagesController_uploadDraft: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description UUID of the requested resource. Ownership and visibility are checked in the active context. */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          files: string[]
+        }
+      }
+    }
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceDraftImages']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Not Found. Draft not found. */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Payload Too Large. Payload Too Large. */
+      413: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Unsupported Media Type. Only PNG and JPEG images are supported. */
+      415: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  RequestsController_create: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateRequestDto']
+      }
+    }
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  RequestsController_accept: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': Record<string, never>
+        }
+      }
+    }
+  }
+  RequestsController_decline: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': Record<string, never>
+        }
+      }
+    }
+  }
+  RequestsController_withdraw: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': Record<string, never>
+        }
+      }
+    }
+  }
+  NamlyaViewsController_asks: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Filter by request decision. Omit to include all request decisions in your scope. Combine with `stage` to apply both filters. An exchange created from a Request Board response can have no request decision. */
+        status?: 'pending' | 'accepted' | 'declined' | 'cancelled'
+        /** @description Pick an exchange tab. Omit for the regular request list. Each card has a `state`. The `pending` tab (هيحصل) has `awaiting_response` and `awaiting_confirmation` cards. The `in_progress` tab (بيحصل) has `ready_to_start`, `in_progress`, and `awaiting_release` cards. The `released` tab (حصل) has `released` cards. Cancelled requests, declined requests, and open disputes stay out of these three tabs. */
+        stage?: 'pending' | 'in_progress' | 'released'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceNamlyaAsks']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Request marketplace backfill is required. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  KhalliViewsController_asks: {
+    parameters: {
+      query?: {
+        /** @description Maximum items per page. Default 20, allowed range 1–50. */
+        limit?: number
+        /** @description Pass the opaque token from `data.page.nextCursor`. Keep the same caller, context, and filters. Omit the token for the first page and stop when it is null. */
+        cursor?: string
+        /** @description Filter by request decision. Omit to include all request decisions in your scope. */
+        status?: 'pending' | 'accepted' | 'declined' | 'cancelled'
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful operation. Examples are illustrative and preserve the actual raw-record, screen, or profile envelope used by this handler. */
+      200: {
+        headers: {
+          /** @description Request correlation ID. */
+          'X-Request-Id'?: string
+          'Cache-Control'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceAsks']
+        }
+      }
+      /** @description Bad Request. Bad Request. */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Missing or expired gateway session, or missing verified caller at the service. Gateway authentication errors use { error }; service errors use the NestJS envelope. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['MarketplaceError']
+            | {
+                error: string
+              }
+        }
+      }
+      /** @description Forbidden. Caller access denied. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Bad Gateway. Supporting read unavailable. */
+      502: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Service Unavailable. Request marketplace backfill is required. */
+      503: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+      /** @description Gateway Timeout. Read deadline expired. */
+      504: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['MarketplaceError']
+        }
+      }
+    }
+  }
+  WorkspaceController_assignments: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items: components['schemas']['assignmentScreen'][]
+              page: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  WorkspaceController_operations: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items: components['schemas']['assignmentScreen'][]
+              page: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  WorkspaceController_asks: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  WorkspaceController_conversations: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items: components['schemas']['conversationCardScreen'][]
+              page: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  WorkspaceController_conversation: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  WorkspaceController_messages: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items: components['schemas']['messageScreen'][]
+              page: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  WorkspaceController_files: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': Record<string, never>
+        }
+      }
+    }
+  }
+  WorkspaceController_agreement: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: components['schemas']['agreementScreen']
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  ExchangesController_mine: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  ExchangesController_detail: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  ExchangesController_start: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Exchange']
+        }
+      }
+    }
+  }
+  ExchangesController_assign: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AssignmentDto']
+      }
+    }
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': Record<string, never>
+        }
+      }
+    }
+  }
+  ExchangesController_reassign: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AssignmentDto']
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': Record<string, never>
+        }
+      }
+    }
+  }
+  ExchangesController_milestone: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['WorkDto']
+      }
+    }
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Exchange']
+        }
+      }
+    }
+  }
+  ExchangesController_complete: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['WorkDto']
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Exchange']
+        }
+      }
+    }
+  }
+  ExchangesController_rework: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['WorkDto']
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Exchange']
+        }
+      }
+    }
+  }
+  ExchangesController_resource: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ResourceDto']
+      }
+    }
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  ExchangesController_cancel: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Exchange']
+        }
+      }
+    }
+  }
+  ExchangesController_dispute: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Exchange']
+        }
+      }
+    }
+  }
+  ExchangesController_close: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ApprovalDto']
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Exchange']
+        }
+      }
+    }
+  }
+  ExchangesController_receipt: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Exchange']
+        }
+      }
+    }
+  }
+  ExchangesController_release: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ApprovalDto']
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Exchange']
+        }
+      }
+    }
+  }
+  ConversationsController_list: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items: components['schemas']['conversationCardScreen'][]
+              page: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  ConversationsController_detail: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  ConversationsController_history: {
+    parameters: {
+      query?: {
+        after?: string
+        limit?: string
+      }
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items: components['schemas']['messageScreen'][]
+              page: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  ConversationsController_send: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MessageDto']
+      }
+    }
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            /** Format: uuid */
+            messageId: string
+            /** Format: uuid */
+            conversationId: string
+            /** Format: uuid */
+            senderId: string
+            senderName: string | null
+            /** Format: uuid */
+            clientMessageId: string
+            sequence: string
+            kind: string
+            content: string
+            /** Format: uuid */
+            attachmentId: string | null
+            /** Format: date-time */
+            sentAt: string
+          }
+        }
+      }
+    }
+  }
+  ConversationsController_message: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+        messageId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: components['schemas']['messageScreen']
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  ConversationsController_read: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReadPositionDto']
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': Record<string, never>
+        }
+      }
+    }
+  }
+  ConversationsController_files: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': Record<string, never>
+        }
+      }
+    }
+  }
+  ConversationsController_upload: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** Format: binary */
+          file?: string
+        }
+      }
+    }
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  ConversationsController_download: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+        fileId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  AgreementsController_detail: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        exchangeId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              current?: components['schemas']['agreementScreen']
+              versions?: {
+                items?: {
+                  /** Format: uuid */
+                  agreementId: string | null
+                  version: number
+                  status: string | null
+                  reason: string | null
+                }[]
+                page?: {
+                  nextCursor: string | null
+                  hasMore: boolean
+                }
+              }
+              amendments?: {
+                items?: Record<string, never>[]
+                page?: {
+                  nextCursor: string | null
+                  hasMore: boolean
+                }
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  AgreementsController_draft: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        exchangeId: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DraftTermsDto']
+      }
+    }
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Agreement']
+        }
+      }
+    }
+  }
+  AgreementsController_confirm: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        exchangeId: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VersionDto']
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Agreement']
+        }
+      }
+    }
+  }
+  DashboardController_network: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  DashboardController_section: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        section: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  BalanceViewsController_balance: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              balance?: components['schemas']['balanceScreen']
+              history?: {
+                items?: components['schemas']['financialHistoryScreen'][]
+                page?: {
+                  nextCursor: string | null
+                  hasMore: boolean
+                }
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  BalanceController_getBalance: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id'?: string
+        'X-User-Role': string
+      }
+      path: {
+        entityId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: components['schemas']['balanceScreen']
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  BalanceController_getHistory: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id'?: string
+        'X-User-Role': string
+      }
+      path: {
+        entityId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items: components['schemas']['financialHistoryScreen'][]
+              page: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  BalanceController_getCaps: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id'?: string
+        'X-User-Role': string
+      }
+      path: {
+        entityId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Caps retrieved */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  BalanceController_getDecay: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id'?: string
+        'X-User-Role': string
+      }
+      path: {
+        entityId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Decay preview retrieved */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  BalanceController_getMultiplier: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id'?: string
+        'X-User-Role': string
+      }
+      path: {
+        entityId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Multiplier retrieved */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  BalanceController_getCreditStatus: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id'?: string
+        'X-User-Role': string
+      }
+      path: {
+        entityId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Credit status retrieved */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  TransferController_transfer: {
+    parameters: {
+      query?: never
+      header: {
+        'x-user-id': string
+        'x-org-id': string
+        'X-Org-Id'?: string
+        'X-User-Id'?: string
+        'X-User-Role': string
+      }
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['TransferDto']
+      }
+    }
+    responses: {
+      /** @description Transfer successful */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient balance or frozen */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  DepositsController_lockDeposit: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id'?: string
+        'X-User-Role': string
+      }
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['LockDepositDto']
+      }
+    }
+    responses: {
+      /** @description Deposit locked */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Insufficient balance */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  DepositsController_unlockDeposit: {
+    parameters: {
+      query?: never
+      header: {
+        'X-Org-Id'?: string
+        'X-User-Id'?: string
+        'X-User-Role': string
+      }
+      path: {
+        depositId: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Deposit unlocked */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Deposit not locked */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  NotificationViewsController_list: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items: components['schemas']['notificationScreen'][]
+              page: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+              unreadCount?: number
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  NotificationViewsController_announcements: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items: components['schemas']['announcementScreen'][]
+              page: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  NotificationViewsController_summary: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  NotificationsController_list: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items: components['schemas']['notificationScreen'][]
+              page: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+              unreadCount?: number
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  NotificationsController_unreadCount: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              count?: number
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  NotificationsController_markRead: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  AnnouncementsController_list: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items: components['schemas']['announcementScreen'][]
+              page: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  AnnouncementsController_create: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SaveAnnouncementDto']
+      }
+    }
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Announcement']
+        }
+      }
+    }
+  }
+  AnnouncementsController_findOne: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: components['schemas']['announcementScreen']
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  AnnouncementsController_update: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SaveAnnouncementDto']
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Announcement']
+        }
+      }
+    }
+  }
+  AnnouncementsController_publish: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['Announcement']
+        }
+      }
+    }
+  }
+  WishesController_browse: {
+    parameters: {
+      query?: {
+        q?: string
+        category?: string
+        sort?: 'newest' | 'most_endorsed'
+        /** @description Opaque cursor returned by this screen */
+        cursor?: string
+        limit?: components['schemas']['Object']
+      }
+      header: {
+        'x-user-id': string
+        'x-user-role': string
+      }
+      path: {
+        family: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items: components['schemas']['wishScreen'][]
+              page: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  WishesController_create: {
+    parameters: {
+      query?: never
+      header: {
+        'x-user-id': string
+        'x-user-role': string
+      }
+      path: {
+        family: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateWishDto']
+      }
+    }
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  WishesController_mine: {
+    parameters: {
+      query?: {
+        q?: string
+        category?: string
+        sort?: 'newest' | 'most_endorsed'
+        /** @description Opaque cursor returned by this screen */
+        cursor?: string
+        limit?: components['schemas']['Object']
+      }
+      header: {
+        'x-user-id': string
+        'x-user-role': string
+      }
+      path: {
+        family: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items: components['schemas']['wishScreen'][]
+              page: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  WishesController_categories: {
+    parameters: {
+      query?: never
+      header: {
+        'x-user-id': string
+        'x-user-role': string
+      }
+      path: {
+        family: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              categories?: string[]
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  WishesController_findOne: {
+    parameters: {
+      query?: never
+      header: {
+        'x-user-id': string
+        'x-user-role': string
+      }
+      path: {
+        family: string
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: components['schemas']['wishScreen']
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
+      }
+    }
+  }
+  WishesController_update: {
+    parameters: {
+      query?: never
+      header: {
+        'x-user-id': string
+        'x-user-role': string
+      }
+      path: {
+        family: string
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateWishDto']
+      }
+    }
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  WishesController_remove: {
+    parameters: {
+      query?: never
+      header: {
+        'x-user-id': string
+        'x-user-role': string
+      }
+      path: {
+        family: string
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  WishesController_endorse: {
+    parameters: {
+      query?: never
+      header: {
+        'x-user-id': string
+        'x-user-role': string
+      }
+      path: {
+        family: string
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  WishesController_unendorse: {
+    parameters: {
+      query?: never
+      header: {
+        'x-user-id': string
+        'x-user-role': string
+      }
+      path: {
+        family: string
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+    }
+  }
+  WishesController_endorsers: {
+    parameters: {
+      query?: {
+        cursor?: string
+        limit?: components['schemas']['Object']
+      }
+      header: {
+        'x-user-id': string
+        'x-user-role': string
+      }
+      path: {
+        family: string
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description V4.3 screen response. Private, no-store. Correlation ID is in X-Request-Id; unavailable contains only failed optional section codes. */
+      200: {
+        headers: {
+          'X-Request-Id'?: string
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': {
+            data: {
+              items?: {
+                /** Format: uuid */
+                actorId?: string | null
+                /** @enum {string} */
+                actorType?: 'organization' | 'member'
+              }[]
+              page?: {
+                nextCursor: string | null
+                hasMore: boolean
+              }
+            }
+            unavailable?: {
+              [key: string]: string
+            }
+          }
+        }
       }
     }
   }

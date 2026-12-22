@@ -2,9 +2,11 @@
 
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { DatePicker } from '@/components/ui/date-picker'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import { Textarea } from '@/components/ui/textarea'
+import { TimeRangePicker, type TimeRange } from '@/components/ui/time-range-picker'
 import BalanceIcon from '@/icons/balance.svg'
 import CirclesIcon from '@/icons/circles.svg'
 import KeyIcon from '@/icons/key.svg'
@@ -28,6 +30,13 @@ import {
   RateButtons,
   SectionTitle,
 } from '../../_shared'
+
+const toDateValue = (value: string | null) => (value ? value.slice(0, 10) : '')
+
+function toTimeRange(value: string | null): TimeRange {
+  const [from, to] = value?.split('—').map((part) => part.trim()) ?? []
+  return { from: from || undefined, to: to || undefined }
+}
 
 function deriveTypeId(offer: KhalliOfferDetail): OfferTypeId {
   if (offer.kind === 'activity') {
@@ -55,6 +64,10 @@ export function EditOfferView({ offer }: { offer: KhalliOfferDetail }) {
   const [title, setTitle] = useState(offer.title)
   const [description, setDescription] = useState(offer.description ?? '')
   const [category, setCategory] = useState(offer.tags[0]?.name ?? '')
+  const [from, setFrom] = useState(toDateValue(offer.startsAt))
+  const [to, setTo] = useState(toDateValue(offer.endsAt))
+  const [schedule, setSchedule] = useState<TimeRange>(toTimeRange(offer.scheduleText))
+  const [deadline, setDeadline] = useState(toDateValue(offer.registrationDeadline))
 
   const [activityHours, setActivityHours] = useState(String(offer.instructorHours ?? '12'))
   const [activityRate, setActivityRate] = useState(offer.hourlyRate ?? 5)
@@ -106,6 +119,15 @@ export function EditOfferView({ offer }: { offer: KhalliOfferDetail }) {
         tags: category.trim() ? [category.trim()] : undefined,
         durationMode: availability,
         activitySubtype,
+        ...(availability === 'fixed' && {
+          startsAt: from || undefined,
+          endsAt: to || undefined,
+          ...(kind === 'act' && {
+            scheduleText:
+              schedule.from && schedule.to ? `${schedule.from} — ${schedule.to}` : undefined,
+            registrationDeadline: deadline || undefined,
+          }),
+        }),
       }
 
       if (pricing === 'paid') {
@@ -256,6 +278,54 @@ export function EditOfferView({ offer }: { offer: KhalliOfferDetail }) {
                     )
                   })}
                 </div>
+
+                {availability === 'fixed' && (
+                  <div
+                    className={cn(
+                      'mt-3.5 grid grid-cols-1 gap-3.5',
+                      kind === 'act' && 'min-[621px]:grid-cols-2',
+                    )}
+                  >
+                    <div>
+                      <Field label={t('from')} htmlFor="offer-from" className="mb-0">
+                        <DatePicker
+                          id="offer-from"
+                          placeholder={global('pickDate')}
+                          value={from}
+                          onChange={setFrom}
+                        />
+                      </Field>
+                      <Field label={t('to')} htmlFor="offer-to" className="mb-0 mt-3">
+                        <DatePicker
+                          id="offer-to"
+                          placeholder={global('pickDate')}
+                          value={to}
+                          onChange={setTo}
+                        />
+                      </Field>
+                    </div>
+                    {kind === 'act' && (
+                      <div>
+                        <Field label={t('hours')} htmlFor="offer-hours" className="mb-0">
+                          <TimeRangePicker
+                            id="offer-hours"
+                            placeholder={global('pickTime')}
+                            value={schedule}
+                            onChange={setSchedule}
+                          />
+                        </Field>
+                        <Field label={t('deadline')} htmlFor="offer-deadline" className="mb-0 mt-3">
+                          <DatePicker
+                            id="offer-deadline"
+                            placeholder={global('pickDate')}
+                            value={deadline}
+                            onChange={setDeadline}
+                          />
+                        </Field>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </Card>

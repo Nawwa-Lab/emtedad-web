@@ -1,9 +1,16 @@
 import { request } from '@/services/http'
-import type { NamlyaCreateOfferInput, NamlyaDraftDetailResponse, NamlyaOffer } from './types'
+import type {
+  NamlyaCreateOfferInput,
+  NamlyaDraftDetailResponse,
+  NamlyaOffer,
+  NamlyaOfferDetail,
+} from './types'
 
 const ENDPOINT_PREFIX = '/api/v1/namlya'
 
 export const namlyaApi = {
+  detail: (id: string) =>
+    request<NamlyaOfferDetail>(`${ENDPOINT_PREFIX}/offers/${encodeURIComponent(id)}`),
   create: (data: NamlyaCreateOfferInput) =>
     request<NamlyaOffer>(`${ENDPOINT_PREFIX}/offers`, { method: 'POST', body: data }),
   update: (id: string, data: Partial<NamlyaCreateOfferInput>) =>
@@ -38,5 +45,15 @@ export const namlyaApi = {
     request<unknown>(`${ENDPOINT_PREFIX}/drafts/${encodeURIComponent(id)}`, {
       method: 'PUT',
       body: data,
+    }),
+  uploadOfferImages: (id: string, formData: FormData) =>
+    request<unknown>(`/api/v1/marketplace/offers/${encodeURIComponent(id)}/images`, {
+      method: 'POST',
+      body: formData,
+    }),
+  uploadDraftImages: (id: string, formData: FormData) =>
+    request<unknown>(`/api/v1/marketplace/drafts/${encodeURIComponent(id)}/images`, {
+      method: 'POST',
+      body: formData,
     }),
 }

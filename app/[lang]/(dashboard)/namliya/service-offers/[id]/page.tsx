@@ -152,7 +152,10 @@ export default async function ServiceOfferPage({ params }: { params: Promise<{ i
                     }
                   : undefined
               }
-              request={{ label: service.requestLink, href: '/namliya/requests/create' }}
+              request={{
+                label: service.requestLink,
+                href: `/exchange/create?offerId=${detail.data.offerId}`,
+              }}
               save={{
                 label: service.saveToFavorites,
                 savedLabel: service.savedToFavorites,

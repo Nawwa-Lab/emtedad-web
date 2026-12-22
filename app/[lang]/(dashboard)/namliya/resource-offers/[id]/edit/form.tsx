@@ -4,7 +4,6 @@ import { namlyaApi, type NamlyaOffer } from '@/services/namlya'
 import { ChevronLeft } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import type { PostResourceFormValues } from '@/types/schemas/post-resource-schema'
-import { memberResponsible } from '../../create/data'
 import type { AttachedImage } from '@/components/ImageDropzone'
 import { ResourceOfferForm, toCreateResourcePayloadFromForm } from '../../resource-offer-form'
 
@@ -39,7 +38,7 @@ function toFormDefaults(offer: NamlyaOffer): PostResourceFormValues {
     cashDeposit: false,
     depositValue: undefined,
     supervisedUse: false,
-    supervisor: memberResponsible[0]?.value ?? '',
+    supervisor: '',
     supervisorHours: undefined,
     supervisorRate: 5,
     supervisorPrice: undefined,

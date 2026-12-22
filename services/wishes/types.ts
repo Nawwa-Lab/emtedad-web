@@ -19,7 +19,9 @@ export type Wish = {
   canWithdraw: boolean
 }
 export type WishInput = { title: string; category: string[]; description: string; impact?: string }
-export type WishPage = { items: Wish[]; page: number; limit: number; total: number }
+export type WishPage = {
+  data: { items: Wish[]; page: { hasMore: boolean; nextCursor: string | null } }
+}
 export type Endorser = { actorType: 'organization' | 'member'; actorId: string }
 
 export function toWishCardData(wish: Wish) {

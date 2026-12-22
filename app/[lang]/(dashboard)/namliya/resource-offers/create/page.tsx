@@ -5,7 +5,6 @@ import { useUser } from '@/contexts/UserContext'
 import { ChevronLeft } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import type { PostResourceFormValues } from '@/types/schemas/post-resource-schema'
-import { memberResponsible } from './data'
 import { ResourceOfferForm, toCreateResourcePayloadFromForm } from '../resource-offer-form'
 
 export default function PostResourcePage() {
@@ -29,7 +28,7 @@ export default function PostResourcePage() {
     cashDeposit: false,
     depositValue: undefined,
     supervisedUse: false,
-    supervisor: memberResponsible[0]?.value ?? '',
+    supervisor: '',
     supervisorHours: undefined,
     supervisorRate: 5,
     supervisorPrice: undefined,

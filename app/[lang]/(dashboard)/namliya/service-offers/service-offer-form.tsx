@@ -2,6 +2,7 @@
 import { Form } from '@/components/Form'
 import { Button } from '@/components/ui/button'
 import { Card, CardTitle } from '@/components/ui/card'
+import { DatePicker } from '@/components/ui/date-picker'
 import { FieldTitle } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import {
@@ -23,7 +24,7 @@ import { cn } from 'cn'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useMemo } from 'react'
 import { useFormContext } from 'react-hook-form'
-import { memberResponsible } from './create/data'
+import { useTeamMembers } from '@/hooks/useTeamMembers'
 import CirclesIcon from '@/icons/circles.svg'
 import Image from 'next/image'
 
@@ -67,6 +68,7 @@ function SpecificDurationField({ label, placeholder }: { label: string; placehol
   const duration = watch('duration')
   const durationUnit = watch('durationUnit') ?? 'Hours'
   const t = useTranslations('postServiceNamliya')
+  const global = useTranslations('global')
 
   if (duration !== 'specific') return null
 
@@ -116,12 +118,13 @@ function SpecificDurationField({ label, placeholder }: { label: string; placehol
           className="mb-3.5"
         >
           {(field, fieldState) => (
-            <Input
+            <DatePicker
               id="service-from"
-              placeholder={t('fromPlaceholder')}
+              placeholder={global('pickDate')}
               aria-invalid={fieldState.invalid}
-              {...field}
               value={(field.value as string) ?? ''}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
             />
           )}
         </Form.Control>
@@ -132,12 +135,13 @@ function SpecificDurationField({ label, placeholder }: { label: string; placehol
           className="mb-3.5"
         >
           {(field, fieldState) => (
-            <Input
+            <DatePicker
               id="service-to"
-              placeholder={t('toPlaceholder')}
+              placeholder={global('pickDate')}
               aria-invalid={fieldState.invalid}
-              {...field}
               value={(field.value as string) ?? ''}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
             />
           )}
         </Form.Control>
@@ -300,6 +304,7 @@ export type ServiceOfferFormProps = {
 
 export function ServiceOfferForm({ defaultValues, onSubmit, submitLabel }: ServiceOfferFormProps) {
   const t = useTranslations('postServiceNamliya')
+  const { members: memberResponsible } = useTeamMembers()
 
   const schema = useMemo(
     () =>
@@ -312,6 +317,7 @@ export function ServiceOfferForm({ defaultValues, onSubmit, submitLabel }: Servi
         pricePositive: t('validation.pricePositive'),
         memberRequired: t('validation.memberRequired'),
         specificDurationRequired: t('validation.specificDurationRequired'),
+        durationRangeInvalid: t('validation.durationRangeInvalid'),
         serviceHoursRequired: t('validation.serviceHoursRequired'),
         hourlyRateRequired: t('validation.hourlyRateRequired'),
       }),
@@ -448,7 +454,7 @@ export function ServiceOfferForm({ defaultValues, onSubmit, submitLabel }: Servi
               onValueChange={field.onChange}
             >
               <SelectTrigger id="service-member" aria-invalid={fieldState.invalid}>
-                <SelectValue placeholder={memberResponsible[0].value} />
+                <SelectValue placeholder={memberResponsible[0]?.label ?? t('memberResponsible')} />
               </SelectTrigger>
               <SelectContent side="bottom" sideOffset={0} alignItemWithTrigger={false}>
                 <SelectGroup>

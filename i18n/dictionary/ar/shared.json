@@ -23,7 +23,11 @@
     "contextLabel": "أنا مؤسسة",
     "communityContextLabel": "أنا جمهور",
     "switchContext": "بدِّل",
-    "notificationsAriaLabel": "الإشعارات — ٣ غير مقروءة"
+    "notificationsAriaLabel": "الإشعارات — ٣ غير مقروءة",
+    "typeaheadNamlya": "نملية",
+    "typeaheadKhalli": "خلي خالص",
+    "typeaheadRequest": "طلب",
+    "viewAllResults": "عرض كل النتائج"
   },
   "dashboard": {
     "title": "أهلًا بمشكاة في شهمهم",
@@ -96,13 +100,14 @@
     "filtersLabel": "تصفية نتائج البحث",
     "filters": {
       "all": "الكل",
-      "offers": "عروض",
-      "requests": "طلبات",
-      "organizations": "مؤسسات",
-      "members": "أعضاء",
-      "proposals": "مقترحات"
+      "namlya": "نملية",
+      "khalli": "خلّي خالص",
+      "request-board": "ألقيش عندك"
     },
     "categories": {
+      "human_service": "خدمة بشرية",
+      "material_resource": "مورد مادي",
+      "activity": "نشاط",
       "production": "إنتاج",
       "design": "تصميم",
       "equipment": "معدات",

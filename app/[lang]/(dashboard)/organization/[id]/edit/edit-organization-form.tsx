@@ -5,6 +5,7 @@ import { Form } from '@/components/Form'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { DatePicker } from '@/components/ui/date-picker'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from '@/components/ui/toast'
@@ -292,13 +293,17 @@ export function EditOrganizationForm({ organization }: Props) {
         </div>
 
         <Form.Control name="foundationDate" label={t('foundationDate')}>
-          {(field) => (
-            <Input
+          {(field, fieldState) => (
+            <DatePicker
               id="edit-foundation-date"
-              type="date"
+              placeholder={t('foundationDatePlaceholder')}
+              captionLayout="dropdown"
+              startMonth={new Date(1900, 0)}
+              endMonth={new Date()}
               value={field.value}
               onChange={field.onChange}
               onBlur={field.onBlur}
+              aria-invalid={fieldState.invalid}
             />
           )}
         </Form.Control>

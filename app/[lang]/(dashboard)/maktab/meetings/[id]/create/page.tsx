@@ -2,7 +2,9 @@
 
 import { RoleRouteGuard } from '@/components/RoleRouteGuard'
 import { Button } from '@/components/ui/button'
+import { DatePicker } from '@/components/ui/date-picker'
 import { Input } from '@/components/ui/input'
+import { TimePicker } from '@/components/ui/time-picker'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from '@/components/ui/toast'
 import { useUser } from '@/contexts/UserContext'
@@ -31,6 +33,7 @@ export default function CreateNetworkMeetingPage({
   const { user } = useUser()
   const [title, setTitle] = useState('')
   const [date, setDate] = useState('')
+  const [time, setTime] = useState('')
   const [place, setPlace] = useState('')
   const [agenda, setAgenda] = useState('')
   const [capacity, setCapacity] = useState('')
@@ -40,7 +43,7 @@ export default function CreateNetworkMeetingPage({
 
   const publish = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (!title.trim() || !date.trim() || !place.trim() || !agenda.trim()) {
+    if (!title.trim() || !date || !time || !place.trim() || !agenda.trim()) {
       toast.add({ title: t('invalidTitle'), type: 'error' })
       return
     }
@@ -97,17 +100,27 @@ export default function CreateNetworkMeetingPage({
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4.5 max-[620px]:grid-cols-1">
+            <div className="grid grid-cols-3 gap-4.5 max-[620px]:grid-cols-1">
               <div className={fieldClass}>
                 <label className={labelClass} htmlFor="date">
                   {t('dateLabel')}
                 </label>
-                <Input
+                <DatePicker
                   id="date"
-                  type="text"
                   value={date}
-                  onChange={(event) => setDate(event.target.value)}
+                  onChange={setDate}
                   placeholder={t('datePlaceholder')}
+                />
+              </div>
+              <div className={fieldClass}>
+                <label className={labelClass} htmlFor="time">
+                  {t('timeLabel')}
+                </label>
+                <TimePicker
+                  id="time"
+                  value={time}
+                  onChange={setTime}
+                  placeholder={t('timePlaceholder')}
                 />
               </div>
               <div className={fieldClass}>

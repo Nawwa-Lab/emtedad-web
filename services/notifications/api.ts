@@ -2,8 +2,9 @@ import { request } from '@/services/http'
 import type { Announcement, AnnouncementInput, NotificationPage } from './types'
 
 export const notificationApi = {
-  list: () => request<NotificationPage>('/api/v1/notifications'),
-  unreadCount: () => request<{ count: number }>('/api/v1/notifications/unread-count'),
+  list: (query?: { limit?: number; cursor?: string | null }) =>
+    request<NotificationPage>('/api/v1/notifications', { query }),
+  unreadCount: () => request<{ data: { count: number } }>('/api/v1/notifications/unread-count'),
   markRead: (id: string) =>
     request<{ notificationId: string; read: true }>(
       `/api/v1/notifications/${encodeURIComponent(id)}/read`,
@@ -18,5 +19,9 @@ export const notificationApi = {
     request<Announcement>(`/api/v1/announcements/${encodeURIComponent(id)}`, {
       method: 'PUT',
       body: input,
+    }),
+  publishAnnouncement: (id: string) =>
+    request<Announcement>(`/api/v1/announcements/${encodeURIComponent(id)}/publish`, {
+      method: 'POST',
     }),
 }

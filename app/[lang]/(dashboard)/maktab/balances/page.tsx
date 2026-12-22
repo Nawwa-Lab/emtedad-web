@@ -31,7 +31,7 @@ export default async function BalancesPage() {
       shahamham={{
         balance: Number(bal?.spendableAmount ?? 0),
         monthDelta: Number(bal?.monthlyEarnings ?? 0),
-        decay: Number(bal?.upcomingDecay ?? 0),
+        decay: Number(bal?.upcomingDecay?.projectedDecay ?? 0),
       }}
       credit={{
         limit: Number(bal?.creditLimit ?? 0),

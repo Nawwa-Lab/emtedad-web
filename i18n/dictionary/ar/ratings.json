@@ -1,24 +1,17 @@
 {
   "exchangeRating": {
+    "loading": "بنحمّل التقييم…",
+    "submitError": "ما قدرناش نبعت التقييم. جرّب تاني.",
     "back": "رجوع",
     "titles": {
       "provider": "تقييم المقدّم",
       "recipient": "تقييم المتلقّي"
     },
-    "sessions": "{count} جلسات",
     "closedOn": "اتقفلت {date}",
-    "exchanges": {
-      "documentaryWorkshop": "ورشة تصوير وثائقي"
-    },
     "rateLabels": {
       "provider": "بتقيّم مقدّم الخدمة",
       "recipient": "بتقيّم متلقّي الخدمة"
     },
-    "counterparties": {
-      "workshopStudio": "استوديو الورشة",
-      "mishkatCulture": "مشكاة للثقافة"
-    },
-    "summary": "{value} {currency} · {hours} ساعة × {rate} · اتسلّمت على {milestones} مراحل",
     "overallTitle": "تقييمك العام",
     "overallSubtitle": "ختم واحد بيلخّص التجربة. ده كل المطلوب — والباقي اختياري بالكامل.",
     "sealDescriptions": {
@@ -29,10 +22,10 @@
     "breakdownTitle": "التفصيص",
     "breakdownSubtitle": "لو فتحته، لازم تجاوب على الكل — تقييم نص ونص بيدّي صورة مغلوطة. تقدر تقفله في أي وقت وترجع للتقييم العام بس.",
     "criteria": {
-      "deliverables": "التسليمات كما اتفقنا",
+      "deliverables_completed": "التسليمات كما اتفقنا",
       "quality": "جودة التسليمات وتلبية الحاجة",
-      "ethics": "التعامل والأخلاق المهنية",
-      "punctuality": "الالتزام بالمواعيد",
+      "attitude": "التعامل والأخلاق المهنية",
+      "timeliness": "الالتزام بالمواعيد",
       "communication": "التواصل ومشاركة المعلومات"
     },
     "toggleTitle": "تحب تفصّص؟",
@@ -55,6 +48,17 @@
     "notNow": "دلوقتي لأ",
     "hintSelectOverall": "اختار ختم التقييم العام الأول.",
     "hintCompleteBreakdown": "كمّل التفصيص أو اقفله.",
-    "submitted": "تم إرسال التقييم"
+    "hintReviewShort": "الرأي المكتوب لازم يكون ١٠ حروف على الأقل أو سيبه فاضي.",
+    "hintReviewLong": "الرأي المكتوب مايزيدش عن ٢٠٠٠ حرف.",
+    "submitted": "تم إرسال التقييم",
+    "alreadyRated": {
+      "title": "قيّمت التبادل ده خلاص",
+      "body": "التقييم بيتبعت مرة واحدة ومينفعش يتعدّل. شكرًا إنك قيّمت."
+    },
+    "unavailable": {
+      "title": "التقييم مش متاح دلوقتي",
+      "body": "التقييم بيفتح بعد ما التبادل يتقفل والشهمهم تتحوّل، ومدير الطرف بس اللي بيقيّم."
+    },
+    "backToExchange": "ارجع للتبادل"
   }
 }

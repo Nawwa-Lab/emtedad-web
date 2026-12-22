@@ -107,7 +107,7 @@ function TeamContent() {
         counts={{
           members: members.length,
           admins: adminCount,
-          assignments: 0,
+          tasks: 0,
           drafts: 0,
         }}
       />
@@ -201,7 +201,7 @@ function TeamContent() {
                     {t('actions.profile')}
                   </Link>
                   <Link
-                    href="/maktab/team/assignments"
+                    href="/maktab/team/tasks"
                     className={buttonVariants({
                       variant: 'outline',
                       effect: 'flat',
@@ -230,7 +230,7 @@ function TeamContent() {
                       className="mt-3 flex w-full flex-wrap gap-2.5 border-t-[2.5px] border-dashed border-ink/25 pt-3.5"
                     >
                       <Link
-                        href="/maktab/team/assignments"
+                        href="/maktab/team/tasks"
                         className={buttonVariants({
                           variant: 'outline',
                           effect: 'flat',

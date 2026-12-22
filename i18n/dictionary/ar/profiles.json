@@ -55,6 +55,10 @@
     "next": "التالي",
     "request": "اطلب",
     "haveIt": "عندي",
+    "actionEdit": "عدّل",
+    "actionDelete": "احذف",
+    "deleteConfirm": "تحذف العرض ده؟",
+    "deleteError": "تعذّر حذف العرض",
     "vat": "+ ١٤٪ ض.ق.م",
     "details": {
       "expand": "افتح التفاصيل الكاملة",
@@ -148,6 +152,7 @@
     "city": "المدينة",
     "cityPlaceholder": "مثال: عمّان",
     "foundationDate": "تاريخ التأسيس",
+    "foundationDatePlaceholder": "اختر تاريخاً",
     "websiteUrl": "الموقع الإلكتروني",
     "websitePlaceholder": "https://example.org",
     "socialLinks": "روابط التواصل",

@@ -127,7 +127,7 @@ function AdminsContent() {
         counts={{
           members: allMembers.length,
           admins: admins.length,
-          assignments: 0,
+          tasks: 0,
           drafts: 0,
         }}
       />

@@ -9,6 +9,8 @@ import { formatNumber } from '@/lib/utils'
 import type { AskCard, AskStatus, AskType } from '@/services/namlya'
 import { DataCard } from '@/components/DataCard'
 import { Card } from '@/components/ui/card'
+import { useRouter } from '@/i18n/navigation'
+import { exchangesApi } from '@/services/exchanges/api'
 
 const chipBase = 'rounded-full px-5 h-10 text-[15px] font-body font-bold'
 const chipSelected = '!bg-ink !text-white hover:!bg-ink'
@@ -17,6 +19,7 @@ const chipClass = (selected: boolean) => (selected ? `${chipBase} ${chipSelected
 export function MyAsksView({ asks }: { asks: AskCard[] }) {
   const t = useTranslations('namliyaMyAsks')
   const tBrowse = useTranslations('namliyaBrowse')
+  const router = useRouter()
   const [type, setType] = useState<AskType>('h')
   const [status, setStatus] = useState<AskStatus>('ask')
 
@@ -54,6 +57,39 @@ export function MyAsksView({ asks }: { asks: AskCard[] }) {
       viewRating: t('viewRating'),
     }
     return map[key] || key
+  }
+
+  const handleAction = async (key: string, id: string) => {
+    const ask = asks.find((a) => a.id === id)
+    if (!ask) return
+
+    if (key === 'openChat' && ask.exchangeId) {
+      router.push(`/exchange/${ask.exchangeId}/conversation`)
+      return
+    }
+    if (key === 'withdraw') {
+      if (!ask.exchangeId) return
+      if (!window.confirm(t('withdrawConfirm') || 'Withdraw this request?')) return
+      await exchangesApi.cancel(ask.exchangeId)
+      router.refresh()
+      return
+    }
+    if (key === 'viewAgreement' && ask.exchangeId) {
+      router.push(`/exchange/${ask.exchangeId}/agreement`)
+      return
+    }
+    if (key === 'rateExperience' && ask.exchangeId) {
+      router.push(`/exchange/${ask.exchangeId}/rating`)
+      return
+    }
+    if (key === 'complain' && ask.exchangeId) {
+      router.push(`/fahs-mahs/${ask.exchangeId}`)
+      return
+    }
+    // markReceived, changeFollower → exchange conversation
+    if (ask.exchangeId) {
+      router.push(`/exchange/${ask.exchangeId}/conversation`)
+    }
   }
 
   return (
@@ -145,6 +181,7 @@ export function MyAsksView({ asks }: { asks: AskCard[] }) {
                 label: actionLabel(a.key),
                 variant: a.variant,
               }))}
+              onAction={handleAction}
               details={ask.details}
               typeLabel={typeLabel(ask.type)}
               statusLabel={statusLabel(ask.status)}

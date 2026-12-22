@@ -1,5 +1,8 @@
 {
   "agreements": {
+    "loading": "بنحمّل الاتفاق…",
+    "empty": "مفيش اتفاق لسه",
+    "noTerms": "مفيش بنود متسجّلة",
     "backToConversation": "رجوع للمحادثة",
     "title": "الاتفاق الرسمي",
     "tags": {
@@ -97,7 +100,8 @@
         "reject": "ارفض",
         "acceptAll": "اقبل التعديلين",
         "rejectAll": "ارفض الكل",
-        "viewAgreement": "شوف الاتفاق النافذ"
+        "viewAgreement": "شوف الاتفاق النافذ",
+        "submit": "ابعت الردود"
       },
       "empty": {
         "title": "مفيش تعديلات معلّقة",

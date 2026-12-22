@@ -16,13 +16,16 @@ export default async function NotificationsPage() {
       <header className="mb-2 flex flex-wrap items-end gap-5">
         <h1 className="font-display text-[clamp(44px,5.4vw,70px)]/[1]">{t('title')}</h1>
         <p className="pb-2.5 font-body text-[17px] font-medium text-soft">
-          {t('description', { name: '', count: formatNumber(res.unreadCount ?? 0, { locale }) })}
+          {t('description', {
+            name: '',
+            count: formatNumber(res.data?.unreadCount ?? 0, { locale }),
+          })}
         </p>
       </header>
 
       <MaktabOfficeNav active="notifications" className="mt-5 mb-[22px]" />
 
-      <NotificationsList initialItems={res.items ?? []} />
+      <NotificationsList initialItems={res.data?.items ?? []} />
     </div>
   )
 }

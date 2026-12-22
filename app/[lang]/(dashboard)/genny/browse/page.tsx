@@ -5,5 +5,5 @@ import { toWishCardData } from '@/services/wishes/types'
 export default async function GennyBrowsePage() {
   const wishes = await wishServerApi.list('network')
 
-  return <WishBoard family="genny" wishes={wishes.items.map(toWishCardData)} />
+  return <WishBoard family="genny" wishes={wishes.map(toWishCardData)} />
 }

@@ -34,7 +34,7 @@ export default async function MaterialResourcesPage({
       />
       <section className="mt-8">
         {listings.length ? (
-          <OrganizationListings listings={listings} variant="material" />
+          <OrganizationListings listings={listings} variant="material" hideActionsForEntity={id} />
         ) : (
           <EmptyState
             icon={BuildingIcon}

@@ -97,6 +97,19 @@ export default function NamliyaMyOffersView({
       router.refresh()
       return
     }
+    if (offer.exchangeId) {
+      const base = `/exchange/${offer.exchangeId}`
+      if (key === 'viewAgreement') {
+        router.push(`${base}/agreement`)
+        return
+      }
+      if (key === 'rateExperience') {
+        router.push(`${base}/rating`)
+        return
+      }
+      // accept, reject, openChat, markDone → exchange conversation
+      router.push(`${base}/conversation`)
+    }
   }
 
   return (

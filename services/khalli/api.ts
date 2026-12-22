@@ -1,4 +1,5 @@
 import { request } from '@/services/http'
+import type { KhalliOfferDetail } from './types'
 
 const ENDPOINT_PREFIX = '/api/v1/khalli'
 
@@ -27,6 +28,8 @@ export type CreateKhalliOfferInput = {
 export type UpdateKhalliOfferInput = Partial<CreateKhalliOfferInput>
 
 export const khalliApi = {
+  offerDetail: (id: string) =>
+    request<{ data: KhalliOfferDetail }>(`${ENDPOINT_PREFIX}/offers/${encodeURIComponent(id)}`),
   createOffer: (data: CreateKhalliOfferInput) =>
     request<unknown>(`${ENDPOINT_PREFIX}/offers`, { method: 'POST', body: data }),
   updateOffer: (id: string, data: UpdateKhalliOfferInput) =>
@@ -49,4 +52,9 @@ export const khalliApi = {
       `${ENDPOINT_PREFIX}/activities/${activityId}/participants/${registrationId}/absence`,
       { method: 'POST' },
     ),
+  uploadOfferImages: (id: string, formData: FormData) =>
+    request<unknown>(`/api/v1/marketplace/offers/${encodeURIComponent(id)}/images`, {
+      method: 'POST',
+      body: formData,
+    }),
 }

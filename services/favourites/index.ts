@@ -3,6 +3,7 @@ export type {
   Favourite,
   FavouritesPage,
   FavouriteListing,
+  FavouriteBoardListing,
   FavouriteSavedBy,
   CreateFavouriteResponse,
 } from './types'

@@ -62,7 +62,10 @@ function Button({
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, shape, effect: resolvedEffect, className }))}
+      className={cn(
+        buttonVariants({ variant, size, shape, effect: resolvedEffect, className }),
+        disabled && 'pointer-events-none cursor-not-allowed',
+      )}
       disabled={loading || disabled}
       aria-busy={loading || undefined}
       {...props}

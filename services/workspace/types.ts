@@ -1,4 +1,7 @@
+import type { ExchangeStatus } from '@/services/exchanges/types'
 import type { Badge } from '@/services/members/types'
+
+export type { ExchangeStatus }
 
 export type SectionStatus = 'ok' | 'unavailable' | 'degraded'
 
@@ -54,18 +57,25 @@ export type TeamResponse = ScreenResponse<TeamData>
 
 /* ---------- Office ---------- */
 
+export type MonthlyAllowance = {
+  month: string
+  used: number
+  remaining: number
+}
+
 export type BalanceSummary = {
-  creditLimit?: unknown
-  availableCredit?: unknown
-  frozen?: unknown
-  postedBalance?: unknown
-  reservedAmount?: unknown
-  spendableAmount?: unknown
-  monthlyAllowance?: unknown
-  lifetimeEarnings?: unknown
-  monthlyEarnings?: unknown
-  deliveredHours?: unknown
-  upcomingDecay?: unknown
+  creditLimit: number
+  availableCredit: number
+  frozen: boolean
+  postedBalance: number
+  reservedAmount: number
+  spendableAmount: number
+  /** Current month first, then the months that can be spent in advance; null for organizations. */
+  monthlyAllowance: MonthlyAllowance[] | null
+  lifetimeEarnings: number
+  monthlyEarnings: number
+  deliveredHours: number
+  upcomingDecay: { eligible: number; projectedDecay: number; firstEligibleAt: string | null } | null
 }
 
 export type OfficeSummary = {
@@ -199,3 +209,214 @@ export type SupportTicket = {
   message: string
   createdAt: string
 }
+
+/* ---------- Management: Queues ---------- */
+
+export type QueueResponse = ScreenResponse<{ items: SupportTicket[]; page: PageCursor }>
+
+/* ---------- Workspace Views ---------- */
+
+export type DisplaySummary = {
+  id: string | null
+  type: 'organization' | 'user'
+  name: string | null
+  imageUrl: string | null
+  headline: string | null
+  city: string | null
+}
+
+export type ConversationCardView = {
+  conversationId: string | null
+  exchangeId: string | null
+  status: ExchangeStatus | null
+  market: string | null
+  counterparty: DisplaySummary | null
+  lastMessageAt: string | null
+  unreadCount: number | null
+  archivedAt: string | null
+  exchangeTitle: string | null
+  shahamhamValue: number | null
+  lastMessageContent: string | null
+}
+
+export type ConversationListViewResponse = ScreenResponse<{
+  items: ConversationCardView[]
+  page: PageCursor
+}>
+
+export type MessageView = {
+  messageId: string | null
+  senderId: string | null
+  senderName: string | null
+  sender: DisplaySummary | null
+  content: string | null
+  sentAt: string | null
+  sequence: string
+  kind: string | null
+  attachmentId: string | null
+  fileUrl: string | null
+  fileName: string | null
+  fileSize: number | null
+}
+
+export type ConversationDetailView = {
+  conversationId: string
+  exchangeId: string | null
+  status: ExchangeStatus | null
+  market: string | null
+  counterparty: DisplaySummary | null
+  archivedAt: string | null
+  readSequence: string | null
+}
+
+export type ConversationDetailViewResponse = ScreenResponse<ConversationDetailView>
+
+export type ConversationMessagesViewResponse = ScreenResponse<{
+  items: MessageView[]
+  page: PageCursor
+}>
+
+export type FileAttachmentView = {
+  fileId: string
+  fileName: string
+  mimeType: string | null
+  size: number | null
+  uploadedAt: string
+}
+
+export type AgreementTermsView = {
+  deliverables?: string
+  quantity?: string
+  hours?: number
+  duration?: string
+  startDate?: string
+  endDate?: string
+  hourlyRate?: number
+  shahamhamValue?: number
+  conditions?: string
+  rentalShahamhamValue?: number
+  supervision?: { hours: number; hourlyRate: number; shahamhamValue: number } | null
+  cashDepositEgp?: number
+  returnDueAt?: string
+  hasExternalVat14Percent?: boolean
+}
+
+export type AgreementView = {
+  agreementId: string | null
+  exchangeId: string | null
+  version: number | null
+  reason: string | null
+  terms: AgreementTermsView
+  status: string | null
+  providerConfirmed: boolean
+  recipientConfirmed: boolean
+  provider: DisplaySummary | null
+  recipient: DisplaySummary | null
+  current: string | null
+  versions: unknown | null
+  amendments: unknown | null
+}
+
+export type AgreementViewResponse = ScreenResponse<AgreementView>
+
+export type OperationView = {
+  exchangeId: string | null
+  status: ExchangeStatus | null
+  market: string | null
+  createdAt: string | null
+  worker: DisplaySummary | null
+  allocatedHours: number | null
+  agreementHours: number | null
+  recipient: DisplaySummary | null
+  offerId: string | null
+  listing: { offerId: string; title: string } | null
+  completedAt: string | null
+  releasedAt: string | null
+}
+
+export type OperationsViewResponse = ScreenResponse<{
+  items: OperationView[]
+  page: PageCursor
+}>
+
+export type PersonalAskStatus = ExchangeStatus
+
+export type PersonalAskView = {
+  exchangeId: string
+  offerId: string
+  status: ExchangeStatus
+  market: string | null
+  notes: string | null
+  createdAt: string
+  provider: DisplaySummary | null
+  listing: { offerId: string; title: string } | null
+}
+
+export type PersonalAsksViewResponse = ScreenResponse<{
+  items: PersonalAskView[]
+  page: PageCursor
+}>
+
+export type DraftStatus = 'draft' | 'pending' | 'approved' | 'rejected'
+
+export type DraftAction = 'edit' | 'submit' | 'delete' | 'approve' | 'reject' | 'unpublish'
+
+export type DraftView = {
+  draftId: string
+  revision: number
+  actions: DraftAction[]
+  title: string
+  category: string
+  market: string | null
+  status: DraftStatus
+  publishedOfferId: string | null
+  rejectionReason: string | null
+  createdAt: string
+}
+
+export type MyDraftsViewResponse = ScreenResponse<{
+  items: DraftView[]
+  page: PageCursor
+}>
+
+export type AssignmentView = {
+  exchangeId: string | null
+  status: string | null
+  market: string | null
+  createdAt: string | null
+  worker: DisplaySummary | null
+  allocatedHours: number | null
+  agreementHours: number | null
+  recipient: DisplaySummary | null
+  offerId: string | null
+  listing: { title: string } | null
+  completedAt: string | null
+  releasedAt: string | null
+}
+
+export type AssignmentsViewResponse = ScreenResponse<{
+  items: AssignmentView[]
+  page: PageCursor
+}>
+
+export type DashboardSection = {
+  section: string
+  data: unknown
+}
+
+export type DashboardSectionResponse = ScreenResponse<DashboardSection>
+
+export type DashboardNetworkResponse = ScreenResponse<{
+  totalOrganizations: number
+  totalMembers: number
+  totalExchanges: number
+}>
+
+export type ShahamhamBalanceView = {
+  postedBalance: number | null
+  monthlyEarnings: number | null
+  lifetimeEarnings: number | null
+  deliveredHours: number | null
+}
+
+export type ShahamhamBalanceResponse = ScreenResponse<ShahamhamBalanceView>

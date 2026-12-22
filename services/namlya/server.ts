@@ -12,6 +12,7 @@ import type {
   NamlyaOffer,
   NamlyaOfferDetail,
   NamlyaPage,
+  ProfilePreviewsResponse,
 } from './types'
 
 const ENDPOINT_PREFIX = '/api/v1/namlya'
@@ -29,4 +30,8 @@ export const namlyaServerApi = {
     serverRequest<NamlyaDraftDetailResponse>(`${ENDPOINT_PREFIX}/drafts/${encodeURIComponent(id)}`),
   myAsks: (query?: NamlyaAskQuery) =>
     serverRequest<NamlyaPage<NamlyaAsk>>(`${ENDPOINT_PREFIX}/my-asks`, { query }),
+  profilePreviews: (providerId: string, workerId?: string) =>
+    serverRequest<ProfilePreviewsResponse>(
+      `${ENDPOINT_PREFIX}/profile-previews/${encodeURIComponent(providerId)}${workerId ? `?workerId=${encodeURIComponent(workerId)}` : ''}`,
+    ),
 }

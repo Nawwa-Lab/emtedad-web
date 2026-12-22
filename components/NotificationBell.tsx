@@ -1,5 +1,6 @@
 'use client'
 import { Link } from '@/i18n/navigation'
+import { officeHref } from '@/lib/utils/context'
 import { formatNumber } from '@/lib/utils/index'
 import { cn } from 'cn'
 import { BellIcon } from 'lucide-react'
@@ -10,12 +11,12 @@ import { useUser } from '@/contexts/UserContext'
 export function NotificationBell({ notificationsCount }: { notificationsCount?: number }) {
   const tSidebar = useTranslations('sidebar')
   const locale = useLocale()
-  const { unreadNotificationsCount } = useUser()
+  const { user, unreadNotificationsCount } = useUser()
   const count = notificationsCount ?? unreadNotificationsCount
 
   return (
     <Link
-      href="/maktab/notifications"
+      href={officeHref('/maktab/notifications', user)}
       aria-label={tSidebar('notifications')}
       className={cn(count > 0 && 'origin-top animate-ring')}
     >

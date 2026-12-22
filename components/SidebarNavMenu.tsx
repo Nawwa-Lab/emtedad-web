@@ -33,8 +33,8 @@ const navLinks: NavLink[] = [
     href: '/maktab',
     label: 'maktab',
     icon: MaktabIcon,
-    roles: ['org_admin', 'team_worker', 'emtedad_admin'],
-    contexts: ['org'],
+    roles: ['org_admin', 'team_worker', 'emtedad_admin', 'community_member'],
+    contexts: ['org', 'community'],
   },
   {
     href: '/management',

@@ -3,6 +3,7 @@
 import { useUser } from '@/contexts/UserContext'
 import { useRouter } from '@/i18n/navigation'
 import { useEffect } from 'react'
+import { CommunityOffice } from './community-office'
 import { WorkerOffice } from './worker-office'
 
 export default function MaktabGateway() {
@@ -15,15 +16,10 @@ export default function MaktabGateway() {
       router.replace('/login')
       return
     }
-    if (user.role === 'org_admin') {
+    if (user.role === 'org_admin' && user.activeContext === 'org') {
       router.replace('/maktab/balances')
     } else if (user.role === 'emtedad_admin') {
-      router.replace('/maktab/teams')
-    } else if (
-      user.role === 'community_member' ||
-      (user.role === 'team_worker' && user.activeContext === 'community')
-    ) {
-      router.replace('/maktab/public')
+      router.replace('/maktab/network')
     }
   }, [user, isLoading, router])
 
@@ -31,5 +27,7 @@ export default function MaktabGateway() {
   if (user.role === 'team_worker' && user.activeContext !== 'community') {
     return <WorkerOffice />
   }
+  const isCommunity = user.role === 'community_member' || user.activeContext === 'community'
+  if (isCommunity) return <CommunityOffice />
   return null
 }

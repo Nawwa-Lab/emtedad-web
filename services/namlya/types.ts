@@ -1,4 +1,5 @@
 import type { ServiceDetail } from '@/components/CardDetail'
+import type { ExchangeStatus } from '@/services/exchanges/types'
 import { formatNumber } from '@/lib/utils'
 import type { ReactNode } from 'react'
 
@@ -41,6 +42,34 @@ export type NamlyaRating = {
 
 export type NamlyaImage = { imageId: string; url: string; position: number }
 export type NamlyaTag = { tagId: string; name: string }
+
+export type ProfilePreviewOffer = {
+  offerId: string
+  title: string
+  description: string | null
+  kind: NamlyaOfferKind
+  market: string
+  providerId: string
+  assignedWorkerId: string | null
+  publishedAt: string
+  shahamhamValue: number | null
+  duration: number | null
+  durationMode: string | null
+  durationUnit: string | null
+  images: NamlyaImage[]
+  tags: NamlyaTag[]
+}
+
+export type ProfilePreviewGroup = {
+  items: ProfilePreviewOffer[]
+  total: number
+}
+
+export type ProfilePreviewsResponse = {
+  memberOffers: ProfilePreviewGroup | null
+  humanServices: ProfilePreviewGroup
+  materialResources: ProfilePreviewGroup | null
+}
 
 export type NamlyaActivity = {
   offerId: string
@@ -105,7 +134,10 @@ export type NamlyaBrowsePage = NamlyaPage<NamlyaOffer> & {
   }
 }
 
-export type NamlyaOfferDetail = { data: NamlyaOffer; unavailable?: Record<string, string> }
+export type NamlyaOfferDetail = {
+  data: NamlyaOffer & { canEdit: boolean }
+  unavailable?: Record<string, string>
+}
 
 export type NamlyaDraftDetailResponse = {
   draftId: string
@@ -133,6 +165,7 @@ export type NamlyaDraftDetailResponse = {
   publishedOfferId: string | null
   createdAt: string
   updatedAt: string
+  canEdit: boolean
 }
 
 export type NamlyaListQuery = {
@@ -147,39 +180,32 @@ export type NamlyaDraftQuery = { limit?: number; cursor?: string; status?: Namly
 
 // My asks (requests I sent)
 
-export type NamlyaRequestStatus = 'pending' | 'accepted' | 'declined' | 'cancelled'
-export type NamlyaExchangeStatus = string
+export type NamlyaRequestStatus = ExchangeStatus
 
 export type NamlyaAskListing = {
   title: string
   kind: NamlyaOfferKind
   shahamhamValue: number | null
-} | null
-
-export type NamlyaAskExchange = {
-  exchangeId: string
-  status: NamlyaExchangeStatus
-  assignedWorkerId: string | null
-  completedAt: string | null
-  releasedAt: string | null
+  pricingMode?: string | null
 } | null
 
 export type NamlyaAsk = {
-  requestId: string
-  offerId: string
-  status: NamlyaRequestStatus
+  exchangeId: string
+  offerId: string | null
+  status: ExchangeStatus
+  pricingMode?: string | null
+  shahamhamValue?: number | null
   createdAt: string
   provider: NamlyaDisplay
   requester: NamlyaDisplay
   rating: NamlyaRating
   listing: NamlyaAskListing
-  exchange: NamlyaAskExchange
 }
 
 export type NamlyaAskQuery = {
   limit?: number
   cursor?: string
-  status?: NamlyaRequestStatus
+  status?: ExchangeStatus
 }
 
 export type NamlyaAskPage = NamlyaPage<NamlyaAsk>
@@ -336,6 +362,7 @@ export interface OfferInfo {
 
 export interface Offer {
   id: string
+  exchangeId: string | null
   type: OfferType
   status: OfferStatus
   categoryKey: string
@@ -531,6 +558,7 @@ export function toMyOffer(
 
   return {
     id: offer.offerId,
+    exchangeId: offer.activity?.assignments[0]?.exchangeId ?? null,
     type,
     status: bucket,
     categoryKey: offer.tags[0]?.name ?? '',
@@ -641,6 +669,8 @@ export interface AskInfo {
 
 export interface AskCard {
   id: string
+  offerId: string
+  exchangeId: string | null
   type: AskType
   status: AskStatus
   category: string
@@ -659,8 +689,9 @@ export interface AskCard {
 }
 
 function askBucket(ask: NamlyaAsk): AskStatus {
-  if (ask.exchange?.completedAt || ask.exchange?.releasedAt) return 'done'
-  if (ask.exchange && ask.status === 'accepted') return 'doing'
+  if (ask.status === 'cancelled') return 'ask'
+  if (ask.status === 'completed' || ask.status === 'released') return 'done'
+  if (ask.status === 'in_progress' || ask.status === 'disputed') return 'doing'
   return 'ask'
 }
 
@@ -737,7 +768,9 @@ export function toAskCard(ask: NamlyaAsk, locale = 'ar'): AskCard {
           : 'Done'
 
   return {
-    id: ask.requestId,
+    id: ask.exchangeId,
+    offerId: ask.offerId ?? '',
+    exchangeId: ask.exchangeId,
     type,
     status: bucket,
     category: ask.listing?.title ?? (ar ? 'نَملية' : 'Namlya'),

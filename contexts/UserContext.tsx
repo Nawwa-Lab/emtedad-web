@@ -17,6 +17,7 @@ interface UserContextValue {
   user: User | null
   isLoading: boolean
   unreadNotificationsCount: number
+  sessionWsUrl: string
 }
 
 const UserContext = createContext<UserContextValue | null>(null)
@@ -58,9 +59,10 @@ export function UserProvider({
     () => ({
       user,
       isLoading,
-      unreadNotificationsCount: user ? (unreadNotifications?.count ?? 0) : 0,
+      unreadNotificationsCount: user ? (unreadNotifications?.data.count ?? 0) : 0,
+      sessionWsUrl,
     }),
-    [isLoading, unreadNotifications?.count, user],
+    [isLoading, unreadNotifications?.data.count, user, sessionWsUrl],
   )
 
   if (isLoading) {

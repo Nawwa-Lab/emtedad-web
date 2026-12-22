@@ -1,11 +1,11 @@
 'use client'
+import { CardDetails, type ServiceDetail } from '@/components/CardDetail'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogTrigger } from '@/components/ui/dialog'
-import { CardDetails, type ServiceDetail } from '@/components/CardDetail'
 import { MoveDiagonal2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { Card } from './ui/card'
 import { Avatar } from './ui/avatar'
+import { Card } from './ui/card'
 
 const memberInfoKeys = new Set([
   'responsibleMember',
@@ -268,6 +268,7 @@ export function DataCard({
             size="sm"
             effect={action.variant === 'primary' ? '3d' : 'flat'}
             onClick={() => onAction?.(action.key, id)}
+            disabled={action.key === 'complain'}
           >
             {action.label}
           </Button>

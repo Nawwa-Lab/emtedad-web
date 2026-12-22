@@ -69,6 +69,13 @@ export async function requestFromUrl<T>(url: string, options: RequestOptions = {
 
   const response = await fetch(url, { ...init, body: createBody(body, headers), headers })
 
-  if (!response.ok) throw await createApiError(response)
+  if (!response.ok) {
+    if (response.status === 401 && typeof window !== 'undefined') {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.href = `/${document.documentElement.lang || 'ar'}/login`
+      throw await createApiError(response)
+    }
+    throw await createApiError(response)
+  }
   return (await parseBody(response)) as T
 }

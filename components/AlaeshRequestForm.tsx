@@ -9,6 +9,7 @@ import {
 import { AlaeshHeader } from '@/components/AlaeshHeader'
 import { Form } from '@/components/Form'
 import { Button } from '@/components/ui/button'
+import { DatePicker } from '@/components/ui/date-picker'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from '@/components/ui/toast'
@@ -222,21 +223,25 @@ function AlaeshRequestFields() {
             <div className="grid gap-3.5 min-[621px]:grid-cols-2">
               <Form.Control name="timeframeFrom" label={t('details.from')} labelFor="time-from">
                 {(field, fieldState) => (
-                  <Input
+                  <DatePicker
                     id="time-from"
-                    placeholder={t('details.fromPlaceholder')}
+                    placeholder={global('pickDate')}
                     aria-invalid={fieldState.invalid}
-                    {...field}
+                    value={(field.value as string) ?? ''}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
                   />
                 )}
               </Form.Control>
               <Form.Control name="timeframeTo" label={t('details.to')} labelFor="time-to">
                 {(field, fieldState) => (
-                  <Input
+                  <DatePicker
                     id="time-to"
-                    placeholder={t('details.toPlaceholder')}
+                    placeholder={global('pickDate')}
                     aria-invalid={fieldState.invalid}
-                    {...field}
+                    value={(field.value as string) ?? ''}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
                   />
                 )}
               </Form.Control>

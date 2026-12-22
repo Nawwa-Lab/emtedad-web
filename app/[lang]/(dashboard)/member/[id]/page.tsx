@@ -2,6 +2,7 @@ import type { OrganizationListing } from '@/app/[lang]/(dashboard)/organization/
 import { MemberSatisfactionDialog } from '@/components/MemberSatisfactionDialog'
 import { OrganizationOfferCarousel } from '@/components/OrganizationOfferCarousel'
 import { StatusBadge } from '@/components/StatusBadge'
+import { UnauthorizedDialog } from '@/components/UnauthorizedDialog'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Card, CardDescription } from '@/components/ui/card'
 import { EmptyState } from '@/components/ui/empty-state'
@@ -9,20 +10,38 @@ import { Link } from '@/i18n/navigation'
 import HandIcon from '@/icons/hand.svg'
 import MessageIcon from '@/icons/message.svg'
 import { formatNumber } from '@/lib/utils/formatter'
+import { ApiError } from '@/services/http'
 import { memberApi } from '@/services/members'
-import type { Offer } from '@/services/members/types'
+import { namlyaServerApi } from '@/services/namlya/server'
+import type { Badge } from '@/services/members/types'
+import type { ProfilePreviewOffer } from '@/services/namlya/types'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { EditProfileLink, MemberHandle } from './edit-profile-link'
 
-/** Convert an API Offer to the OrganizationListing shape consumed by OrganizationOfferCarousel. */
-function offerToListing(offer: Offer): OrganizationListing {
+const MARKET_MAP: Record<string, OrganizationListing['market']> = {
+  namlya: 'namliya',
+  khalli_khales: 'khalli',
+}
+
+type OrgMeta = { owner: string; ownerAvatarUrl?: string; badge?: Badge | null }
+
+function previewToListing(
+  offer: Pick<
+    ProfilePreviewOffer,
+    'offerId' | 'providerId' | 'title' | 'description' | 'market' | 'shahamhamValue' | 'tags'
+  > & { kind: string },
+  meta: OrgMeta | null,
+): OrganizationListing {
   return {
+    id: offer.offerId,
+    providerId: offer.providerId,
     title: offer.title,
     category: offer.tags[0]?.name ?? '',
-    description: offer.description,
-    owner: offer.organization?.name ?? '',
-    ownerAvatarUrl: offer.organization?.logoUrl ?? undefined,
-    market: offer.market === 'namlya' ? 'namliya' : (offer.market as OrganizationListing['market']),
+    description: offer.description ?? '',
+    owner: meta?.owner ?? '',
+    ownerAvatarUrl: meta?.ownerAvatarUrl,
+    badge: meta?.badge,
+    market: MARKET_MAP[offer.market] ?? 'namliya',
     price: offer.shahamhamValue,
     kind: offer.kind === 'human_service' ? 'service' : 'resource',
   }
@@ -33,14 +52,42 @@ export default async function MemberProfilePage({ params }: PageProps<'/[lang]/m
   const locale = await getLocale()
   const t = await getTranslations('memberProfile')
 
-  const response = await memberApi.getPublicProfile(id)
-  const { member, reviews, offers, satisfaction } = response.data
+  let response: Awaited<ReturnType<typeof memberApi.getPublicProfile>>
+  try {
+    response = await memberApi.getPublicProfile(id)
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 403) return <UnauthorizedDialog />
+    throw error
+  }
+  const { member, offers, reviews, satisfaction } = response.data
 
   const organization = member.organization
   const name = member.name || t('fallbackName')
   const skills = [...(member.skills ?? []), ...(member.areasOfExpertise ?? [])]
+  const isOrgRole =
+    !!organization && ['org_admin', 'team_worker', 'emtedad_admin'].includes(member.role ?? '')
+  const orgMeta: OrgMeta | null = isOrgRole
+    ? {
+        owner: organization.legalName,
+        ownerAvatarUrl: organization.logoUrl ?? undefined,
+        badge: satisfaction?.overallIndex ?? undefined,
+      }
+    : null
+  const toListing = (offer: Parameters<typeof previewToListing>[0]) =>
+    previewToListing(offer, orgMeta)
 
-  const offerListings: OrganizationListing[] = (offers?.items ?? []).map(offerToListing)
+  let offerListings = organization ? [] : (offers?.items ?? []).map(toListing)
+  if (organization) {
+    try {
+      const previews = await namlyaServerApi.profilePreviews(
+        organization.organizationId,
+        member.accountId,
+      )
+      offerListings = (previews.memberOffers?.items ?? []).map(toListing)
+    } catch {
+      // marketplace unavailable — show empty state
+    }
+  }
   const reviewItems = reviews?.items ?? []
   const reviewsTotal = reviews?.total ?? 0
 
@@ -121,12 +168,19 @@ export default async function MemberProfilePage({ params }: PageProps<'/[lang]/m
       {offerListings.length > 0 ? (
         <OrganizationOfferCarousel
           title={t('servicesTitle')}
-          countLabel={t('servicesCount', { count: formatNumber(offerListings.length, { locale }) })}
-          href={organization ? `/organization/${organization.organizationId}/human-services` : '#'}
+          countLabel={t('servicesCount', {
+            count: formatNumber(
+              organization ? offerListings.length : (offers?.total ?? offerListings.length),
+              { locale },
+            ),
+          })}
+          href={
+            organization ? `/organization/${organization.organizationId}/human-services` : undefined
+          }
           listings={offerListings}
-          showActions={false}
           showExpand={false}
-          inlineVat
+          hideActionsForEntity={id}
+          showMeta={isOrgRole}
           itemClassName="w-[clamp(290px,31%,370px)] max-[560px]:w-[86%]"
         />
       ) : (
