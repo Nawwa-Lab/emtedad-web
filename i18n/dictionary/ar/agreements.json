@@ -6,7 +6,7 @@
     "backToConversation": "رجوع للمحادثة",
     "title": "الاتفاق الرسمي",
     "tags": {
-      "current": "النسخة ٢ — نافذة",
+      "current": "النسخة {version} — نافذة",
       "proposed": "تعديل مقترح"
     },
     "rel": {
@@ -14,12 +14,12 @@
       "arrow": "←"
     },
     "confirm": {
-      "other": "· أكّدت النسخة ٢",
-      "you": "· أكّدتم النسخة ٢"
+      "other": "· أكّدت النسخة {version}",
+      "you": "· أكّدتم النسخة {version}"
     },
     "editbar": {
       "title": "الاتفاق النافذ",
-      "subtitle": "النسخة ٢ — أكّدها الطرفان في ٢٨ أغسطس"
+      "subtitle": "النسخة {version} — أكّدها الطرفان في {date}"
     },
     "diff": {
       "current": "النافذ دلوقتي",
@@ -98,7 +98,7 @@
       "actions": {
         "accept": "اقبل",
         "reject": "ارفض",
-        "acceptAll": "اقبل التعديلين",
+        "acceptAll": "اقبل الكل",
         "rejectAll": "ارفض الكل",
         "viewAgreement": "شوف الاتفاق النافذ",
         "submit": "ابعت الردود"

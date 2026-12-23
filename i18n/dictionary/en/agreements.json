@@ -6,7 +6,7 @@
     "backToConversation": "Back to the conversation",
     "title": "Official agreement",
     "tags": {
-      "current": "Version 2 — active",
+      "current": "Version {version} — active",
       "proposed": "Proposed change"
     },
     "rel": {
@@ -14,12 +14,12 @@
       "arrow": "→"
     },
     "confirm": {
-      "other": "· confirmed version 2",
-      "you": "· you confirmed version 2"
+      "other": "· confirmed version {version}",
+      "you": "· you confirmed version {version}"
     },
     "editbar": {
       "title": "Active agreement",
-      "subtitle": "Version 2 — confirmed by both parties on August 28"
+      "subtitle": "Version {version} — confirmed by both parties on {date}"
     },
     "diff": {
       "current": "Currently active",
@@ -98,7 +98,7 @@
       "actions": {
         "accept": "Accept",
         "reject": "Reject",
-        "acceptAll": "Accept both",
+        "acceptAll": "Accept all",
         "rejectAll": "Reject all",
         "viewAgreement": "View the active agreement",
         "submit": "Submit decisions"

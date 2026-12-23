@@ -2,6 +2,7 @@
 import { StatusBadge, type Rating } from '@/components/StatusBadge'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Card } from '@/components/ui/card'
+import { useUser } from '@/contexts/UserContext'
 import { useFavouriteToggle } from '@/hooks/useFavouriteToggle'
 import { Link } from '@/i18n/navigation'
 import { cn } from 'cn'
@@ -80,6 +81,8 @@ interface ProviderRequestCardProps {
   rating?: RatingInput
   /** Rating of the member behind `member`. When set, it supersedes `member.badge`. */
   assignedWorkerRating?: RatingInput
+  /** The provider organization's ID — when it matches the current user's org, save is hidden. */
+  providerOrgId?: string
 }
 
 const firstLetter = (text: string) => Array.from(text.trim())[0] ?? '-'
@@ -102,16 +105,20 @@ export function ProviderRequestCard({
   className,
   rating,
   assignedWorkerRating,
+  providerOrgId,
 }: ProviderRequestCardProps) {
-  const [localSaved, setLocalSaved] = useState(save?.defaultSaved ?? false)
+  const { user } = useUser()
+  const isSameOrg = Boolean(providerOrgId && user?.org?.organizationId === providerOrgId)
+  const effectiveSave = isSameOrg ? undefined : save
+  const [localSaved, setLocalSaved] = useState(effectiveSave?.defaultSaved ?? false)
   const favouriteToggle = useFavouriteToggle({
-    offerId: save?.offerId ?? '',
-    initialSaved: save?.initialSaved,
+    offerId: effectiveSave?.offerId ?? '',
+    initialSaved: effectiveSave?.initialSaved,
   })
-  const wiredToApi = Boolean(save?.offerId)
+  const wiredToApi = Boolean(effectiveSave?.offerId)
   const saved = wiredToApi ? favouriteToggle.saved : localSaved
   const savePending = wiredToApi && favouriteToggle.pending
-  const hasActions = Boolean(request || save)
+  const hasActions = Boolean(request || effectiveSave)
 
   const resolveRating = (r: RatingInput, fallback?: Rating | null): Rating | null | undefined => {
     if (r === undefined) return fallback
@@ -266,23 +273,23 @@ export function ProviderRequestCard({
               </Link>
             ))}
 
-          {save && (
+          {effectiveSave && (
             <Toggle
               pressed={saved}
               onPressedChange={wiredToApi ? favouriteToggle.toggle : setLocalSaved}
               disabled={savePending}
-              aria-label={save.label}
+              aria-label={effectiveSave.label}
               className={cn(
                 'flex-1 min-w-32 sm:min-w-37.5 h-auto py-3.25 px-4 sm:px-6 text-[16px] sm:text-[17px] font-extrabold font-body',
                 saved ? 'bg-red text-white hover:bg-red hover:text-white' : 'hover:bg-gold',
-                save.className,
+                effectiveSave.className,
               )}
             >
-              {saved && save.savedLabel ? save.savedLabel : save.label}
+              {saved && effectiveSave.savedLabel ? effectiveSave.savedLabel : effectiveSave.label}
               {savePending ? (
                 <Loader2 className="size-5 animate-spin" />
               ) : (
-                save.showIcon !== false && (
+                effectiveSave.showIcon !== false && (
                   <Heart className={cn('size-5', saved && 'fill-current')} />
                 )
               )}

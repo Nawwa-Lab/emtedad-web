@@ -681,6 +681,13 @@ export function toCreateResourcePayloadFromForm(data: PostResourceFormValues) {
       data.duration === 'specific'
         ? ((data.durationUnit?.toLowerCase() as 'hours' | 'days') ?? 'days')
         : undefined,
+    startsAt: data.from || undefined,
+    endsAt: data.to || undefined,
     cashDepositEgp: data.cashDeposit ? data.depositValue : undefined,
+    hasExternalVat14Percent: data.pricingType === 'paid' || undefined,
+    supervision: data.supervisedUse
+      ? { hours: data.supervisorHours ?? 1, hourlyRate: data.supervisorRate ?? 1 }
+      : undefined,
+    assignedWorkerId: data.supervisor || undefined,
   }
 }

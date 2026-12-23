@@ -93,6 +93,12 @@ export default function AgreementPage() {
     setProposeOpen(true)
   }
 
+  const loc = locale === 'ar' ? 'ar-EG' : 'en-US'
+  const version = (agreement?.version ?? 1).toLocaleString(loc)
+  const confirmedDate = agreement?.createdAt
+    ? new Date(agreement.createdAt).toLocaleDateString(loc, { day: 'numeric', month: 'long' })
+    : ''
+
   const kind = exchange?.kind ?? summary?.exchangeType
   const isMaterial = kind === 'material_resource'
 
@@ -105,12 +111,7 @@ export default function AgreementPage() {
   ]
 
   const terms = agreement?.terms
-  const visibleRows = terms
-    ? allFields.filter((f) => {
-        const val = terms[f as keyof typeof terms]
-        return val !== undefined && val !== null
-      })
-    : []
+  const visibleRows = terms ? allFields : []
 
   const changedFields = pending && amendment ? Object.keys(amendment.changes) : []
   const allDecided = changedFields.length > 0 && changedFields.every((f) => decisions[f])
@@ -130,7 +131,7 @@ export default function AgreementPage() {
           <span className="flex-1 min-w-[210px]">
             <b className="block font-display text-[22px]/[1.3]">{ta('editbar.title')}</b>
             <span className="mt-[3px] block font-body text-[14.5px] font-semibold text-soft">
-              {ta('editbar.subtitle')}
+              {ta('editbar.subtitle', { version, date: confirmedDate })}
             </span>
           </span>
           <Button variant="primary" shape="round" effect="3d" onClick={openPropose}>
@@ -144,41 +145,13 @@ export default function AgreementPage() {
           <div className="mb-4 flex flex-wrap items-center gap-3">
             {locked && (
               <Badge color="gold" effect="flat" className="font-extrabold">
-                {ta('tags.current')}
+                {ta('tags.current', { version })}
               </Badge>
             )}
             {pending && (
               <Badge color="red" effect="flat" className="font-extrabold">
                 {ta('tags.proposed')}
               </Badge>
-            )}
-          </div>
-        )}
-
-        {/* Missing fields notice */}
-        {missingFields.length > 0 && (
-          <div className="mb-5 flex flex-wrap items-start gap-3.5 rounded-card border-[3px] border-ink bg-gold px-5 py-4">
-            <span className="flex h-[42px] w-[38px] shrink-0 items-center justify-center">
-              <Image src={Star2Icon} alt="" className="h-auto w-full max-h-full max-w-full" />
-            </span>
-            <div className="min-w-[200px] flex-1">
-              <p className="font-body text-[15.5px]/[1.85] font-bold">{t('agreement.missing')}</p>
-              <ul className="mt-1 list-disc ps-5 font-body text-[14px] font-medium text-soft">
-                {missingFields.map((f) => (
-                  <li key={f}>{t(`agreement.rows.${f}`)}</li>
-                ))}
-              </ul>
-            </div>
-            {isManager && !pending && (
-              <Button
-                variant="primary"
-                shape="round"
-                effect="3d"
-                className="shrink-0"
-                onClick={openPropose}
-              >
-                {t('agreement.lockNotice.editButton')}
-              </Button>
             )}
           </div>
         )}

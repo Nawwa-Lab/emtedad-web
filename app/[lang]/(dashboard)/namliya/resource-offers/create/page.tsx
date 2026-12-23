@@ -4,8 +4,17 @@ import { namlyaApi } from '@/services/namlya'
 import { useUser } from '@/contexts/UserContext'
 import { ChevronLeft } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import type { AttachedImage } from '@/components/ImageDropzone'
 import type { PostResourceFormValues } from '@/types/schemas/post-resource-schema'
 import { ResourceOfferForm, toCreateResourcePayloadFromForm } from '../resource-offer-form'
+
+function buildImageForm(images: AttachedImage[] | undefined) {
+  const files = images?.filter((img) => img.file.size > 0)
+  if (!files?.length) return null
+  const form = new FormData()
+  for (const img of files) form.append('files', img.file)
+  return form
+}
 
 export default function PostResourcePage() {
   const t = useTranslations('postResourceNamliya')
@@ -47,18 +56,19 @@ export default function PostResourcePage() {
         : undefined,
     }
 
+    const imageForm = buildImageForm(data.images)
+
     if (isWorker) {
-      const hours = data.supervisorHours ?? 1
-      const hourlyRate = data.supervisorRate ?? 1
       const draft = await namlyaApi.createDraft({
         ...payload,
         assignedWorkerId: user.uuid,
-        supervision: { hours, hourlyRate },
       })
+      if (imageForm) await namlyaApi.uploadDraftImages(draft.draftId, imageForm)
       await namlyaApi.submitDraft(draft.draftId)
       router.push('/namliya/drafts')
     } else {
-      await namlyaApi.create(payload)
+      const offer = await namlyaApi.create(payload)
+      if (imageForm) await namlyaApi.uploadOfferImages(offer.offerId, imageForm)
       router.push('/namliya/my-offers')
     }
   }

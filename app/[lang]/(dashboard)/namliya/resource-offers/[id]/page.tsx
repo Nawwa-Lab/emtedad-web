@@ -85,22 +85,6 @@ export default async function ResourceOfferPage({ params }: { params: Promise<{ 
                 </Card>
               ))}
             </CardContent>
-            {namliyaResource.data.length > 0 && (
-              <div className="mt-6">
-                <h3 className="font-display text-[22px] text-red mb-2">{namliyaResource.info}</h3>
-                <ul className="space-y-1.5">
-                  {namliyaResource.data.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-2.5 font-medium font-body text-[16px] text-soft leading-[1.95]"
-                    >
-                      <span className="size-2.5 shrink-0 rounded-full border-2 border-ink bg-gold" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </Card>
         </div>
 
@@ -118,12 +102,17 @@ export default async function ResourceOfferPage({ params }: { params: Promise<{ 
                   </span>
                 </div>
                 <p className="font-semibold text-[12.5px] leading-[1.6] mt-1.25">{t('taxNote')}</p>
-                <p className="font-semibold text-[14.5px] leading-[1.8] mt-2">{t('paymentNote')}</p>
+                {namliyaResource.paymentNote && (
+                  <p className="font-semibold text-[14.5px] leading-[1.8] mt-2">
+                    {namliyaResource.paymentNote}
+                  </p>
+                )}
               </CardContent>
             </Card>
           </div>
           {namliyaResource.provider && (
             <ProviderRequestCard
+              providerOrgId={namliyaResource.provider.id}
               provider={{
                 name: namliyaResource.provider.name,
                 profileHref: `/organization/${namliyaResource.provider.id}`,
@@ -144,7 +133,10 @@ export default async function ResourceOfferPage({ params }: { params: Promise<{ 
                     }
                   : undefined
               }
-              request={{ label: t('requestLink'), href: '/request' }}
+              request={{
+                label: t('requestLink'),
+                href: `/exchange/create?offerId=${detail.data.offerId}&market=namlya`,
+              }}
               save={{
                 label: t('saveToFavorites'),
                 savedLabel: t('savedToFavorites'),

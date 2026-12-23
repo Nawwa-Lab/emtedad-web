@@ -89,12 +89,16 @@ export type NamlyaOffer = {
   market: NamlyaMarket
   status: NamlyaOfferStatus
   shahamhamValue: number | null
+  pricingMode: string | null
   duration: number | null
   durationMode: string | null
   durationUnit: string | null
   hasExternalVat14Percent: boolean
   startsAt: string | null
   endsAt: string | null
+  cashDepositEgp: number | null
+  supervision: { hours: number; hourlyRate: number; shahamhamValue?: number } | null
+  assignedWorkerId: string | null
   saved: boolean
   provider: NamlyaDisplay
   assignedWorker: NamlyaDisplay
@@ -558,7 +562,12 @@ export function toMyOffer(
 
   return {
     id: offer.offerId,
-    exchangeId: offer.activity?.assignments[0]?.exchangeId ?? null,
+    exchangeId:
+      offer.activity?.assignments.find((a) =>
+        bucket === 'ask' ? a.status === 'pending' : a.status !== 'cancelled',
+      )?.exchangeId ??
+      offer.activity?.assignments[0]?.exchangeId ??
+      null,
     type,
     status: bucket,
     categoryKey: offer.tags[0]?.name ?? '',
@@ -911,6 +920,7 @@ export type NamliyaServiceView = {
 export type NamliyaResourceView = Omit<NamliyaServiceView, 'service' | 'info2' | 'data2'> & {
   resource: string
   images: Array<{ src: string; alt: string }>
+  paymentNote: string | null
 }
 
 export function toServiceDetailView(
@@ -1011,15 +1021,13 @@ export function toResourceDetailView(
                 : 'By availability',
         },
         {
-          header: ar ? 'الحالة' : 'Status',
+          header: ar ? 'تأمين نقدي' : 'Cash deposit',
           description:
-            offer.status === 'active'
-              ? ar
-                ? 'منشور'
-                : 'Published'
+            offer.cashDepositEgp != null && offer.cashDepositEgp > 0
+              ? `${formatNumber(offer.cashDepositEgp, { locale })} ${ar ? 'جنيه' : 'EGP'}`
               : ar
-                ? 'غير منشور'
-                : 'Unpublished',
+                ? 'لا يوجد'
+                : 'None',
         },
       ],
     },
@@ -1044,5 +1052,32 @@ export function toResourceDetailView(
           role: offer.assignedWorker.headline ?? undefined,
         }
       : null,
+    paymentNote: buildResourcePaymentNote(offer, locale),
   }
+}
+
+function buildResourcePaymentNote(offer: NamlyaOffer, locale: string): string | null {
+  const ar = locale === 'ar'
+  const parts: string[] = []
+  const supervValue =
+    offer.supervision?.shahamhamValue ??
+    (offer.supervision ? offer.supervision.hours * offer.supervision.hourlyRate : null)
+  if (supervValue != null) {
+    parts.push(
+      ar
+        ? `+ ${formatNumber(supervValue, { locale })} شهمهم للإشراف`
+        : `+ ${formatNumber(supervValue, { locale })} SHM for supervision`,
+    )
+  }
+  if (offer.cashDepositEgp != null && offer.cashDepositEgp > 0) {
+    parts.push(
+      ar
+        ? `+ ${formatNumber(offer.cashDepositEgp, { locale })} جنيه تأمين نقدي يُرَدّ`
+        : `+ ${formatNumber(offer.cashDepositEgp, { locale })} EGP refundable cash deposit`,
+    )
+  }
+  if (parts.length === 0) return null
+  const joined = parts.join(' · ')
+  const tax = ar ? 'التأمين مش خاضع للضريبة' : 'the deposit is not subject to tax'
+  return offer.cashDepositEgp ? `${joined} — ${tax}` : joined
 }

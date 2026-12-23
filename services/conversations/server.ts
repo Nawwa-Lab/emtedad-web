@@ -1,7 +1,7 @@
 import 'server-only'
 
-import { serverRequest } from '@/services/http/server'
 import type { QueryParams } from '@/services/http/request'
+import { serverRequest } from '@/services/http/server'
 import type {
   ConversationDetail,
   ConversationListResponse,

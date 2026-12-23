@@ -9,7 +9,8 @@ import { ResourceOfferForm, toCreateResourcePayloadFromForm } from '../../resour
 
 function toFormDefaults(offer: NamlyaOffer): PostResourceFormValues {
   const price = offer.shahamhamValue ?? 0
-  const pricingType: 'paid' | 'free' = price > 0 ? 'paid' : 'free'
+  const pricingType: 'paid' | 'free' =
+    offer.pricingMode === 'free' ? 'free' : price > 0 ? 'paid' : 'free'
   const unit = (offer.durationUnit ?? 'days').toLowerCase()
   const durationUnit: 'days' | 'hours' = unit === 'hours' ? 'hours' : 'days'
 
@@ -23,6 +24,9 @@ function toFormDefaults(offer: NamlyaOffer): PostResourceFormValues {
       isMain: index === 0,
     }))
 
+  const hasDeposit = offer.cashDepositEgp != null && offer.cashDepositEgp > 0
+  const hasSuperv = offer.supervision != null
+
   return {
     images,
     title: offer.title,
@@ -33,15 +37,18 @@ function toFormDefaults(offer: NamlyaOffer): PostResourceFormValues {
     duration: offer.duration != null ? ('specific' as const) : ('any' as const),
     specificDuration: offer.duration != null ? String(offer.duration) : '',
     durationUnit,
-    from: '',
-    to: '',
-    cashDeposit: false,
-    depositValue: undefined,
-    supervisedUse: false,
-    supervisor: '',
-    supervisorHours: undefined,
-    supervisorRate: 5,
-    supervisorPrice: undefined,
+    from: offer.startsAt ?? '',
+    to: offer.endsAt ?? '',
+    cashDeposit: hasDeposit,
+    depositValue: hasDeposit ? offer.cashDepositEgp! : undefined,
+    supervisedUse: hasSuperv,
+    supervisor: offer.assignedWorkerId ?? '',
+    supervisorHours: hasSuperv ? offer.supervision!.hours : undefined,
+    supervisorRate: hasSuperv ? offer.supervision!.hourlyRate : 5,
+    supervisorPrice: hasSuperv
+      ? (offer.supervision!.shahamhamValue ??
+        offer.supervision!.hours * offer.supervision!.hourlyRate)
+      : undefined,
   }
 }
 
@@ -52,9 +59,15 @@ export function EditOfferForm({ offer, backHref }: { offer: NamlyaOffer; backHre
   const onSubmit = async (data: PostResourceFormValues) => {
     try {
       const payload = toCreateResourcePayloadFromForm(data)
+      const existingIds = (data.images ?? [])
+        .filter((img) => img.file.size === 0)
+        .map((img) => img.id)
+      const newImages = (data.images ?? []).filter((img) => img.file.size > 0)
+
       await namlyaApi.update(offer.offerId, {
         ...payload,
         category: 'material_resource',
+        imageIds: existingIds,
         tags: data.category
           ? data.category
               .split(',')
@@ -62,6 +75,13 @@ export function EditOfferForm({ offer, backHref }: { offer: NamlyaOffer; backHre
               .filter(Boolean)
           : undefined,
       })
+
+      if (newImages.length > 0) {
+        const form = new FormData()
+        for (const img of newImages) form.append('files', img.file)
+        await namlyaApi.uploadOfferImages(offer.offerId, form)
+      }
+
       router.refresh()
       router.back()
     } catch (err) {

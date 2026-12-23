@@ -45,6 +45,16 @@ export type ExchangeFile = {
   uploadedAt: string | null
 }
 
+export type ConversationDetail = ConversationCard & {
+  exchange: { offerId: string; offerTitle: string | null } | null
+}
+
+export type ConversationListResponse = { data: ConversationCard[] }
+
+export type FileAttachment = ExchangeFile
+
+export type MessagePage = { data: Message[]; nextCursor: string | null }
+
 export type SendMessageInput = {
   clientMessageId: string
   kind?: MessageKind

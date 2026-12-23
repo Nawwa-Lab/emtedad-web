@@ -5,7 +5,7 @@ import { useState } from 'react'
 import orgCover from '@/icons/org-cover.svg'
 import circles from '@/icons/circles.svg'
 
-type Img = { src: string; alt: string }
+type Img = { src: string; alt: string; width?: number; height?: number }
 
 export function ResourceGallery({
   images,
@@ -36,8 +36,8 @@ export function ResourceGallery({
             key={active}
             src={resolved[active].src}
             alt={resolved[active].alt}
-            width={96}
-            height={96}
+            width={300}
+            height={300}
             className="size-20 sm:size-24 md:size-26 object-contain animate-in fade-in duration-200"
             priority
           />

@@ -63,6 +63,8 @@
     "rateExperience": "قيّم التجربة",
     "viewAgreement": "شوف الاتفاق",
     "viewRating": "شوف التقييم",
+    "deleteConfirm": "متأكد تحذف العرض؟",
+    "rejectConfirm": "متأكد ترفض الطلب؟",
     "close": "اقفل",
     "from": "من",
     "to": "لحد",

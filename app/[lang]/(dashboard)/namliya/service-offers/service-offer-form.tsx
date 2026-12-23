@@ -499,5 +499,8 @@ export function toCreateOfferPayloadFromForm(data: PostServiceFormValues) {
       data.duration === 'specific'
         ? ((data.durationUnit?.toLowerCase() as 'hours' | 'days' | 'sessions') ?? 'hours')
         : undefined,
+    startsAt: data.from || undefined,
+    endsAt: data.to || undefined,
+    assignedWorkerId: data.member || undefined,
   }
 }

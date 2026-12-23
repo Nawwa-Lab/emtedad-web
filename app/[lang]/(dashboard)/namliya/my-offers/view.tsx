@@ -7,6 +7,8 @@ import circles from '@/icons/circles.svg'
 import Image from 'next/image'
 import { formatNumber } from '@/lib/utils'
 import { namlyaApi, type Offer, type OfferStatus, type OfferType } from '@/services/namlya'
+import { exchangesApi } from '@/services/exchanges/api'
+import { agreementsApi } from '@/services/agreements/api'
 import { DataCard } from '@/components/DataCard'
 import { Card } from '@/components/ui/card'
 import { useRouter } from '@/i18n/navigation'
@@ -99,6 +101,19 @@ export default function NamliyaMyOffersView({
     }
     if (offer.exchangeId) {
       const base = `/exchange/${offer.exchangeId}`
+      if (key === 'accept') {
+        const ag = await agreementsApi.detail(offer.exchangeId)
+        const { version, amendmentRevision } = ag.data.agreement
+        await exchangesApi.start(offer.exchangeId, { version, revision: amendmentRevision })
+        router.refresh()
+        return
+      }
+      if (key === 'reject') {
+        if (!window.confirm(t('rejectConfirm') || 'Reject this request?')) return
+        await exchangesApi.cancel(offer.exchangeId)
+        router.refresh()
+        return
+      }
       if (key === 'viewAgreement') {
         router.push(`${base}/agreement`)
         return
@@ -107,7 +122,6 @@ export default function NamliyaMyOffersView({
         router.push(`${base}/rating`)
         return
       }
-      // accept, reject, openChat, markDone → exchange conversation
       router.push(`${base}/conversation`)
     }
   }

@@ -26,14 +26,19 @@ export default function CreateAgreementPage() {
     if (!id || submitting) return
     setSubmitting(true)
     try {
-      await agreementsApi.draft(id, {
-        deliverables: (formData.get('deliverables') as string) || undefined,
-        quantity: (formData.get('quantity') as string) || undefined,
-        duration: (formData.get('duration') as string) || undefined,
-        startDate: (formData.get('startDate') as string) || undefined,
-        endDate: (formData.get('endDate') as string) || undefined,
-        shahamhamValue: Number(formData.get('value')) || undefined,
-        conditions: (formData.get('specialTerms') as string) || undefined,
+      await agreementsApi.propose(id, {
+        version: 0,
+        revision: 0,
+        reason: '',
+        terms: {
+          deliverables: (formData.get('deliverables') as string) || undefined,
+          quantity: (formData.get('quantity') as string) || undefined,
+          duration: (formData.get('duration') as string) || undefined,
+          startDate: (formData.get('startDate') as string) || undefined,
+          endDate: (formData.get('endDate') as string) || undefined,
+          shahamhamValue: Number(formData.get('value')) || undefined,
+          conditions: (formData.get('specialTerms') as string) || undefined,
+        },
       })
       router.push(`/exchange/${id}/agreement`)
     } catch {

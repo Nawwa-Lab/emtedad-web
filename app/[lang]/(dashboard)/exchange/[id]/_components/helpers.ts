@@ -24,6 +24,7 @@ const NUMBER_FIELDS: AmendmentField[] = [
   'cashDepositEgp' as AmendmentField,
 ]
 const SHAHAMHAM_FIELDS: AmendmentField[] = ['shahamhamValue', 'materialSupervisionShahamham']
+const EGP_FIELDS = ['cashDepositEgp']
 
 export function formatTermValue(
   field: string,
@@ -41,7 +42,32 @@ export function formatTermValue(
     if (SHAHAMHAM_FIELDS.includes(field as AmendmentField)) {
       return `${formatted} ${shahamhamSuffix}`
     }
+    if (EGP_FIELDS.includes(field)) {
+      return `${formatted} ${locale === 'ar' ? 'جنيه' : 'EGP'}`
+    }
     return formatted
+  }
+  if (typeof value === 'number') {
+    return formatNumber(value, { locale })
+  }
+  if (field === 'duration' && typeof value === 'string') {
+    const UNIT_MAP: Record<string, string> = {
+      hours: 'ساعات',
+      hour: 'ساعة',
+      days: 'أيام',
+      day: 'يوم',
+      weeks: 'أسابيع',
+      week: 'أسبوع',
+      months: 'أشهر',
+      month: 'شهر',
+    }
+    let result = value.replace(/\d+/g, (n) => formatNumber(Number(n), { locale }))
+    if (locale === 'ar') {
+      for (const [en, ar] of Object.entries(UNIT_MAP)) {
+        result = result.replace(new RegExp(`\\b${en}\\b`, 'gi'), ar)
+      }
+    }
+    return result
   }
   return String(value)
 }

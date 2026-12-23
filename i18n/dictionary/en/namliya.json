@@ -63,6 +63,8 @@
     "rateExperience": "Rate experience",
     "viewAgreement": "View agreement",
     "viewRating": "View rating",
+    "deleteConfirm": "Delete this offer?",
+    "rejectConfirm": "Reject this request?",
     "close": "Close",
     "from": "From",
     "to": "to",
