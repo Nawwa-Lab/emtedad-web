@@ -21,6 +21,7 @@ import { Link } from '@/i18n/navigation'
 import GennyIcon from '@/icons/genny.svg'
 import HandIcon from '@/icons/hand.svg'
 import TargetIcon from '@/icons/target.svg'
+import { wishApi } from '@/services/wishes'
 import { createWishSchema, type WishFormValues } from '@/types/schemas/wish-schema'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { cn } from 'cn'
@@ -28,7 +29,6 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useMemo, useState } from 'react'
 import type { WishFamily, WishSuggestion } from './WishCard'
-import { wishApi } from '@/services/wishes'
 
 export function WishForm({
   family,
@@ -151,7 +151,7 @@ export function WishForm({
         <Form
           resolver={zodResolver(schema)}
           defaultValues={{
-            query: initialWish?.query ?? t('defaultQuery'),
+            query: initialWish?.query ?? '',
             title: initialWish?.title ?? '',
             category: initialWish?.category ?? [],
             description: initialWish?.description ?? '',

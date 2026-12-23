@@ -59,14 +59,6 @@ export function MyPostsView({ listings }: { listings: AlaeshListing[] }) {
       (market === 'all' || request.market === market),
   )
 
-  const mockAction = (action: string) => {
-    if (action.startsWith('/')) {
-      router.push(action)
-      return
-    }
-    toast.add({ title: t(`feedback.${action}`) })
-  }
-
   const openRequest = async (request: AlaeshRequestCardData) => {
     setSelected(request)
     setResponders([])
@@ -204,7 +196,6 @@ export function MyPostsView({ listings }: { listings: AlaeshListing[] }) {
               request={request}
               mode="mine"
               onExpand={openRequest}
-              onMockAction={mockAction}
               onWithdraw={withdraw}
               onIncreaseValue={increaseValue}
               onRepublish={republish}

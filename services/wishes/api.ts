@@ -4,6 +4,10 @@ const ENDPOINT_PREFIX = '/api/v1/wishes'
 export const wishApi = {
   list: (family: WishFamily, query?: { q?: string; category?: string; sort?: string }) =>
     request<WishPage>(`${ENDPOINT_PREFIX}/${family}`, { query }).then((r) => r.data.items),
+  search: (family: WishFamily, q: string, signal?: AbortSignal) =>
+    request<WishPage>(`${ENDPOINT_PREFIX}/${family}/search`, { query: { q }, signal }).then(
+      (r) => r.data.items,
+    ),
   mine: (family: WishFamily) =>
     request<WishPage>(`${ENDPOINT_PREFIX}/${family}/mine`).then((r) => r.data.items),
   categories: (family: WishFamily) =>

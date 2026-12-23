@@ -3,13 +3,14 @@
 import { Form } from '@/components/Form'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { useDebouncedSearch } from '@/hooks/useDebouncedSearch'
 import { formatNumber } from '@/lib/utils'
+import { wishApi } from '@/services/wishes'
 import { cn } from 'cn'
 import { useLocale, useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 import type { WishFamily, WishSuggestion } from './WishCard'
-import { wishApi } from '@/services/wishes'
 
 export function WishSearch({
   family,
@@ -30,42 +31,41 @@ export function WishSearch({
   const [counts, setCounts] = useState<Record<string, number>>(() =>
     Object.fromEntries(available.map((suggestion) => [suggestion.id, suggestion.count])),
   )
+  const apiFamily = family === 'genny' ? 'network' : 'community'
+
+  const onResult = useCallback((result: typeof available) => {
+    setAvailable(result)
+    setEndorsed(Object.fromEntries(result.map((s) => [s.id, s.isEndorsed])))
+    setCounts(Object.fromEntries(result.map((s) => [s.id, s.count])))
+  }, [])
+
+  const { search, loading } = useDebouncedSearch(
+    useCallback(
+      (q: string, signal: AbortSignal) =>
+        wishApi.search(apiFamily, q, signal).then((items) =>
+          items.map((wish) => ({
+            id: wish.id,
+            title: wish.title,
+            category: wish.category,
+            description: wish.description,
+            impact: wish.impact,
+            count: wish.endorsementCount,
+            isEndorsed: wish.endorsedByMe,
+            ownerId: wish.ownerUserId ?? wish.ownerOrgId ?? undefined,
+          })),
+        ),
+      [apiFamily],
+    ),
+    onResult,
+    500,
+  )
 
   useEffect(() => {
-    if (!query.trim()) return
-    const timer = window.setTimeout(async () => {
-      const result = await wishApi.list(family === 'genny' ? 'network' : 'community', {
-        q: query.trim(),
-        sort: 'most_endorsed',
-      })
-      setAvailable(
-        result.map((wish) => ({
-          id: wish.id,
-          title: wish.title,
-          category: wish.category,
-          description: wish.description,
-          impact: wish.impact,
-          count: wish.endorsementCount,
-          isEndorsed: wish.endorsedByMe,
-          ownerId: wish.ownerUserId ?? wish.ownerOrgId ?? undefined,
-        })),
-      )
-      setEndorsed(Object.fromEntries(result.map((wish) => [wish.id, wish.endorsedByMe])))
-      setCounts(Object.fromEntries(result.map((wish) => [wish.id, wish.endorsementCount])))
-    }, 300)
-    return () => window.clearTimeout(timer)
-  }, [family, query])
+    const q = query.trim()
+    if (q.length >= 2) search(q)
+  }, [query, search])
 
-  const normalizedQuery = query.trim().toLocaleLowerCase(locale)
-  const results = available.filter((suggestion) => {
-    if (!normalizedQuery) return true
-    const copy = [
-      suggestion.title ?? data(`wishes.${suggestion.copyKey}.title`),
-      suggestion.description ?? data(`wishes.${suggestion.copyKey}.description`),
-      ...(suggestion.category ?? [data(`categories.${suggestion.categoryKey}`)]),
-    ].join(' ')
-    return copy.toLocaleLowerCase(locale).includes(normalizedQuery)
-  })
+  const results = available
 
   return (
     <>
@@ -88,7 +88,11 @@ export function WishSearch({
       </Form.Control>
 
       <div aria-live="polite">
-        {results.length ? (
+        {loading && !results.length ? (
+          <div className="flex justify-center rounded-card border-[2.5px] border-dashed border-ink bg-paper p-6">
+            <span className="size-6 animate-spin rounded-full border-[3px] border-ink/20 border-t-ink" />
+          </div>
+        ) : results.length ? (
           results.map((suggestion) => {
             const isEndorsed = endorsed[suggestion.id]
             const count = counts[suggestion.id]
