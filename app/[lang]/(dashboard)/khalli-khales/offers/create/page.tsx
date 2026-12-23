@@ -5,7 +5,6 @@ import { Form } from '@/components/Form'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { DatePicker } from '@/components/ui/date-picker'
-import { TimeRangePicker, type TimeRange } from '@/components/ui/time-range-picker'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
 import {
@@ -15,13 +14,14 @@ import {
   RadioGroupItemTitle,
 } from '@/components/ui/radio-group'
 import { Textarea } from '@/components/ui/textarea'
+import { TimeRangePicker } from '@/components/ui/time-range-picker'
 import { useUser } from '@/contexts/UserContext'
+import { useRouter } from '@/i18n/navigation'
 import BalanceIcon from '@/icons/balance.svg'
 import CirclesIcon from '@/icons/circles.svg'
 import HandIcon from '@/icons/hand.svg'
 import KeyIcon from '@/icons/key.svg'
 import PlantIcon from '@/icons/plant.svg'
-import { useRouter } from '@/i18n/navigation'
 import { formatNumber } from '@/lib/utils'
 import { khalliApi, type CreateKhalliOfferInput } from '@/services/khalli'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -39,16 +39,8 @@ import {
   offerTypes,
   type DurationUnit,
   type OfferType,
-  type OfferTypeId,
 } from '../../data'
-import {
-  digitsOnly,
-  Field,
-  inputClassName,
-  PricingGuide,
-  RateButtons,
-  SectionTitle,
-} from '../_shared'
+import { digitsOnly, inputClassName, PricingGuide, RateButtons, SectionTitle } from '../_shared'
 
 // ── Page entry ──────────────────────────────────────────────────────
 
@@ -61,22 +53,35 @@ export default function CreateOfferPage() {
 
 // ── Community form (posts/create merged) ────────────────────────────
 
-const communitySchema = z.object({
-  audience: z.enum(['org', 'mem']),
-  availability: z.enum(['open', 'fixed']),
-  title: z.string().min(1),
-  description: z.string(),
-  category: z.string(),
-  amount: z.string(),
-  unit: z.enum(['hours', 'days', 'sessions']),
-  from: z.string(),
-  to: z.string(),
-  pricing: z.enum(['paid', 'free']),
-  serviceHours: z.string(),
-  serviceRate: z.number(),
-})
+function communitySchema(t: (key: string) => string) {
+  return z
+    .object({
+      audience: z.enum(['org', 'mem']),
+      availability: z.enum(['open', 'fixed']),
+      title: z.string().min(1, t('validation.titleRequired')),
+      description: z.string().min(1, t('validation.descriptionRequired')),
+      category: z.string().min(1, t('validation.categoryRequired')),
+      amount: z.string(),
+      unit: z.enum(['hours', 'days', 'sessions']),
+      from: z.string(),
+      to: z.string(),
+      pricing: z.enum(['paid', 'free']),
+      serviceHours: z.string(),
+      serviceRate: z.number(),
+    })
+    .superRefine((data, ctx) => {
+      if (data.availability === 'fixed') {
+        if (!data.from)
+          ctx.addIssue({ code: 'custom', path: ['from'], message: t('validation.fromRequired') })
+        if (!data.to)
+          ctx.addIssue({ code: 'custom', path: ['to'], message: t('validation.toRequired') })
+        if (data.from && data.to && data.from >= data.to)
+          ctx.addIssue({ code: 'custom', path: ['to'], message: t('validation.toAfterFrom') })
+      }
+    })
+}
 
-type CommunityFormValues = z.infer<typeof communitySchema>
+type CommunityFormValues = z.infer<ReturnType<typeof communitySchema>>
 
 const communityDefaults: CommunityFormValues = {
   audience: 'org',
@@ -137,7 +142,7 @@ function CommunityCreateOffer() {
         <PageHead title={t('pageTitle')} subtitle={t('pageDesc')} />
 
         <Form<CommunityFormValues>
-          resolver={zodResolver(communitySchema)}
+          resolver={zodResolver(communitySchema(t))}
           defaultValues={communityDefaults}
           onSubmit={publish}
         >
@@ -546,30 +551,177 @@ function CommunityForm({ submitting }: { submitting: boolean }) {
 
 // ── Organization form (offers/create) ───────────────────────────────
 
+const ACT_TYPES = new Set(['workshop', 'course', 'program', 'event'])
+
+function orgSchema(t: (key: string) => string) {
+  return z
+    .object({
+      typeId: z.enum(['workshop', 'course', 'program', 'event', 'service', 'resource']),
+      availability: z.enum(['fixed', 'open']),
+      pricing: z.enum(['paid', 'free']),
+      title: z.string().min(1, t('validation.titleRequired')),
+      description: z.string().min(1, t('validation.descriptionRequired')),
+      category: z.string().min(1, t('validation.categoryRequired')),
+      activityHours: z.string(),
+      activityRate: z.number(),
+      seats: z.string(),
+      serviceHours: z.string(),
+      serviceRate: z.number(),
+      resourceValue: z.string(),
+      from: z.string(),
+      to: z.string(),
+      scheduleFrom: z.string(),
+      scheduleTo: z.string(),
+      deadline: z.string(),
+    })
+    .superRefine((data, ctx) => {
+      if (data.availability === 'fixed') {
+        if (!data.from)
+          ctx.addIssue({ code: 'custom', path: ['from'], message: t('validation.fromRequired') })
+        if (!data.to)
+          ctx.addIssue({ code: 'custom', path: ['to'], message: t('validation.toRequired') })
+        if (data.from && data.to && data.from >= data.to)
+          ctx.addIssue({ code: 'custom', path: ['to'], message: t('validation.toAfterFrom') })
+        if (ACT_TYPES.has(data.typeId)) {
+          if (!data.scheduleFrom)
+            ctx.addIssue({
+              code: 'custom',
+              path: ['scheduleFrom'],
+              message: t('validation.scheduleRequired'),
+            })
+          if (!data.deadline)
+            ctx.addIssue({
+              code: 'custom',
+              path: ['deadline'],
+              message: t('validation.deadlineRequired'),
+            })
+        }
+      }
+    })
+}
+
+type OrgFormValues = z.infer<ReturnType<typeof orgSchema>>
+
+const orgDefaults: OrgFormValues = {
+  typeId: 'workshop',
+  availability: 'fixed',
+  pricing: 'paid',
+  title: '',
+  description: '',
+  category: '',
+  activityHours: '12',
+  activityRate: 5,
+  seats: '12',
+  serviceHours: '4',
+  serviceRate: 5,
+  resourceValue: '',
+  from: '',
+  to: '',
+  scheduleFrom: '',
+  scheduleTo: '',
+  deadline: '',
+}
+
 function OrgCreateOffer() {
+  const t = useTranslations('khalliKhalesOfferCreate')
+  const router = useRouter()
+  const { user } = useUser()
+  const [submitting, setSubmitting] = useState(false)
+
+  const publish = async (values: OrgFormValues) => {
+    setSubmitting(true)
+    try {
+      const selectedType =
+        offerTypes.find((type: OfferType) => type.id === values.typeId) ?? offerTypes[0]
+      const kind = selectedType.kind
+
+      const hours = Number(values.activityHours) || 0
+      const seatsCount = Number(values.seats) || 1
+      const seatPrice = Math.round((hours * values.activityRate) / Math.max(seatsCount, 1))
+      const svcValue = (Number(values.serviceHours) || 0) * values.serviceRate
+      const resourceAmount = Number(values.resourceValue) || 0
+
+      const activitySubtype =
+        kind === 'act' ? (values.typeId as 'workshop' | 'course' | 'program' | 'event') : undefined
+      const base: CreateKhalliOfferInput = {
+        title: values.title.trim(),
+        description: values.description.trim() || undefined,
+        category:
+          kind === 'act' ? 'activity' : kind === 'svc' ? 'human_service' : 'material_resource',
+        audience: 'public',
+        pricingMode: values.pricing,
+        tags: values.category.trim() ? [values.category.trim()] : undefined,
+        durationMode: values.availability,
+        activitySubtype,
+        ...(values.availability === 'fixed' && {
+          startsAt: values.from || undefined,
+          endsAt: values.to || undefined,
+          ...(kind === 'act' && {
+            scheduleText:
+              values.scheduleFrom && values.scheduleTo
+                ? `${values.scheduleFrom} — ${values.scheduleTo}`
+                : undefined,
+            registrationDeadline: values.deadline || undefined,
+          }),
+        }),
+      }
+
+      if (values.pricing === 'paid') {
+        if (kind === 'act') {
+          base.instructorHours = hours
+          base.hourlyRate = values.activityRate
+          base.capacity = seatsCount
+          base.shahamhamValue = seatPrice
+        } else if (kind === 'svc') {
+          base.hours = Number(values.serviceHours) || 0
+          base.hourlyRate = values.serviceRate
+          base.shahamhamValue = svcValue
+        } else {
+          base.shahamhamValue = resourceAmount
+        }
+      }
+
+      await khalliApi.createOffer(base)
+      router.push('/khalli-khales/my-offers')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <>
+      <BackLink href="/khalli-khales/browse" label={t('back')} />
+      <PageHead
+        title={t('pageTitle')}
+        subtitle={t('pageDesc', { org: user?.org?.legalName ?? '' })}
+      />
+
+      <Form<OrgFormValues>
+        resolver={zodResolver(orgSchema(t))}
+        defaultValues={orgDefaults}
+        onSubmit={publish}
+      >
+        <OrgForm submitting={submitting} />
+      </Form>
+    </>
+  )
+}
+
+function OrgForm({ submitting }: { submitting: boolean }) {
   const t = useTranslations('khalliKhalesOfferCreate')
   const global = useTranslations('global')
   const locale = useLocale()
-  const router = useRouter()
+  const { control, watch } = useFormContext<OrgFormValues>()
 
-  const [typeId, setTypeId] = useState<OfferTypeId>('workshop')
-  const [availability, setAvailability] = useState<'fixed' | 'open'>('fixed')
-  const [pricing, setPricing] = useState<'paid' | 'free'>('paid')
-  const [title, setTitle] = useState('')
-  const [description, setDescription] = useState('')
-  const [category, setCategory] = useState('')
-
-  const [activityHours, setActivityHours] = useState('12')
-  const [activityRate, setActivityRate] = useState(5)
-  const [seats, setSeats] = useState('12')
-  const [serviceHours, setServiceHours] = useState('4')
-  const [serviceRate, setServiceRate] = useState(5)
-  const [resourceValue, setResourceValue] = useState('')
-  const [from, setFrom] = useState('')
-  const [to, setTo] = useState('')
-  const [schedule, setSchedule] = useState<TimeRange>({})
-  const [deadline, setDeadline] = useState('')
-  const [submitting, setSubmitting] = useState(false)
+  const typeId = watch('typeId')
+  const availability = watch('availability')
+  const pricing = watch('pricing')
+  const activityHours = watch('activityHours')
+  const activityRate = watch('activityRate')
+  const seats = watch('seats')
+  const serviceHours = watch('serviceHours')
+  const serviceRate = watch('serviceRate')
+  const resourceValue = watch('resourceValue')
 
   const selectedType = offerTypes.find((type: OfferType) => type.id === typeId) ?? offerTypes[0]
   const kind = selectedType.kind
@@ -594,472 +746,516 @@ function OrgCreateOffer() {
 
   const priceKey = kind === 'act' ? t('summary.seatPrice') : t('summary.value')
 
-  const publish = async () => {
-    if (!title.trim()) return
-    setSubmitting(true)
-    try {
-      const activitySubtype =
-        kind === 'act' ? (typeId as 'workshop' | 'course' | 'program' | 'event') : undefined
-      const base: CreateKhalliOfferInput = {
-        title: title.trim(),
-        description: description.trim() || undefined,
-        category:
-          kind === 'act' ? 'activity' : kind === 'svc' ? 'human_service' : 'material_resource',
-        audience: 'public',
-        pricingMode: pricing,
-        tags: category.trim() ? [category.trim()] : undefined,
-        durationMode: availability,
-        activitySubtype,
-        ...(availability === 'fixed' && {
-          startsAt: from || undefined,
-          endsAt: to || undefined,
-          ...(kind === 'act' && {
-            scheduleText:
-              schedule.from && schedule.to ? `${schedule.from} — ${schedule.to}` : undefined,
-            registrationDeadline: deadline || undefined,
-          }),
-        }),
-      }
-
-      if (pricing === 'paid') {
-        if (kind === 'act') {
-          base.instructorHours = hours
-          base.hourlyRate = activityRate
-          base.capacity = seatsCount
-          base.shahamhamValue = seatPrice
-        } else if (kind === 'svc') {
-          base.hours = Number(serviceHours) || 0
-          base.hourlyRate = serviceRate
-          base.shahamhamValue = serviceValue
-        } else {
-          base.shahamhamValue = resourceAmount
-        }
-      }
-
-      await khalliApi.createOffer(base)
-      router.push('/khalli-khales/my-offers')
-    } finally {
-      setSubmitting(false)
-    }
-  }
-
   return (
-    <>
-      <BackLink href="/khalli-khales/browse" label={t('back')} />
-      <PageHead
-        title={t('pageTitle')}
-        subtitle={t('pageDesc', { org: global('organizations.mishkaa') })}
-      />
-
-      <div className="grid grid-cols-1 items-start gap-6 min-[981px]:grid-cols-[1.5fr_1fr]">
-        <div>
-          <Card effect="3d" className="mb-5.5 px-7.5! pt-7! pb-7! shadow-[6px_6px_0]">
-            <SectionTitle icon={PlantIcon}>{t('typeTitle')}</SectionTitle>
-            <p className="mt-2 mb-5.5 font-body text-[16.5px] font-medium leading-[1.95] text-soft">
-              {t('typeSub')}
-            </p>
-            <div
-              className="grid grid-cols-1 gap-3 min-[421px]:grid-cols-2 min-[701px]:grid-cols-3"
-              role="radiogroup"
-              aria-label={t('typeTitle')}
-            >
-              {offerTypes.map((type: OfferType) => {
-                const selected = type.id === typeId
-                return (
-                  <button
-                    key={type.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={selected}
-                    onClick={() => setTypeId(type.id)}
-                    className="group block cursor-pointer text-center"
-                  >
-                    <span
-                      className={cn(
-                        'block rounded-card border-3 border-ink px-3.5 py-4 shadow-[4px_4px_0] shadow-ink transition-[background,transform] group-hover:-translate-x-px group-hover:-translate-y-0.5',
-                        selected ? 'bg-gold' : 'bg-paper',
-                      )}
+    <div className="grid grid-cols-1 items-start gap-6 min-[981px]:grid-cols-[1.5fr_1fr]">
+      <div>
+        <Card effect="3d" className="mb-5.5 px-7.5! pt-7! pb-7! shadow-[6px_6px_0]">
+          <SectionTitle icon={PlantIcon}>{t('typeTitle')}</SectionTitle>
+          <p className="mt-2 mb-5.5 font-body text-[16.5px] font-medium leading-[1.95] text-soft">
+            {t('typeSub')}
+          </p>
+          <Controller
+            control={control}
+            name="typeId"
+            render={({ field }) => (
+              <div
+                className="grid grid-cols-1 gap-3 min-[421px]:grid-cols-2 min-[701px]:grid-cols-3"
+                role="radiogroup"
+                aria-label={t('typeTitle')}
+              >
+                {offerTypes.map((type: OfferType) => {
+                  const selected = type.id === field.value
+                  return (
+                    <button
+                      key={type.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      onClick={() => field.onChange(type.id)}
+                      className="group block cursor-pointer text-center"
                     >
-                      <b className="block font-display text-[20px] font-normal leading-[1.3] text-soft">
-                        {t(`types.${type.id}.title`)}
-                      </b>
                       <span
                         className={cn(
-                          'mt-1 block font-body text-[13.5px] font-medium leading-[1.7]',
-                          selected ? 'text-ink' : 'text-soft',
+                          'block rounded-card border-3 border-ink px-3.5 py-4 shadow-[4px_4px_0] shadow-ink transition-[background,transform] group-hover:-translate-x-px group-hover:-translate-y-0.5',
+                          selected ? 'bg-gold' : 'bg-paper',
                         )}
                       >
-                        {t(`types.${type.id}.desc`)}
+                        <b className="block font-display text-[20px] font-normal leading-[1.3] text-soft">
+                          {t(`types.${type.id}.title`)}
+                        </b>
+                        <span
+                          className={cn(
+                            'mt-1 block font-body text-[13.5px] font-medium leading-[1.7]',
+                            selected ? 'text-ink' : 'text-soft',
+                          )}
+                        >
+                          {t(`types.${type.id}.desc`)}
+                        </span>
                       </span>
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          </Card>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+          />
+        </Card>
 
-          <Card effect="3d" className="mb-5.5 px-7.5! pt-7! pb-7! shadow-[6px_6px_0]">
-            <SectionTitle icon={CirclesIcon}>{t('detailsTitle')}</SectionTitle>
-            <div>
-              <Field label={t('titleLabel')} htmlFor="offer-title">
+        <Card effect="3d" className="mb-5.5 px-7.5! pt-7! pb-7! shadow-[6px_6px_0]">
+          <SectionTitle icon={CirclesIcon}>{t('detailsTitle')}</SectionTitle>
+          <div>
+            <Form.Control name="title" label={t('titleLabel')} labelFor="offer-title">
+              {(field) => (
                 <Input
                   id="offer-title"
                   placeholder={t('titlePlaceholder')}
                   className={inputClassName}
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  required
+                  {...field}
                 />
-              </Field>
+              )}
+            </Form.Control>
 
-              <Field
-                label={t('descriptionLabel')}
-                htmlFor="offer-description"
-                hint={t('descriptionHint')}
-              >
-                <Textarea
-                  id="offer-description"
-                  placeholder={t('descriptionPlaceholder')}
-                  className={cn(inputClassName, 'min-h-35 resize-y')}
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  required
-                />
-              </Field>
+            <Form.Control
+              name="description"
+              label={t('descriptionLabel')}
+              labelFor="offer-description"
+            >
+              {(field) => (
+                <>
+                  <Textarea
+                    id="offer-description"
+                    placeholder={t('descriptionPlaceholder')}
+                    className={cn(inputClassName, 'min-h-35 resize-y')}
+                    {...field}
+                  />
+                  <p className="mt-1.75 block font-body text-[13.5px] font-semibold leading-[1.7] text-soft">
+                    {t('descriptionHint')}
+                  </p>
+                </>
+              )}
+            </Form.Control>
 
-              <Field label={t('categoryLabel')} htmlFor="offer-category" hint={t('categoryHint')}>
-                <Input
-                  id="offer-category"
-                  maxLength={14}
-                  placeholder={t('categoryPlaceholder')}
-                  className={inputClassName}
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  required
-                />
-              </Field>
+            <Form.Control name="category" label={t('categoryLabel')} labelFor="offer-category">
+              {(field) => (
+                <>
+                  <Input
+                    id="offer-category"
+                    maxLength={14}
+                    placeholder={t('categoryPlaceholder')}
+                    className={inputClassName}
+                    {...field}
+                  />
+                  <p className="mt-1.75 block font-body text-[13.5px] font-semibold leading-[1.7] text-soft">
+                    {t('categoryHint')}
+                  </p>
+                </>
+              )}
+            </Form.Control>
 
-              <div className="mb-5">
-                <span className="mb-2.25 block font-body text-[15px] font-bold text-soft">
-                  {t('availabilityLabel')}
-                </span>
+            <Form.Control name="availability" label={t('availabilityLabel')} className="mb-5">
+              {(field) => (
+                <>
+                  <div
+                    className="flex flex-wrap items-center gap-6.5"
+                    role="radiogroup"
+                    aria-label={t('availabilityLabel')}
+                  >
+                    {(['fixed', 'open'] as const).map((option) => {
+                      const selected = field.value === option
+                      return (
+                        <label
+                          key={option}
+                          className="inline-flex cursor-pointer items-center gap-3 font-body text-[16px] font-bold leading-[1.4]"
+                        >
+                          <input
+                            type="radio"
+                            name={field.name}
+                            checked={selected}
+                            onChange={() => field.onChange(option)}
+                            onBlur={field.onBlur}
+                            className="sr-only"
+                          />
+                          <span
+                            className={cn(
+                              'grid size-6.5 shrink-0 place-items-center rounded-lg border-[2.5px] border-ink shadow-[2px_2px_0] shadow-ink transition-colors',
+                              selected ? 'bg-gold' : 'bg-surface',
+                            )}
+                          >
+                            {selected && <Check className="size-3.5" strokeWidth={3} />}
+                          </span>
+                          {t(option === 'fixed' ? 'availabilityFixed' : 'availabilityOpen')}
+                        </label>
+                      )
+                    })}
+                  </div>
+
+                  {availability === 'fixed' && (
+                    <div
+                      className={cn(
+                        'mt-3.5 grid grid-cols-1 gap-3.5',
+                        kind === 'act' && 'min-[621px]:grid-cols-2',
+                      )}
+                    >
+                      <div>
+                        <Form.Control
+                          name="from"
+                          label={t('from')}
+                          labelFor="offer-from"
+                          className="mb-0"
+                        >
+                          {(fromField) => (
+                            <DatePicker
+                              id="offer-from"
+                              placeholder={global('pickDate')}
+                              value={(fromField.value as string) ?? ''}
+                              onChange={fromField.onChange}
+                              onBlur={fromField.onBlur}
+                            />
+                          )}
+                        </Form.Control>
+                        <Form.Control
+                          name="to"
+                          label={t('to')}
+                          labelFor="offer-to"
+                          className="mb-0 mt-3"
+                        >
+                          {(toField) => (
+                            <DatePicker
+                              id="offer-to"
+                              placeholder={global('pickDate')}
+                              value={(toField.value as string) ?? ''}
+                              onChange={toField.onChange}
+                              onBlur={toField.onBlur}
+                            />
+                          )}
+                        </Form.Control>
+                      </div>
+                      {kind === 'act' && (
+                        <div>
+                          <Form.Control
+                            name="scheduleFrom"
+                            label={t('hours')}
+                            labelFor="offer-hours"
+                            className="mb-0"
+                          >
+                            {(schedField) => (
+                              <Controller
+                                control={control}
+                                name="scheduleTo"
+                                render={({ field: toField }) => (
+                                  <TimeRangePicker
+                                    id="offer-hours"
+                                    placeholder={global('pickTime')}
+                                    value={{
+                                      from: (schedField.value as string) || undefined,
+                                      to: (toField.value as string) || undefined,
+                                    }}
+                                    onChange={(range) => {
+                                      schedField.onChange(range.from ?? '')
+                                      toField.onChange(range.to ?? '')
+                                    }}
+                                  />
+                                )}
+                              />
+                            )}
+                          </Form.Control>
+                          <Form.Control
+                            name="deadline"
+                            label={t('deadline')}
+                            labelFor="offer-deadline"
+                            className="mb-0 mt-3"
+                          >
+                            {(deadlineField) => (
+                              <DatePicker
+                                id="offer-deadline"
+                                placeholder={global('pickDate')}
+                                value={(deadlineField.value as string) ?? ''}
+                                onChange={deadlineField.onChange}
+                                onBlur={deadlineField.onBlur}
+                              />
+                            )}
+                          </Form.Control>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </>
+              )}
+            </Form.Control>
+          </div>
+        </Card>
+
+        <Card effect="3d" className="mb-5.5 px-7.5! pt-7! pb-7! shadow-[6px_6px_0]">
+          <SectionTitle icon={BalanceIcon}>{t('pricingTitle')}</SectionTitle>
+
+          <Controller
+            control={control}
+            name="pricing"
+            render={({ field }) => (
+              <>
                 <div
-                  className="mt-2.5 flex flex-wrap items-center gap-6.5"
+                  className="mt-5.5 mb-3.5 flex flex-wrap gap-2.25"
                   role="radiogroup"
-                  aria-label={t('availabilityLabel')}
+                  aria-label={t('pricingTitle')}
                 >
-                  {(['fixed', 'open'] as const).map((option) => {
-                    const selected = availability === option
+                  {(['paid', 'free'] as const).map((option) => {
+                    const selected = field.value === option
                     return (
                       <button
                         key={option}
                         type="button"
                         role="radio"
                         aria-checked={selected}
-                        onClick={() => setAvailability(option)}
-                        className="inline-flex cursor-pointer items-center gap-3 font-body text-[16px] font-bold leading-[1.4]"
+                        onClick={() => field.onChange(option)}
+                        className={cn(
+                          'rounded-full border-[2.5px] border-ink px-4.5 py-2 font-body text-[14.5px] font-extrabold transition-colors',
+                          selected ? 'bg-ink text-surface' : 'bg-paper text-ink hover:bg-gold',
+                        )}
                       >
-                        <span
-                          className={cn(
-                            'grid size-6.5 shrink-0 place-items-center rounded-lg border-[2.5px] border-ink shadow-[2px_2px_0] shadow-ink transition-colors',
-                            selected ? 'bg-gold' : 'bg-surface',
-                          )}
-                        >
-                          {selected && <Check className="size-3.5" strokeWidth={3} />}
-                        </span>
-                        {t(option === 'fixed' ? 'availabilityFixed' : 'availabilityOpen')}
+                        {t(option === 'paid' ? 'paid' : 'free')}
                       </button>
                     )
                   })}
                 </div>
 
-                {availability === 'fixed' && (
-                  <div
-                    className={cn(
-                      'grid grid-cols-1 gap-3.5',
-                      kind === 'act' && 'min-[621px]:grid-cols-2',
-                    )}
-                  >
-                    <div>
-                      <Field label={t('from')} htmlFor="offer-from" className="mb-0">
-                        <DatePicker
-                          id="offer-from"
-                          placeholder={global('pickDate')}
-                          value={from}
-                          onChange={setFrom}
-                        />
-                      </Field>
-                      <Field label={t('to')} htmlFor="offer-to" className="mb-0 mt-3">
-                        <DatePicker
-                          id="offer-to"
-                          placeholder={global('pickDate')}
-                          value={to}
-                          onChange={setTo}
-                        />
-                      </Field>
-                    </div>
+                {field.value === 'paid' && (
+                  <div>
                     {kind === 'act' && (
                       <div>
-                        <Field label={t('hours')} htmlFor="offer-hours" className="mb-0">
-                          <TimeRangePicker
-                            id="offer-hours"
-                            placeholder={global('pickTime')}
-                            value={schedule}
-                            onChange={setSchedule}
-                          />
-                        </Field>
-                        <Field label={t('deadline')} htmlFor="offer-deadline" className="mb-0 mt-3">
-                          <DatePicker
-                            id="offer-deadline"
-                            placeholder={global('pickDate')}
-                            value={deadline}
-                            onChange={setDeadline}
-                          />
-                        </Field>
+                        <div className="grid grid-cols-1 gap-3.5 min-[621px]:grid-cols-2">
+                          <Form.Control
+                            name="activityHours"
+                            label={t('activityHours')}
+                            labelFor="offer-activity-hours"
+                            className="mb-0"
+                          >
+                            {(hoursField) => (
+                              <>
+                                <Input
+                                  id="offer-activity-hours"
+                                  inputMode="numeric"
+                                  placeholder={t('activityHoursPlaceholder')}
+                                  className={inputClassName}
+                                  {...hoursField}
+                                  onChange={(event) =>
+                                    hoursField.onChange(digitsOnly(event.target.value))
+                                  }
+                                />
+                                <p className="mt-1.75 font-body text-[13.5px] font-semibold leading-[1.7] text-soft">
+                                  {t('activityHoursHint')}
+                                </p>
+                              </>
+                            )}
+                          </Form.Control>
+                          <Form.Control
+                            name="activityRate"
+                            label={t('hourlyRate')}
+                            className="mb-0"
+                          >
+                            {(rateField) => (
+                              <RateButtons
+                                value={rateField.value}
+                                onChange={rateField.onChange}
+                                label={t('hourlyRate')}
+                              />
+                            )}
+                          </Form.Control>
+                        </div>
+
+                        <Form.Control
+                          name="seats"
+                          label={t('seats')}
+                          labelFor="offer-seats"
+                          className="mt-3.5"
+                        >
+                          {(seatsField) => (
+                            <Input
+                              id="offer-seats"
+                              inputMode="numeric"
+                              placeholder={t('seatsPlaceholder')}
+                              className={inputClassName}
+                              {...seatsField}
+                              onChange={(event) =>
+                                seatsField.onChange(digitsOnly(event.target.value))
+                              }
+                            />
+                          )}
+                        </Form.Control>
+
+                        <div className="mt-4 flex flex-wrap items-center gap-4 rounded-card border-3 border-ink bg-gold px-5.5 py-4.5 shadow-[4px_4px_0] shadow-ink">
+                          <span className="min-w-40 flex-1 font-display text-[19px]">
+                            {t('summary.seatPrice')}
+                            <span className="mt-0.75 block font-body text-[14px] font-semibold text-soft">
+                              {t('seatFormula', {
+                                hours: fmt(hours),
+                                rate: fmt(activityRate),
+                                seats: fmt(seatsCount),
+                              })}
+                            </span>
+                          </span>
+                          <span>
+                            <span className="block font-display text-[44px] leading-none">
+                              {fmt(seatPrice)}
+                              <small className="ms-1.5 text-[18px]">{currency}</small>
+                            </span>
+                            <span className="mt-1 block font-body text-[12.5px] font-semibold text-soft">
+                              {t('vatNote')}
+                            </span>
+                          </span>
+                        </div>
                       </div>
+                    )}
+
+                    {kind === 'svc' && (
+                      <div>
+                        <div className="grid grid-cols-1 gap-3.5 min-[621px]:grid-cols-2">
+                          <Form.Control
+                            name="serviceHours"
+                            label={t('serviceHours')}
+                            labelFor="offer-service-hours"
+                            className="mb-0"
+                          >
+                            {(hoursField) => (
+                              <Input
+                                id="offer-service-hours"
+                                inputMode="numeric"
+                                placeholder={t('serviceHoursPlaceholder')}
+                                className={inputClassName}
+                                {...hoursField}
+                                onChange={(event) =>
+                                  hoursField.onChange(digitsOnly(event.target.value))
+                                }
+                              />
+                            )}
+                          </Form.Control>
+                          <Form.Control name="serviceRate" label={t('hourlyRate')} className="mb-0">
+                            {(rateField) => (
+                              <RateButtons
+                                value={rateField.value}
+                                onChange={rateField.onChange}
+                                label={t('hourlyRate')}
+                              />
+                            )}
+                          </Form.Control>
+                        </div>
+
+                        <div className="mt-4 flex flex-wrap items-center gap-4 rounded-card border-3 border-ink bg-gold px-5.5 py-4.5 shadow-[4px_4px_0] shadow-ink">
+                          <span className="min-w-40 flex-1 font-display text-[19px]">
+                            {t('serviceValue')}
+                            <span className="mt-0.75 block font-body text-[14px] font-semibold text-soft">
+                              {t('serviceFormula', {
+                                hours: fmt(serviceHours),
+                                rate: fmt(serviceRate),
+                              })}
+                            </span>
+                          </span>
+                          <span>
+                            <span className="block font-display text-[44px] leading-none">
+                              {fmt(serviceValue)}
+                              <small className="ms-1.5 text-[18px]">{currency}</small>
+                            </span>
+                            <span className="mt-1 block font-body text-[12.5px] font-semibold text-soft">
+                              {t('vatNote')}
+                            </span>
+                          </span>
+                        </div>
+                      </div>
+                    )}
+
+                    {kind === 'res' && (
+                      <Form.Control
+                        name="resourceValue"
+                        label={t('resourceValue')}
+                        labelFor="offer-resource-value"
+                      >
+                        {(resField) => (
+                          <>
+                            <Input
+                              id="offer-resource-value"
+                              inputMode="numeric"
+                              placeholder={t('resourcePlaceholder')}
+                              className={inputClassName}
+                              {...resField}
+                              onChange={(event) =>
+                                resField.onChange(digitsOnly(event.target.value))
+                              }
+                            />
+                            <p className="mt-1.75 font-body text-[13.5px] font-semibold leading-[1.7] text-soft">
+                              <b className="font-extrabold text-ink">{t('vatNote')}</b>{' '}
+                              {t('resourceHint')}
+                            </p>
+                          </>
+                        )}
+                      </Form.Control>
                     )}
                   </div>
                 )}
-              </div>
+              </>
+            )}
+          />
+
+          <PricingGuide ns="khalliKhalesOfferCreate" />
+
+          <Button
+            type="submit"
+            loading={submitting}
+            className="mt-4.5 h-auto w-full px-6.5 py-2.75 text-center text-[16px]"
+          >
+            {t('publish')}
+          </Button>
+        </Card>
+      </div>
+
+      <aside>
+        <Card effect="3d" className="mb-5.5 px-7.5! pt-7! pb-7! shadow-[6px_6px_0]">
+          <h2 className="font-display text-[22px] leading-[1.2]">{t('summary.title')}</h2>
+          <div className="mt-3.5">
+            <div className="flex justify-between gap-3 border-b-[2.5px] border-dashed border-ink/26 py-3 font-body text-[15.5px] font-bold">
+              <span className="font-semibold text-soft">{t('summary.type')}</span>
+              <span>{typeLabel}</span>
             </div>
-          </Card>
-
-          <Card effect="3d" className="mb-5.5 px-7.5! pt-7! pb-7! shadow-[6px_6px_0]">
-            <SectionTitle icon={BalanceIcon}>{t('pricingTitle')}</SectionTitle>
-
-            <div
-              className="mt-5.5 mb-3.5 flex flex-wrap gap-2.25"
-              role="radiogroup"
-              aria-label={t('pricingTitle')}
-            >
-              {(['paid', 'free'] as const).map((option) => {
-                const selected = pricing === option
-                return (
-                  <button
-                    key={option}
-                    type="button"
-                    role="radio"
-                    aria-checked={selected}
-                    onClick={() => setPricing(option)}
-                    className={cn(
-                      'rounded-full border-[2.5px] border-ink px-4.5 py-2 font-body text-[14.5px] font-extrabold transition-colors',
-                      selected ? 'bg-ink text-surface' : 'bg-paper text-ink hover:bg-gold',
-                    )}
-                  >
-                    {t(option === 'paid' ? 'paid' : 'free')}
-                  </button>
-                )
-              })}
-            </div>
-
-            {pricing === 'paid' && (
-              <div>
-                {kind === 'act' && (
-                  <div>
-                    <div className="grid grid-cols-1 gap-3.5 min-[621px]:grid-cols-2">
-                      <Field
-                        label={t('activityHours')}
-                        htmlFor="offer-activity-hours"
-                        hint={t('activityHoursHint')}
-                        className="mb-0"
-                      >
-                        <Input
-                          id="offer-activity-hours"
-                          inputMode="numeric"
-                          placeholder={t('activityHoursPlaceholder')}
-                          value={activityHours}
-                          onChange={(event) => setActivityHours(digitsOnly(event.target.value))}
-                          className={inputClassName}
-                        />
-                      </Field>
-                      <div>
-                        <span className="mb-2.25 block font-body text-[15px] font-bold text-soft">
-                          {t('hourlyRate')}
-                        </span>
-                        <RateButtons
-                          value={activityRate}
-                          onChange={setActivityRate}
-                          label={t('hourlyRate')}
-                        />
-                      </div>
-                    </div>
-
-                    <Field label={t('seats')} htmlFor="offer-seats" className="mt-3.5">
-                      <Input
-                        id="offer-seats"
-                        inputMode="numeric"
-                        placeholder={t('seatsPlaceholder')}
-                        value={seats}
-                        onChange={(event) => setSeats(digitsOnly(event.target.value))}
-                        className={inputClassName}
-                      />
-                    </Field>
-
-                    <div className="mt-4 flex flex-wrap items-center gap-4 rounded-card border-3 border-ink bg-gold px-5.5 py-4.5 shadow-[4px_4px_0] shadow-ink">
-                      <span className="min-w-40 flex-1 font-display text-[19px]">
-                        {t('summary.seatPrice')}
-                        <span className="mt-0.75 block font-body text-[14px] font-semibold text-soft">
-                          {t('seatFormula', {
-                            hours: fmt(hours),
-                            rate: fmt(activityRate),
-                            seats: fmt(seatsCount),
-                          })}
-                        </span>
-                      </span>
-                      <span>
-                        <span className="block font-display text-[44px] leading-none">
-                          {fmt(seatPrice)}
-                          <small className="ms-1.5 text-[18px]">{currency}</small>
-                        </span>
-                        <span className="mt-1 block font-body text-[12.5px] font-semibold text-soft">
-                          {t('vatNote')}
-                        </span>
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {kind === 'svc' && (
-                  <div>
-                    <div className="grid grid-cols-1 gap-3.5 min-[621px]:grid-cols-2">
-                      <Field
-                        label={t('serviceHours')}
-                        htmlFor="offer-service-hours"
-                        className="mb-0"
-                      >
-                        <Input
-                          id="offer-service-hours"
-                          inputMode="numeric"
-                          placeholder={t('serviceHoursPlaceholder')}
-                          value={serviceHours}
-                          onChange={(event) => setServiceHours(digitsOnly(event.target.value))}
-                          className={inputClassName}
-                        />
-                      </Field>
-                      <div>
-                        <span className="mb-2.25 block font-body text-[15px] font-bold text-soft">
-                          {t('hourlyRate')}
-                        </span>
-                        <RateButtons
-                          value={serviceRate}
-                          onChange={setServiceRate}
-                          label={t('hourlyRate')}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap items-center gap-4 rounded-card border-3 border-ink bg-gold px-5.5 py-4.5 shadow-[4px_4px_0] shadow-ink">
-                      <span className="min-w-40 flex-1 font-display text-[19px]">
-                        {t('serviceValue')}
-                        <span className="mt-0.75 block font-body text-[14px] font-semibold text-soft">
-                          {t('serviceFormula', {
-                            hours: fmt(serviceHours),
-                            rate: fmt(serviceRate),
-                          })}
-                        </span>
-                      </span>
-                      <span>
-                        <span className="block font-display text-[44px] leading-none">
-                          {fmt(serviceValue)}
-                          <small className="ms-1.5 text-[18px]">{currency}</small>
-                        </span>
-                        <span className="mt-1 block font-body text-[12.5px] font-semibold text-soft">
-                          {t('vatNote')}
-                        </span>
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {kind === 'res' && (
-                  <Field label={t('resourceValue')} htmlFor="offer-resource-value">
-                    <Input
-                      id="offer-resource-value"
-                      inputMode="numeric"
-                      placeholder={t('resourcePlaceholder')}
-                      value={resourceValue}
-                      onChange={(event) => setResourceValue(digitsOnly(event.target.value))}
-                      className={inputClassName}
-                    />
-                    <p className="mt-1.75 font-body text-[13.5px] font-semibold leading-[1.7] text-soft">
-                      <b className="font-extrabold text-ink">{t('vatNote')}</b> {t('resourceHint')}
-                    </p>
-                  </Field>
-                )}
+            {kind === 'act' && (
+              <div className="flex justify-between gap-3 border-b-[2.5px] border-dashed border-ink/26 py-3 font-body text-[15.5px] font-bold">
+                <span className="font-semibold text-soft">{t('summary.seats')}</span>
+                <span>{fmt(seatsCount)}</span>
               </div>
             )}
-
-            <PricingGuide ns="khalliKhalesOfferCreate" />
-
-            <Button
-              type="button"
-              onClick={publish}
-              loading={submitting}
-              className="mt-4.5 h-auto w-full px-6.5 py-2.75 text-center text-[16px]"
-            >
-              {t('publish')}
-            </Button>
-          </Card>
-        </div>
-
-        <aside>
-          <Card effect="3d" className="mb-5.5 px-7.5! pt-7! pb-7! shadow-[6px_6px_0]">
-            <h2 className="font-display text-[22px] leading-[1.2]">{t('summary.title')}</h2>
-            <div className="mt-3.5">
-              <div className="flex justify-between gap-3 border-b-[2.5px] border-dashed border-ink/26 py-3 font-body text-[15.5px] font-bold">
-                <span className="font-semibold text-soft">{t('summary.type')}</span>
-                <span>{typeLabel}</span>
-              </div>
-              {kind === 'act' && (
-                <div className="flex justify-between gap-3 border-b-[2.5px] border-dashed border-ink/26 py-3 font-body text-[15.5px] font-bold">
-                  <span className="font-semibold text-soft">{t('summary.seats')}</span>
-                  <span>{fmt(seatsCount)}</span>
-                </div>
-              )}
-              <div className="flex justify-between gap-3 py-3 font-body text-[15.5px] font-bold">
-                <span className="font-semibold text-soft">{priceKey}</span>
-                <span>{pricing === 'free' ? summaryPrice : paidPrice}</span>
-              </div>
+            <div className="flex justify-between gap-3 py-3 font-body text-[15.5px] font-bold">
+              <span className="font-semibold text-soft">{priceKey}</span>
+              <span>{pricing === 'free' ? summaryPrice : paidPrice}</span>
             </div>
-            <p className="mt-3 font-body text-[14.5px] font-medium leading-[1.85] text-soft">
-              {t('summary.note')}
-            </p>
-          </Card>
+          </div>
+          <p className="mt-3 font-body text-[14.5px] font-medium leading-[1.85] text-soft">
+            {t('summary.note')}
+          </p>
+        </Card>
 
-          <Card effect="3d" className="mb-5.5 px-7.5! pt-7! pb-7! shadow-[6px_6px_0]">
-            <h2 className="font-display text-[22px] leading-[1.2]">{t('cap.title')}</h2>
-            <div className="mt-3.5 flex justify-between gap-3 py-3 font-body text-[15.5px] font-bold">
-              <span className="font-semibold text-soft">{t('cap.used')}</span>
-              <span>
-                {fmt(monthlyCap.used)} / {fmt(monthlyCap.total)}
-              </span>
-            </div>
-            <Progress value={monthlyCap.percent} className="mt-2.5" />
-            <p className="mt-3 font-body text-[14.5px] font-medium leading-[1.85] text-soft">
-              {t('cap.note')}
-            </p>
-          </Card>
-
-          <Card
-            effect="3d"
-            className="mt-5.5 flex items-center gap-4 bg-gold px-6! pt-5! pb-5! shadow-[6px_6px_0]"
-          >
-            <span className="flex h-11.5 w-10.5 shrink-0 items-center justify-center">
-              <Image
-                src={KeyIcon}
-                alt=""
-                width={42}
-                height={42}
-                className="max-h-full max-w-full"
-              />
+        <Card effect="3d" className="mb-5.5 px-7.5! pt-7! pb-7! shadow-[6px_6px_0]">
+          <h2 className="font-display text-[22px] leading-[1.2]">{t('cap.title')}</h2>
+          <div className="mt-3.5 flex justify-between gap-3 py-3 font-body text-[15.5px] font-bold">
+            <span className="font-semibold text-soft">{t('cap.used')}</span>
+            <span>
+              {fmt(monthlyCap.used)} / {fmt(monthlyCap.total)}
             </span>
-            <p className="min-w-50 flex-1 font-body text-[16px] font-semibold leading-[1.9]">
-              <b className="font-display text-[18px] font-normal">{t('note.title')}</b>{' '}
-              {t('note.body')}
-            </p>
-          </Card>
-        </aside>
-      </div>
-    </>
+          </div>
+          <Progress value={monthlyCap.percent} className="mt-2.5" />
+          <p className="mt-3 font-body text-[14.5px] font-medium leading-[1.85] text-soft">
+            {t('cap.note')}
+          </p>
+        </Card>
+
+        <Card
+          effect="3d"
+          className="mt-5.5 flex items-center gap-4 bg-gold px-6! pt-5! pb-5! shadow-[6px_6px_0]"
+        >
+          <span className="flex h-11.5 w-10.5 shrink-0 items-center justify-center">
+            <Image src={KeyIcon} alt="" width={42} height={42} className="max-h-full max-w-full" />
+          </span>
+          <p className="min-w-50 flex-1 font-body text-[16px] font-semibold leading-[1.9]">
+            <b className="font-display text-[18px] font-normal">{t('note.title')}</b>{' '}
+            {t('note.body')}
+          </p>
+        </Card>
+      </aside>
+    </div>
   )
 }

@@ -25,6 +25,8 @@ export const alaeshApi = {
     }),
   withdraw: (id: string) =>
     request<AlaeshListingWriteResponse>(`${ENDPOINT_PREFIX}/${id}`, { method: 'DELETE' }),
+  republish: (id: string) =>
+    request<AlaeshListingWriteResponse>(`${ENDPOINT_PREFIX}/${id}/republish`, { method: 'POST' }),
   myResponses: (query?: AlaeshMyResponsesQuery) =>
     request<AlaeshMyResponsesResponse>(`${ENDPOINT_PREFIX}/my-responses`, { query }),
   myResponse: (responseId: string) =>

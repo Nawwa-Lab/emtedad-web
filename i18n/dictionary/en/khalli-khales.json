@@ -244,6 +244,16 @@
       "The provider sets the hourly rate between 1 and 5 — these bounds protect the network from exaggeration in both directions.",
       "You can publish <b>for free</b> — it's recorded at zero value and isn't deducted from your cap."
     ],
+    "validation": {
+      "titleRequired": "Title is required",
+      "descriptionRequired": "Description is required",
+      "categoryRequired": "Category is required",
+      "fromRequired": "Start date is required",
+      "toRequired": "End date is required",
+      "toAfterFrom": "End date must be after start date",
+      "scheduleRequired": "Schedule time is required",
+      "deadlineRequired": "Registration deadline is required"
+    },
     "publish": "Publish on Khalli Khales",
     "editPageTitle": "Edit offer",
     "editPageDesc": "Edit the offer details and save your changes.",
@@ -341,6 +351,14 @@
       "The hourly rate is set by the provider between 1 and 5 — these bounds protect the network from overpricing in both directions.",
       "You can publish <b>for free</b> — it registers at zero value and does not count against your cap."
     ],
+    "validation": {
+      "titleRequired": "Service title is required",
+      "descriptionRequired": "Description is required",
+      "categoryRequired": "Category is required",
+      "fromRequired": "Start date is required",
+      "toRequired": "End date is required",
+      "toAfterFrom": "End date must be after start date"
+    },
     "publish": "Publish service",
     "summary": {
       "title": "Offer summary",

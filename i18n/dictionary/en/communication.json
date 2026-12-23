@@ -277,6 +277,12 @@
         "label": "VAT",
         "text": "+ 14% value-added tax on the exchange value — shown to both parties with the value."
       },
+      "validation": {
+        "deliverablesRequired": "Deliverables are required",
+        "valueRequired": "Shahamham value is required",
+        "valuePositive": "Value must be a positive number",
+        "endAfterStart": "End date must be after start date"
+      },
       "actions": {
         "send": "Send agreement to Halqa",
         "saveDraft": "Save draft",
@@ -404,6 +410,13 @@
       "backAction": "Back",
       "invalidTitle": "Fill in the meeting title, date, place and agenda first",
       "publishedToast": "The meeting announcement was published to the network",
+      "validation": {
+        "titleRequired": "Meeting title is required",
+        "dateRequired": "Date is required",
+        "timeRequired": "Time is required",
+        "placeRequired": "Place is required",
+        "agendaRequired": "Agenda is required"
+      },
       "deferredTitle": "Your turn was deferred",
       "deferredBody": "The system invited <org>Workshop Studio</org> to host the October meeting, and your turn moved to the end of the 2025 order. There is no effect on your membership or your balance."
     },

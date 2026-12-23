@@ -8,10 +8,10 @@ import { useLocale } from 'next-intl'
 import * as React from 'react'
 
 const triggerClassName =
-  'flex w-full items-center gap-2 border-[2.5px] border-ink rounded-field bg-paper py-3.5 px-4.5 font-body font-semibold text-[17px] text-ink outline-none focus-visible:outline focus-visible:outline-auto aria-expanded:outline aria-expanded:outline-auto disabled:border-dashed disabled:cursor-not-allowed disabled:text-soft disabled:bg-paper-dark aria-invalid:border-red'
+  'flex w-full items-center gap-2 border-[2.5px] border-ink rounded-field bg-paper py-3.5 px-4.5 font-body font-semibold text-[17px] text-ink outline-none focus-visible:outline focus-visible:outline-auto aria-expanded:outline aria-expanded:outline-auto disabled:border-dashed disabled:cursor-not-allowed disabled:text-soft disabled:bg-paper-dark aria-invalid:border-red group-data-[invalid=true]/field:border-red-dark'
 
 const inputClassName =
-  'w-full rounded-field border-[2.5px] border-ink bg-paper px-3 py-2 font-body font-semibold text-[16px] text-ink outline-none focus-visible:outline focus-visible:outline-auto'
+  'w-full rounded-field border-[2.5px] border-ink bg-paper px-3 py-2 font-body font-semibold text-[16px] text-ink outline-none focus-visible:outline focus-visible:outline-auto group-data-[invalid=true]/field:border-red-dark'
 
 const toDate = (value?: string): Date | undefined => {
   if (!value) return undefined

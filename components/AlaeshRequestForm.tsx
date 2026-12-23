@@ -13,11 +13,11 @@ import { DatePicker } from '@/components/ui/date-picker'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from '@/components/ui/toast'
+import { Link, useRouter } from '@/i18n/navigation'
 import BalanceIcon from '@/icons/balance.svg'
 import CirclesIcon from '@/icons/circles.svg'
 import KeyIcon from '@/icons/key.svg'
 import TargetIcon from '@/icons/target.svg'
-import { Link, useRouter } from '@/i18n/navigation'
 import { formatNumber } from '@/lib/utils'
 import { alaeshApi, type AlaeshListingDetail } from '@/services/alaesh'
 import { AlaeshRequestFormValues, createAlaeshRequestSchema } from '@/types/schemas'
@@ -42,6 +42,7 @@ export function AlaeshRequestForm({ listing }: { listing?: AlaeshListingDetail }
         marketRequired: t('validation.marketRequired'),
         timeframeRequired: t('validation.timeframeRequired'),
         timeframeInvalid: t('validation.timeframeInvalid'),
+        timeframeToAfterFrom: t('validation.timeframeToAfterFrom'),
         positiveNumber: t('validation.positiveNumber'),
       }),
     [t],
@@ -369,7 +370,10 @@ function AlaeshRequestFields() {
               label={t('summary.audience')}
               value={t(`summary.audiences.${values.market ?? 'namliya'}`)}
             />
-            <SummaryRow label={t('summary.value')} value={`${n(value)} ${global('currency')}`} />
+            <SummaryRow
+              label={t('summary.value')}
+              value={value === 0 ? global('free') : `${n(value)} ${global('currency')}`}
+            />
           </div>
         </section>
 

@@ -100,7 +100,10 @@ export default function DraftsView({ cardContent }: { cardContent: DraftCard[] }
             </div>
             {card.description && (
               <p className="font-medium font-body leading-[1.9] text-[16px] text-soft">
-                {card.description}
+                {t.rich('rejectedBecause', {
+                  reason: card.description,
+                  b: (chunks) => <b className="font-extrabold text-ink">{chunks}</b>,
+                })}
               </p>
             )}
             <div className="flex gap-3 flex-wrap mt-4 pt-4 border-t-[2.5px] border-dashed border-[rgba(26,23,20,0.26)]">

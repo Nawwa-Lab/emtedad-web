@@ -67,6 +67,7 @@ export function toAlaeshCardData(
     timeframeLabel: labels.timeframeLabel ?? '',
     timeframeShortLabel: labels.timeframeLabel ?? '',
     conversationId: listing.transaction?.conversationId ?? null,
+    exchangeId: listing.transaction?.exchangeId ?? null,
   }
 }
 

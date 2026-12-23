@@ -316,6 +316,7 @@
     "deleteButton": "Delete",
     "note": "<b>Approval is for managers only</b>. Team members can edit their drafts until they're approved or rejected, and after publishing, edits come back to you.",
     "backToDrafts": "Back to drafts",
+    "rejectedBecause": "<b>Draft rejected because:</b> {reason}",
     "rejectionReason": "Rejection reason",
     "rejectButton": "Reject",
     "rejectDialogTitle": "Reject draft",

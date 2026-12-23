@@ -1,5 +1,6 @@
 'use client'
 
+import { Form } from '@/components/Form'
 import { Button } from '@/components/ui/button'
 import { DatePicker } from '@/components/ui/date-picker'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
@@ -8,12 +9,12 @@ import { Textarea } from '@/components/ui/textarea'
 import { toast } from '@/components/ui/toast'
 import { agreementsApi } from '@/services/agreements/api'
 import { AMENDMENT_FIELDS, type AgreementTerms } from '@/services/agreements/types'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
-import { useRef, useState } from 'react'
+import { z } from 'zod'
 import { useExchange } from '../layout'
 
 const fieldClass = 'py-3 px-4 text-[15.5px] font-medium'
-const labelClass = 'mb-[7px] block font-display text-[18px]'
 
 const DATE_FIELDS = new Set(['startDate', 'endDate'])
 const NUM_FIELDS: Record<string, number> = {
@@ -39,6 +40,36 @@ function toISODateTime(dateStr: string): string {
   return `${dateStr}T00:00:00Z`
 }
 
+function proposeSchema(t: (key: string) => string) {
+  return z
+    .object({
+      reason: z.string().min(1, t('validation.reasonRequired')),
+      deliverables: z.string(),
+      quantity: z.string(),
+      hours: z.string(),
+      hourlyRate: z.string(),
+      duration: z.string(),
+      startDate: z.string(),
+      endDate: z.string(),
+      shahamhamValue: z.string(),
+      materialSupervisionHours: z.string(),
+      materialSupervisionShahamham: z.string(),
+      conditions: z.string(),
+      materialConditions: z.string(),
+    })
+    .superRefine((data, ctx) => {
+      if (data.startDate && data.endDate && data.startDate >= data.endDate) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['endDate'],
+          message: t('validation.endAfterStart'),
+        })
+      }
+    })
+}
+
+type ProposeValues = z.infer<ReturnType<typeof proposeSchema>>
+
 type Props = {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -50,10 +81,6 @@ export function ProposeDialog({ open, onOpenChange, mode }: Props) {
   const t = useTranslations('messages.contractForm')
   const ta = useTranslations('agreements')
   const te = useTranslations('messages')
-  const [submitting, setSubmitting] = useState(false)
-  const [startDate, setStartDate] = useState('')
-  const [endDate, setEndDate] = useState('')
-  const formRef = useRef<HTMLFormElement>(null)
 
   const terms = agreement?.terms
   const amendment = agreement?.amendment
@@ -71,21 +98,9 @@ export function ProposeDialog({ open, onOpenChange, mode }: Props) {
     return DATE_FIELDS.has(field) ? isoDatePart(val) : String(val)
   }
 
-  const initDates = () => {
-    if (!startDate) setStartDate(prefill('startDate'))
-    if (!endDate) setEndDate(prefill('endDate'))
-  }
+  const handleSubmit = async (data: ProposeValues) => {
+    if (!id || !agreement) return
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    if (!id || !agreement || submitting) return
-
-    const form = new FormData(e.currentTarget)
-    const reason = ((form.get('reason') as string) || '').trim()
-    if (!reason) {
-      toast.add({ title: te('errors.generic') })
-      return
-    }
     const changed: Partial<AgreementTerms> = {}
 
     for (const field of AMENDMENT_FIELDS) {
@@ -93,7 +108,7 @@ export function ProposeDialog({ open, onOpenChange, mode }: Props) {
       const current = terms?.[field as keyof AgreementTerms]
 
       if (DATE_FIELDS.has(field)) {
-        const raw = field === 'startDate' ? startDate : endDate
+        const raw = data[field as keyof ProposeValues] as string
         const newVal = raw ? toISODateTime(raw) : undefined
         const currentStr = current ? String(current) : undefined
         if (newVal !== currentStr) {
@@ -102,7 +117,7 @@ export function ProposeDialog({ open, onOpenChange, mode }: Props) {
         continue
       }
 
-      const raw = form.get(field) as string | null
+      const raw = data[field as keyof ProposeValues] as string
       if (raw == null) continue
       const isNum = field in NUM_FIELDS
       const newVal = isNum ? (raw ? Number(raw) : undefined) : raw || undefined
@@ -116,18 +131,17 @@ export function ProposeDialog({ open, onOpenChange, mode }: Props) {
       return
     }
 
-    setSubmitting(true)
     const ref = { version: agreement.version, revision: agreement.amendmentRevision }
 
     try {
       if (mode === 'edit') {
         await agreementsApi.editProposal(id, {
           ...ref,
-          reason: reason || undefined,
+          reason: data.reason || undefined,
           terms: changed,
         })
       } else {
-        await agreementsApi.propose(id, { ...ref, reason, terms: changed })
+        await agreementsApi.propose(id, { ...ref, reason: data.reason, terms: changed })
       }
       reload()
       onOpenChange(false)
@@ -140,8 +154,6 @@ export function ProposeDialog({ open, onOpenChange, mode }: Props) {
       } else {
         toast.add({ title: te('errors.generic') })
       }
-    } finally {
-      setSubmitting(false)
     }
   }
 
@@ -149,6 +161,22 @@ export function ProposeDialog({ open, onOpenChange, mode }: Props) {
     if (!isMaterial && f.startsWith('material')) return false
     return true
   })
+
+  const defaultValues: ProposeValues = {
+    reason: mode === 'edit' ? (amendment?.reason ?? '') : '',
+    deliverables: prefill('deliverables'),
+    quantity: prefill('quantity'),
+    hours: prefill('hours'),
+    hourlyRate: prefill('hourlyRate'),
+    duration: prefill('duration'),
+    startDate: prefill('startDate'),
+    endDate: prefill('endDate'),
+    shahamhamValue: prefill('shahamhamValue'),
+    materialSupervisionHours: prefill('materialSupervisionHours'),
+    materialSupervisionShahamham: prefill('materialSupervisionShahamham'),
+    conditions: prefill('conditions'),
+    materialConditions: prefill('materialConditions'),
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -164,80 +192,81 @@ export function ProposeDialog({ open, onOpenChange, mode }: Props) {
           {ta('dialog.description')}
         </DialogDescription>
 
-        <form ref={formRef} onSubmit={(e) => void handleSubmit(e)} onFocus={initDates}>
-          <div className="mb-4">
-            <label htmlFor="reason" className={labelClass}>
-              {ta('dialog.reason')}
-            </label>
-            <Textarea
-              id="reason"
-              name="reason"
-              rows={2}
-              required
-              maxLength={2000}
-              placeholder={ta('dialog.reasonPlaceholder')}
-              className={`min-h-0 ${fieldClass}`}
-              defaultValue={mode === 'edit' ? (amendment?.reason ?? '') : ''}
-            />
-          </div>
+        <Form
+          resolver={zodResolver(proposeSchema(ta))}
+          defaultValues={defaultValues}
+          onSubmit={handleSubmit}
+        >
+          <Form.Control name="reason" label={ta('dialog.reason')}>
+            {(field) => (
+              <Textarea
+                {...field}
+                rows={2}
+                maxLength={2000}
+                placeholder={ta('dialog.reasonPlaceholder')}
+                className={`min-h-0 ${fieldClass}`}
+              />
+            )}
+          </Form.Control>
 
-          {fields.map((field) => {
-            if (DATE_FIELDS.has(field)) {
-              const val = field === 'startDate' ? startDate : endDate
-              const setVal = field === 'startDate' ? setStartDate : setEndDate
-              const minDate =
-                field === 'endDate' && startDate ? new Date(`${startDate}T00:00:00`) : undefined
+          {fields.map((fieldName) => {
+            if (DATE_FIELDS.has(fieldName)) {
               return (
-                <div key={field} className="mb-4">
-                  <label className={labelClass}>{te(`agreement.rows.${field}`)}</label>
-                  <DatePicker
-                    id={field}
-                    value={val || prefill(field)}
-                    onChange={setVal}
-                    captionLayout="dropdown"
-                    startMonth={minDate}
-                    placeholder={te(`agreement.rows.${field}`)}
-                  />
-                </div>
+                <Form.Control
+                  key={fieldName}
+                  name={fieldName as keyof ProposeValues}
+                  label={te(`agreement.rows.${fieldName}`)}
+                >
+                  {(field) => (
+                    <DatePicker
+                      id={fieldName}
+                      value={field.value as string}
+                      onChange={field.onChange}
+                      captionLayout="dropdown"
+                      placeholder={te(`agreement.rows.${fieldName}`)}
+                    />
+                  )}
+                </Form.Control>
               )
             }
 
-            const isNum = field in NUM_FIELDS
-            const isTextarea = field in TEXTAREA_FIELDS
+            const isNum = fieldName in NUM_FIELDS
+            const isTextarea = fieldName in TEXTAREA_FIELDS
 
             return (
-              <div key={field} className="mb-4">
-                <label htmlFor={field} className={labelClass}>
-                  {te(`agreement.rows.${field}`)}
-                </label>
-                {isTextarea ? (
-                  <Textarea
-                    id={field}
-                    name={field}
-                    rows={2}
-                    maxLength={TEXTAREA_FIELDS[field]}
-                    className={`min-h-0 ${fieldClass}`}
-                    defaultValue={prefill(field)}
-                  />
-                ) : (
-                  <Input
-                    id={field}
-                    name={field}
-                    type={isNum ? 'number' : 'text'}
-                    min={isNum ? NUM_FIELDS[field] : undefined}
-                    step={isNum ? 1 : undefined}
-                    maxLength={TEXT_MAX[field]}
-                    className={fieldClass}
-                    defaultValue={prefill(field)}
-                  />
-                )}
-              </div>
+              <Form.Control
+                key={fieldName}
+                name={fieldName as keyof ProposeValues}
+                label={te(`agreement.rows.${fieldName}`)}
+              >
+                {(field) =>
+                  isTextarea ? (
+                    <Textarea
+                      {...field}
+                      rows={2}
+                      maxLength={TEXTAREA_FIELDS[fieldName]}
+                      className={`min-h-0 ${fieldClass}`}
+                    />
+                  ) : (
+                    <Input
+                      {...field}
+                      type={isNum ? 'number' : 'text'}
+                      min={isNum ? NUM_FIELDS[fieldName] : undefined}
+                      step={isNum ? 1 : undefined}
+                      maxLength={TEXT_MAX[fieldName]}
+                      className={fieldClass}
+                    />
+                  )
+                }
+              </Form.Control>
             )
           })}
 
           {terms?.cashDepositEgp != null && (
             <div className="mb-4 opacity-60">
-              <span className={labelClass}>{te('agreement.rows.cashDeposit')}</span>
+              <span className="mb-[7px] block font-display text-[18px]">
+                {te('agreement.rows.cashDeposit')}
+              </span>
               <p className="font-body text-[15px] font-medium text-soft">
                 {terms.cashDepositEgp} EGP
               </p>
@@ -258,7 +287,6 @@ export function ProposeDialog({ open, onOpenChange, mode }: Props) {
               shape="round"
               effect="3d"
               className="font-extrabold"
-              disabled={submitting}
             >
               {ta('dialog.send')}
             </Button>
@@ -272,7 +300,7 @@ export function ProposeDialog({ open, onOpenChange, mode }: Props) {
               {ta('dialog.cancel')}
             </Button>
           </div>
-        </form>
+        </Form>
       </DialogContent>
     </Dialog>
   )

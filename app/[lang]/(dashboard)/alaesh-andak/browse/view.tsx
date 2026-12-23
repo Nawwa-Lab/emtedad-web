@@ -24,7 +24,7 @@ import {
   toAlaeshCardData,
 } from '../listing'
 
-const markets: AlaeshMarket[] = ['namliya', 'khalis', 'public']
+const markets: AlaeshMarket[] = ['namliya', 'khalis']
 
 export function BrowseView({ listings }: { listings: AlaeshListing[] }) {
   const t = useTranslations('alaesh')

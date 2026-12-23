@@ -1,18 +1,48 @@
 'use client'
 
+import { Form } from '@/components/Form'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useRouter } from '@/i18n/navigation'
 import { agreementsApi } from '@/services/agreements/api'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
+import { z } from 'zod'
 import { useExchange } from '../../layout'
 
 const fieldClass = 'py-3 px-4 text-[15.5px] font-medium'
-const labelClass = 'mb-[7px] block font-display text-[18px]'
 const duoClass = 'grid grid-cols-2 gap-3.5 max-[620px]:grid-cols-1'
+
+function agreementSchema(t: (key: string) => string) {
+  return z
+    .object({
+      deliverables: z.string().min(1, t('validation.deliverablesRequired')),
+      quantity: z.string(),
+      duration: z.string(),
+      startDate: z.string(),
+      endDate: z.string(),
+      value: z.string().min(1, t('validation.valueRequired')),
+      specialTerms: z.string(),
+    })
+    .superRefine((data, ctx) => {
+      const num = Number(data.value)
+      if (data.value && (isNaN(num) || num <= 0)) {
+        ctx.addIssue({ code: 'custom', path: ['value'], message: t('validation.valuePositive') })
+      }
+      if (data.startDate && data.endDate && data.startDate >= data.endDate) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['endDate'],
+          message: t('validation.endAfterStart'),
+        })
+      }
+    })
+}
+
+type AgreementValues = z.infer<ReturnType<typeof agreementSchema>>
 
 export default function CreateAgreementPage() {
   const { id } = useExchange()
@@ -22,7 +52,7 @@ export default function CreateAgreementPage() {
 
   const back = () => router.push(`/exchange/${id}/agreement`)
 
-  const handleSubmit = async (formData: FormData) => {
+  const handleSubmit = async (data: AgreementValues) => {
     if (!id || submitting) return
     setSubmitting(true)
     try {
@@ -31,13 +61,13 @@ export default function CreateAgreementPage() {
         revision: 0,
         reason: '',
         terms: {
-          deliverables: (formData.get('deliverables') as string) || undefined,
-          quantity: (formData.get('quantity') as string) || undefined,
-          duration: (formData.get('duration') as string) || undefined,
-          startDate: (formData.get('startDate') as string) || undefined,
-          endDate: (formData.get('endDate') as string) || undefined,
-          shahamhamValue: Number(formData.get('value')) || undefined,
-          conditions: (formData.get('specialTerms') as string) || undefined,
+          deliverables: data.deliverables || undefined,
+          quantity: data.quantity || undefined,
+          duration: data.duration || undefined,
+          startDate: data.startDate || undefined,
+          endDate: data.endDate || undefined,
+          shahamhamValue: Number(data.value) || undefined,
+          conditions: data.specialTerms || undefined,
         },
       })
       router.push(`/exchange/${id}/agreement`)
@@ -58,105 +88,103 @@ export default function CreateAgreementPage() {
         <DialogTitle className="text-[31px] leading-[1.25]">{t('title')}</DialogTitle>
         <DialogDescription className="mb-[22px] text-[16px]">{t('subtitle')}</DialogDescription>
 
-        <form
-          onSubmit={(e) => {
-            e.preventDefault()
-            void handleSubmit(new FormData(e.currentTarget))
+        <Form
+          resolver={zodResolver(agreementSchema(t))}
+          defaultValues={{
+            deliverables: '',
+            quantity: '',
+            duration: '',
+            startDate: '',
+            endDate: '',
+            value: '٥٥',
+            specialTerms: '',
           }}
+          onSubmit={handleSubmit}
         >
-          <div className="mb-4">
-            <label htmlFor="deliverables" className={labelClass}>
-              {t('fields.deliverables')}
-            </label>
-            <Textarea
-              id="deliverables"
-              name="deliverables"
-              rows={3}
-              placeholder={t('placeholders.deliverables')}
-              className={`min-h-0 ${fieldClass}`}
-            />
+          <Form.Control name="deliverables" label={t('fields.deliverables')}>
+            {(field) => (
+              <Textarea
+                {...field}
+                rows={3}
+                placeholder={t('placeholders.deliverables')}
+                className={`min-h-0 ${fieldClass}`}
+              />
+            )}
+          </Form.Control>
+
+          <div className={duoClass}>
+            <Form.Control name="quantity" label={t('fields.quantity')}>
+              {(field) => (
+                <Input
+                  {...field}
+                  type="text"
+                  placeholder={t('placeholders.quantity')}
+                  className={fieldClass}
+                />
+              )}
+            </Form.Control>
+            <Form.Control name="duration" label={t('fields.duration')}>
+              {(field) => (
+                <Input
+                  {...field}
+                  type="text"
+                  placeholder={t('placeholders.duration')}
+                  className={fieldClass}
+                />
+              )}
+            </Form.Control>
           </div>
 
           <div className={duoClass}>
-            <div className="mb-4">
-              <label htmlFor="quantity" className={labelClass}>
-                {t('fields.quantity')}
-              </label>
-              <Input
-                id="quantity"
-                name="quantity"
-                type="text"
-                placeholder={t('placeholders.quantity')}
-                className={fieldClass}
-              />
-            </div>
-            <div className="mb-4">
-              <label htmlFor="duration" className={labelClass}>
-                {t('fields.duration')}
-              </label>
-              <Input
-                id="duration"
-                name="duration"
-                type="text"
-                placeholder={t('placeholders.duration')}
-                className={fieldClass}
-              />
-            </div>
+            <Form.Control name="startDate" label={t('fields.startDate')}>
+              {(field) => (
+                <Input
+                  {...field}
+                  type="text"
+                  placeholder={t('placeholders.startDate')}
+                  className={fieldClass}
+                />
+              )}
+            </Form.Control>
+            <Form.Control name="endDate" label={t('fields.endDate')}>
+              {(field) => (
+                <Input
+                  {...field}
+                  type="text"
+                  placeholder={t('placeholders.endDate')}
+                  className={fieldClass}
+                />
+              )}
+            </Form.Control>
           </div>
 
-          <div className={duoClass}>
-            <div className="mb-4">
-              <label htmlFor="startDate" className={labelClass}>
-                {t('fields.startDate')}
-              </label>
-              <Input
-                id="startDate"
-                name="startDate"
-                type="text"
-                placeholder={t('placeholders.startDate')}
-                className={fieldClass}
-              />
-            </div>
-            <div className="mb-4">
-              <label htmlFor="endDate" className={labelClass}>
-                {t('fields.endDate')}
-              </label>
-              <Input
-                id="endDate"
-                name="endDate"
-                type="text"
-                placeholder={t('placeholders.endDate')}
-                className={fieldClass}
-              />
-            </div>
-          </div>
+          <Form.Control name="value" label={t('fields.value')}>
+            {(field) => (
+              <>
+                <Input {...field} type="text" className={fieldClass} />
+                <div className="mt-1.5 flex items-start gap-3 rounded-card border-[2.5px] border-ink bg-paper px-4 py-[13px]">
+                  <b className="shrink-0 font-display text-[16px]">{t('vat.label')}</b>
+                  <p className="font-body text-[14.5px]/[1.8] font-medium text-soft">
+                    {t('vat.text')}
+                  </p>
+                </div>
+              </>
+            )}
+          </Form.Control>
 
-          <div className="mb-4">
-            <label htmlFor="value" className={labelClass}>
-              {t('fields.value')}
-            </label>
-            <Input id="value" name="value" type="text" defaultValue="٥٥" className={fieldClass} />
-            <div className="mt-1.5 flex items-start gap-3 rounded-card border-[2.5px] border-ink bg-paper px-4 py-[13px]">
-              <b className="shrink-0 font-display text-[16px]">{t('vat.label')}</b>
-              <p className="font-body text-[14.5px]/[1.8] font-medium text-soft">{t('vat.text')}</p>
-            </div>
-          </div>
-
-          <div className="mb-4">
-            <label htmlFor="specialTerms" className={labelClass}>
-              {t('fields.specialTerms')}{' '}
-              <span className="font-body text-[14px] font-medium text-soft">
-                {t('fields.specialTermsOptional')}
-              </span>
-            </label>
-            <Textarea
-              id="specialTerms"
-              name="specialTerms"
-              rows={2}
-              placeholder={t('placeholders.specialTerms')}
-              className={`min-h-0 ${fieldClass}`}
-            />
-          </div>
+          <Form.Control
+            name="specialTerms"
+            label={`${t('fields.specialTerms')} ${t('fields.specialTermsOptional')}`}
+          >
+            {(field) => (
+              <Textarea
+                {...field}
+                rows={2}
+                placeholder={t('placeholders.specialTerms')}
+                className={`min-h-0 ${fieldClass}`}
+              />
+            )}
+          </Form.Control>
 
           <div className="mt-[22px] flex flex-wrap gap-3 border-t-[3px] border-dashed border-ink pt-[18px]">
             <Button
@@ -176,7 +204,7 @@ export default function CreateAgreementPage() {
               {t('actions.cancel')}
             </Button>
           </div>
-        </form>
+        </Form>
       </DialogContent>
     </Dialog>
   )

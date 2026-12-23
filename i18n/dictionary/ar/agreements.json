@@ -75,7 +75,11 @@
       "reasonPlaceholder": "يساعد الطرف التاني يفهم بسرعة",
       "send": "ابعت التعديل للطرف التاني",
       "cancel": "إلغاء",
-      "close": "إغلاق"
+      "close": "إغلاق",
+      "validation": {
+        "reasonRequired": "سبب التعديل مطلوب",
+        "endAfterStart": "تاريخ التسليم لازم يكون بعد تاريخ البدء"
+      }
     },
     "amendments": {
       "title": "تعديلات على الاتفاق",

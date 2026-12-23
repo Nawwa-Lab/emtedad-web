@@ -13,6 +13,7 @@ const alaesh = createAlaeshRequestSchema({
   marketRequired: 'market',
   timeframeRequired: 'timeframe',
   timeframeInvalid: 'timeframeInvalid',
+  timeframeToAfterFrom: 'toAfterFrom',
   positiveNumber: 'positive',
 })
 

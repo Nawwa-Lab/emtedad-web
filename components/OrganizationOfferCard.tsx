@@ -138,15 +138,25 @@ export function OrganizationOfferCard({
         >
           {listing.price != null && (
             <div className="flex flex-wrap items-baseline gap-1.25">
-              <span className="flex flex-row items-end gap-1">
-                <span className="font-display text-[34px] leading-none">
-                  {formatNumber(listing.price, { locale })}
+              {Number(listing.price) === 0 ? (
+                <span className="font-display text-[25px] leading-none text-red">
+                  {global('free')}
                 </span>
-                <small className="font-display text-[16px] text-red">{global('currency')}</small>
-              </span>
-              <span className="font-body text-soft text-[12.5px]/[1.6] font-semibold">
-                {t('vat')}
-              </span>
+              ) : (
+                <>
+                  <span className="flex flex-row items-end gap-1">
+                    <span className="font-display text-[34px] leading-none">
+                      {formatNumber(listing.price, { locale })}
+                    </span>
+                    <small className="font-display text-[16px] text-red">
+                      {global('currency')}
+                    </small>
+                  </span>
+                  <span className="font-body text-soft text-[12.5px]/[1.6] font-semibold">
+                    {t('vat')}
+                  </span>
+                </>
+              )}
             </div>
           )}
           <div className="flex flex-wrap items-center gap-2">
@@ -201,7 +211,12 @@ export function OrganizationOfferCard({
             {listing.price != null && (
               <DetailFact
                 label={t('details.value')}
-                value={`${formatNumber(listing.price, { locale })} ${global('currency')}`}
+                value={
+                  Number(listing.price) === 0
+                    ? global('free')
+                    : `${formatNumber(listing.price, { locale })} ${global('currency')}`
+                }
+                free={Number(listing.price) === 0}
               />
             )}
             {listing.details?.facts.map(([label, value]) => (
@@ -270,11 +285,13 @@ export function OrganizationOfferCard({
   )
 }
 
-function DetailFact({ label, value }: { label: string; value: string }) {
+function DetailFact({ label, value, free }: { label: string; value: string; free?: boolean }) {
   return (
     <div className="rounded-card border-[2.5px] border-ink bg-paper p-4">
       <p className="font-body text-[13px] font-bold text-soft">{label}</p>
-      <p className="mt-1 font-display text-[22px] leading-[1.3]">{value}</p>
+      <p className={`mt-1 font-display text-[22px] leading-[1.3]${free ? ' text-red' : ''}`}>
+        {value}
+      </p>
     </div>
   )
 }

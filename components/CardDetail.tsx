@@ -1,9 +1,9 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
-import { DialogContent, DialogDescription, DialogHeader, DialogClose } from '@/components/ui/dialog'
+import { Button } from '@/components/ui/button'
+import { DialogClose, DialogContent, DialogDescription, DialogHeader } from '@/components/ui/dialog'
 import { usePathname } from '@/i18n/navigation'
 import { StatusBadge, type Rating } from './StatusBadge'
-import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardTitle } from './ui/card'
 
 export type ServiceDetailCards = {
@@ -78,8 +78,13 @@ export function CardDetails({ detail, badgeVariant }: CardDetailsProps) {
       <CardContent className="grid grid-cols-1 md:grid-cols-3 gap-3.5 mt-5.5">
         <Card className="bg-paper p-4 min-w-0" effect="flat">
           <CardTitle className="text-[13px] text-soft">{firstCard.title}</CardTitle>
-          <div className="font-display text-[22px] mt-1.25 leading-[1.3]">
-            {firstCard.price} <span className="font-display text-[22px]">{firstCard.currency}</span>
+          <div
+            className={`font-display text-[22px] mt-1.25 leading-[1.3]${!firstCard.currency ? ' text-red' : ''}`}
+          >
+            {firstCard.price}{' '}
+            {firstCard.currency && (
+              <span className="font-display text-[22px]">{firstCard.currency}</span>
+            )}
           </div>
         </Card>
 

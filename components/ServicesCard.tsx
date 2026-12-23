@@ -79,6 +79,7 @@ type ServiceCardProps = VariantProps<typeof cardStyles> & {
   actionLabel?: string
   hideCurrency?: boolean
   hidePriceNote?: boolean
+  freeLabel?: string
   note?: string
   /** Panel-32 browse layout: price foot + separate acts row under the card. */
   actions?: ServiceCardAction[]
@@ -113,6 +114,7 @@ export function ServiceCard({
   actionLabel,
   hideCurrency = false,
   hidePriceNote = false,
+  freeLabel,
   note,
   actions,
   expandAriaLabel = 'Expand',
@@ -131,7 +133,15 @@ export function ServiceCard({
   const router = useRouter()
   const pathname = usePathname()
   const t = useTranslations('namliyaBrowse')
+  const global = useTranslations('global')
   const browse = Boolean(actions?.length)
+  const isFree =
+    freeLabel ??
+    (hideCurrency && hidePriceNote
+      ? price
+      : /^[0٠]$/.test(String(price))
+        ? global('free')
+        : undefined)
 
   const resolvedBadgeVariant =
     badgeVariant ?? (pathname.startsWith('/namliya/service-offers') ? 'blue' : 'gold')
@@ -388,36 +398,42 @@ export function ServiceCard({
             browse ? 'flex flex-1 flex-wrap items-baseline gap-x-2.5 gap-y-1' : 'block flex-1',
           )}
         >
-          <span
-            className={
-              browse
-                ? `font-display leading-none font-features-['tnum'] ${hideCurrency && hidePriceNote ? 'text-[26px]' : 'text-[34px]'}`
-                : "font-extrabold text-[34px] font-features-['tnum'] font-body text-ink"
-            }
-          >
-            {price}
-            {!hideCurrency && (
-              <small
+          {isFree ? (
+            <span className="font-display text-[34px] text-red">{isFree}</span>
+          ) : (
+            <>
+              <span
                 className={
                   browse
-                    ? 'font-display font-semibold text-[16px] text-red ms-1.25'
-                    : 'font-display font-semibold text-[16px] text-red scroll-ms-0.75 ms-1.25'
+                    ? `font-display leading-none font-features-['tnum'] ${hideCurrency && hidePriceNote ? 'text-[26px]' : 'text-[34px]'}`
+                    : "font-extrabold text-[34px] font-features-['tnum'] font-body text-ink"
                 }
               >
-                {t('currency')}
-              </small>
-            )}
-          </span>
-          {!hidePriceNote && (
-            <span
-              className={
-                browse
-                  ? 'font-body text-[18px] text-ink'
-                  : 'block font-semibold text-[12.5px] text-soft leading-[1.6] mt-1.25'
-              }
-            >
-              {t('vatNote')}
-            </span>
+                {price}
+                {!hideCurrency && (
+                  <small
+                    className={
+                      browse
+                        ? 'font-display font-semibold text-[16px] text-red ms-1.25'
+                        : 'font-display font-semibold text-[16px] text-red scroll-ms-0.75 ms-1.25'
+                    }
+                  >
+                    {t('currency')}
+                  </small>
+                )}
+              </span>
+              {!hidePriceNote && (
+                <span
+                  className={
+                    browse
+                      ? 'font-body text-[18px] text-ink'
+                      : 'block font-semibold text-[12.5px] text-soft leading-[1.6] mt-1.25'
+                  }
+                >
+                  {t('vatNote')}
+                </span>
+              )}
+            </>
           )}
         </span>
         {!browse && spotsLeft && (

@@ -316,6 +316,7 @@
     "deleteButton": "احذف",
     "note": "<b>الاعتماد للمديرين بس</b>. أعضاء الفريق يقدروا يعدّلوا مسوداتهم لحد ما تتعتمد أو تترفض — وبعد النشر التعديل بيرجعلكم.",
     "backToDrafts": "ارجع للمسودات",
+    "rejectedBecause": "<b>المسودة اترفضت بسبب:</b> {reason}",
     "rejectionReason": "سبب الرفض",
     "rejectButton": "ارفض",
     "rejectDialogTitle": "رفض المسودة",

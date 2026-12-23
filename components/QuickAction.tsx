@@ -2,12 +2,14 @@
 
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
+import { useUser } from '@/contexts/UserContext'
 import { Link, usePathname } from '@/i18n/navigation'
 import CirclesIcon from '@/icons/circles.svg'
 import PlantIcon from '@/icons/plant.svg'
@@ -16,7 +18,6 @@ import { cn } from 'cn'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { buttonVariants } from './ui/button'
-import { useUser } from '@/contexts/UserContext'
 
 const destinations = [
   {
@@ -88,13 +89,12 @@ export function QuickAction() {
               </p>
               <div className="mt-4 flex flex-wrap gap-2 border-t-[2.5px] border-dashed border-ink pt-3.5">
                 {destination.actions.map(([label, href]) => (
-                  <Link
+                  <DialogClose
                     key={label}
-                    href={href}
                     className="rounded-full border-[2.5px] border-ink bg-surface px-[15px] py-1.75 font-body text-sm font-bold text-ink hover:bg-red hover:text-surface"
                   >
-                    {t(`actions.${label}`)}
-                  </Link>
+                    <Link href={href}>{t(`actions.${label}`)}</Link>
+                  </DialogClose>
                 ))}
               </div>
             </section>

@@ -1,28 +1,38 @@
 'use client'
 
+import { Form } from '@/components/Form'
 import { RoleRouteGuard } from '@/components/RoleRouteGuard'
 import { Button } from '@/components/ui/button'
 import { DatePicker } from '@/components/ui/date-picker'
 import { Input } from '@/components/ui/input'
-import { TimePicker } from '@/components/ui/time-picker'
 import { Textarea } from '@/components/ui/textarea'
+import { TimePicker } from '@/components/ui/time-picker'
 import { toast } from '@/components/ui/toast'
 import { useUser } from '@/contexts/UserContext'
 import { Link, useRouter } from '@/i18n/navigation'
 import KeyIcon from '@/icons/key.svg'
 import LanternIcon from '@/icons/lantern.svg'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { ChevronLeft } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { use, useState, type FormEvent } from 'react'
-
-const labelClass = 'mb-[9px] block font-body text-[15px] font-bold text-soft'
-
-const fieldClass = 'mb-5'
+import { use } from 'react'
+import { z } from 'zod'
 
 const iconClass = 'grid h-[34px] w-8 shrink-0 place-items-center overflow-hidden'
 
 const imageClass = 'max-h-full max-w-full object-contain'
+
+function meetingSchema(t: (key: string) => string) {
+  return z.object({
+    title: z.string().min(1, t('validation.titleRequired')),
+    date: z.string().min(1, t('validation.dateRequired')),
+    time: z.string().min(1, t('validation.timeRequired')),
+    place: z.string().min(1, t('validation.placeRequired')),
+    agenda: z.string().min(1, t('validation.agendaRequired')),
+    capacity: z.string(),
+  })
+}
 
 export default function CreateNetworkMeetingPage({
   params,
@@ -31,22 +41,12 @@ export default function CreateNetworkMeetingPage({
   const t = useTranslations('announcements.meetingHost')
   const router = useRouter()
   const { user } = useUser()
-  const [title, setTitle] = useState('')
-  const [date, setDate] = useState('')
-  const [time, setTime] = useState('')
-  const [place, setPlace] = useState('')
-  const [agenda, setAgenda] = useState('')
-  const [capacity, setCapacity] = useState('')
   const organization = user?.org?.legalName ?? ''
 
   const back = () => router.push(`/maktab/meetings/${id}`)
 
-  const publish = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (!title.trim() || !date || !time || !place.trim() || !agenda.trim()) {
-      toast.add({ title: t('invalidTitle'), type: 'error' })
-      return
-    }
+  const publish = (_data: z.infer<ReturnType<typeof meetingSchema>>) => {
+    console.log(_data)
     toast.add({ title: t('publishedToast') })
     back()
   }
@@ -86,82 +86,54 @@ export default function CreateNetworkMeetingPage({
             {t('publishSub', { org: organization })}
           </p>
 
-          <form onSubmit={publish}>
-            <div className={fieldClass}>
-              <label className={labelClass} htmlFor="title">
-                {t('titleLabel')}
-              </label>
-              <Input
-                id="title"
-                type="text"
-                value={title}
-                onChange={(event) => setTitle(event.target.value)}
-                placeholder={t('titlePlaceholder')}
-              />
-            </div>
+          <Form
+            resolver={zodResolver(meetingSchema(t))}
+            defaultValues={{ title: '', date: '', time: '', place: '', agenda: '', capacity: '' }}
+            onSubmit={publish}
+          >
+            <Form.Control name="title" label={t('titleLabel')}>
+              {(field) => <Input {...field} type="text" placeholder={t('titlePlaceholder')} />}
+            </Form.Control>
 
             <div className="grid grid-cols-3 gap-4.5 max-[620px]:grid-cols-1">
-              <div className={fieldClass}>
-                <label className={labelClass} htmlFor="date">
-                  {t('dateLabel')}
-                </label>
-                <DatePicker
-                  id="date"
-                  value={date}
-                  onChange={setDate}
-                  placeholder={t('datePlaceholder')}
-                />
-              </div>
-              <div className={fieldClass}>
-                <label className={labelClass} htmlFor="time">
-                  {t('timeLabel')}
-                </label>
-                <TimePicker
-                  id="time"
-                  value={time}
-                  onChange={setTime}
-                  placeholder={t('timePlaceholder')}
-                />
-              </div>
-              <div className={fieldClass}>
-                <label className={labelClass} htmlFor="place">
-                  {t('placeLabel')}
-                </label>
-                <Input
-                  id="place"
-                  type="text"
-                  value={place}
-                  onChange={(event) => setPlace(event.target.value)}
-                  placeholder={t('placePlaceholder')}
-                />
-              </div>
+              <Form.Control name="date" label={t('dateLabel')}>
+                {(field) => (
+                  <DatePicker
+                    id="date"
+                    value={field.value}
+                    onChange={field.onChange}
+                    placeholder={t('datePlaceholder')}
+                  />
+                )}
+              </Form.Control>
+              <Form.Control name="time" label={t('timeLabel')}>
+                {(field) => (
+                  <TimePicker
+                    id="time"
+                    value={field.value}
+                    onChange={field.onChange}
+                    placeholder={t('timePlaceholder')}
+                  />
+                )}
+              </Form.Control>
+              <Form.Control name="place" label={t('placeLabel')}>
+                {(field) => <Input {...field} type="text" placeholder={t('placePlaceholder')} />}
+              </Form.Control>
             </div>
 
-            <div className={fieldClass}>
-              <label className={labelClass} htmlFor="agenda">
-                {t('agendaLabel')}
-              </label>
-              <Textarea
-                id="agenda"
-                value={agenda}
-                onChange={(event) => setAgenda(event.target.value)}
-                placeholder={t('agendaPlaceholder')}
-                className="min-h-32.5 resize-y"
-              />
-            </div>
+            <Form.Control name="agenda" label={t('agendaLabel')}>
+              {(field) => (
+                <Textarea
+                  {...field}
+                  placeholder={t('agendaPlaceholder')}
+                  className="min-h-32.5 resize-y"
+                />
+              )}
+            </Form.Control>
 
-            <div className={fieldClass}>
-              <label className={labelClass} htmlFor="capacity">
-                {t('capacityLabel')}
-              </label>
-              <Input
-                id="capacity"
-                type="text"
-                value={capacity}
-                onChange={(event) => setCapacity(event.target.value)}
-                placeholder={t('capacityPlaceholder')}
-              />
-            </div>
+            <Form.Control name="capacity" label={t('capacityLabel')}>
+              {(field) => <Input {...field} type="text" placeholder={t('capacityPlaceholder')} />}
+            </Form.Control>
 
             <div className="mt-4 flex items-start gap-3.25 rounded-card border-[2.5px] border-dashed border-ink bg-paper px-4.5 py-3.75">
               <span className="grid h-7.5 w-7 shrink-0 place-items-center overflow-hidden">
@@ -182,7 +154,7 @@ export default function CreateNetworkMeetingPage({
                 {t('backAction')}
               </Button>
             </div>
-          </form>
+          </Form>
         </section>
       </div>
     </RoleRouteGuard>

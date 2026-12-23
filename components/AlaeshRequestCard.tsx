@@ -37,6 +37,7 @@ export type AlaeshRequestCardData = {
   timeframeLabel: string
   timeframeShortLabel: string
   conversationId?: string | null
+  exchangeId?: string | null
 }
 
 type CardMode = 'browse' | 'mine'
@@ -45,20 +46,22 @@ export function AlaeshRequestCard({
   request,
   mode,
   onExpand,
-  onMockAction,
   onWithdraw,
   onIncreaseValue,
+  onRepublish,
   withdrawing = false,
   increasing = false,
+  republishing = false,
 }: {
   request: AlaeshRequestCardData
   mode: CardMode
   onExpand: (request: AlaeshRequestCardData) => void
-  onMockAction?: (action: string) => void
   onWithdraw?: (request: AlaeshRequestCardData) => void
   onIncreaseValue?: (request: AlaeshRequestCardData) => void
+  onRepublish?: (request: AlaeshRequestCardData) => void
   withdrawing?: boolean
   increasing?: boolean
+  republishing?: boolean
 }) {
   const t = useTranslations('alaesh')
   const global = useTranslations('global')
@@ -131,13 +134,17 @@ export function AlaeshRequestCard({
       </div>
 
       <div className="mt-3.5 flex items-end border-t-[2.5px] border-dashed border-ink pt-3.75">
-        <span className="me-auto font-display text-[36px]/[1] flex gap-2 items-center">
-          <span>{n(request.value)}</span>
-          <small className="text-base text-red">{global('currency')}</small>
-          <span className="mt-1 block font-body text-[16px] font-bold text-soft">
-            {t('card.tax', { percent: n(request.taxPercent) })}
+        {request.value === 0 ? (
+          <span className="me-auto font-display text-[36px]/[1] text-red">{global('free')}</span>
+        ) : (
+          <span className="me-auto font-display text-[36px]/[1] flex gap-2 items-center">
+            <span>{n(request.value)}</span>
+            <small className="text-base text-red">{global('currency')}</small>
+            <span className="mt-1 block font-body text-[16px] font-bold text-soft">
+              {t('card.tax', { percent: n(request.taxPercent) })}
+            </span>
           </span>
-        </span>
+        )}
       </div>
 
       <div className="mt-3.5 flex flex-wrap gap-2.25">
@@ -153,35 +160,32 @@ export function AlaeshRequestCard({
               {t('actions.viewRequest')}
             </Link>
           </>
-        ) : request.state === 'converted' ? (
+        ) : request.state === 'converted' && request.exchangeId ? (
           <>
-            <Button
-              size="sm"
-              variant="outline"
-              effect="flat"
-              onClick={() => onMockAction?.('/namliya/my-asks')}
+            <Link
+              href={`/exchange/${request.exchangeId}/conversation`}
+              className={buttonVariants({ variant: 'outline', size: 'sm', effect: 'flat' })}
             >
               {t('actions.viewExchange')}
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              effect="flat"
-              onClick={() =>
-                request.conversationId &&
-                onMockAction?.(`/maktab/messages/${request.conversationId}`)
-              }
+            </Link>
+            <Link
+              href={`/exchange/${request.exchangeId}/agreement`}
+              className={buttonVariants({ variant: 'outline', size: 'sm', effect: 'flat' })}
             >
               {t('actions.viewAgreement')}
-            </Button>
+            </Link>
           </>
         ) : request.state === 'withdrawn' ? (
-          <Link
-            href="/alaesh-andak/request/create"
-            className={buttonVariants({ variant: 'outline', size: 'sm', effect: 'flat' })}
+          <Button
+            size="sm"
+            variant="outline"
+            effect="flat"
+            disabled={republishing}
+            loading={republishing}
+            onClick={() => onRepublish?.(request)}
           >
             {t('actions.republish')}
-          </Link>
+          </Button>
         ) : (
           <>
             {request.replies > 0 && (
@@ -255,7 +259,10 @@ export function AlaeshRequestDialog({
 
   if (!request) return null
 
-  const valueFact = [t('dialog.value'), `${n(request.value)} ${global('currency')}`]
+  const valueFact = [
+    t('dialog.value'),
+    request.value === 0 ? global('free') : `${n(request.value)} ${global('currency')}`,
+  ]
   const timeframeFact = [t('dialog.timeframe'), request.timeframeShortLabel]
   const repliesFact = [
     t('dialog.replies'),

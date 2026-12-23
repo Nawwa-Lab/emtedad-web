@@ -69,6 +69,7 @@ export interface MyOfferCardProps {
   closeLabel?: string
   whatTheyAskedLabel?: string
   vatNote?: string
+  freeLabel?: string
   infoLabels?: Record<string, string>
   onAction?: (key: string, id: string) => void
   animated?: boolean
@@ -94,11 +95,14 @@ export function DataCard({
   closeLabel = 'اقفل',
   whatTheyAskedLabel = 'اللي طلبوه',
   vatNote = '+ ١٤٪ ض.ق.م',
+  freeLabel,
   infoLabels = {},
   animated = true,
   onAction,
 }: MyOfferCardProps) {
   const t = useTranslations('namliyaMyOffers')
+  const global = useTranslations('global')
+  const isFree = freeLabel ?? (/^[0٠]$/.test(price) ? global('free') : undefined)
 
   const listItems =
     details?.items || details?.whatTheyAsked || details?.whatYouGet || details?.whatsLeft || []
@@ -186,8 +190,8 @@ export function DataCard({
                 cards: {
                   firstCard: {
                     title: valueLabel,
-                    price: price,
-                    currency: currencyLabel,
+                    price: isFree ?? price,
+                    currency: isFree ? '' : currencyLabel,
                   },
                   restCards: [secondFact, thirdFact],
                 },
@@ -253,11 +257,17 @@ export function DataCard({
       </div>
 
       <div className="flex items-center gap-3 mt-4 pt-1 border-t-[2.5px] border-dashed border-ink">
-        <span className="font-display text-[34px]">
-          {price}
-          <small className="text-[16px] text-red ms-1">{currencyLabel}</small>
-        </span>
-        <span className="text-[17px] text-ink font-body">{vatNote}</span>
+        {isFree ? (
+          <span className="font-display text-[34px] text-red">{isFree}</span>
+        ) : (
+          <>
+            <span className="font-display text-[34px]">
+              {price}
+              <small className="text-[16px] text-red ms-1">{currencyLabel}</small>
+            </span>
+            <span className="text-[17px] text-ink font-body">{vatNote}</span>
+          </>
+        )}
       </div>
 
       <div className="flex flex-wrap gap-2 mt-1">

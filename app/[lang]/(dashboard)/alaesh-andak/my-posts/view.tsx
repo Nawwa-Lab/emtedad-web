@@ -40,6 +40,7 @@ export function MyPostsView({ listings }: { listings: AlaeshListing[] }) {
   const [withdrawingId, setWithdrawingId] = useState<string | null>(null)
   const [convertingId, setConvertingId] = useState<string | null>(null)
   const [increasingId, setIncreasingId] = useState<string | null>(null)
+  const [republishingId, setRepublishingId] = useState<string | null>(null)
   const n = (value: number) => formatNumber(value, { locale })
 
   const requests: AlaeshRequestCardData[] = listings.map((listing) =>
@@ -129,6 +130,20 @@ export function MyPostsView({ listings }: { listings: AlaeshListing[] }) {
     }
   }
 
+  const republish = async (request: AlaeshRequestCardData) => {
+    if (republishingId) return
+    setRepublishingId(request.id)
+    try {
+      await alaeshApi.republish(request.id)
+      toast.add({ title: t('feedback.republished') })
+      router.refresh()
+    } catch {
+      toast.add({ title: t('feedback.actionFailed'), type: 'error' })
+    } finally {
+      setRepublishingId(null)
+    }
+  }
+
   const convert = async (responseId: string) => {
     if (!selected || convertingId) return
     setConvertingId(responseId)
@@ -192,8 +207,10 @@ export function MyPostsView({ listings }: { listings: AlaeshListing[] }) {
               onMockAction={mockAction}
               onWithdraw={withdraw}
               onIncreaseValue={increaseValue}
+              onRepublish={republish}
               withdrawing={withdrawingId === request.id}
               increasing={increasingId === request.id}
+              republishing={republishingId === request.id}
             />
           ))}
         </div>

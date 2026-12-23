@@ -116,8 +116,6 @@ export default function AgreementPage() {
   const changedFields = pending && amendment ? Object.keys(amendment.changes) : []
   const allDecided = changedFields.length > 0 && changedFields.every((f) => decisions[f])
 
-  const missingFields = agreement?.missingRequiredFields ?? []
-
   const authorName = pending && amendment ? (summary?.[amendment.authorSide]?.name ?? '') : ''
   const counterName =
     pending && amendment

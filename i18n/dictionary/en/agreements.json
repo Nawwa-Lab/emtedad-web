@@ -75,7 +75,11 @@
       "reasonPlaceholder": "Helps the other party understand quickly",
       "send": "Send the change to the other party",
       "cancel": "Cancel",
-      "close": "Close"
+      "close": "Close",
+      "validation": {
+        "reasonRequired": "Reason for the change is required",
+        "endAfterStart": "End date must be after start date"
+      }
     },
     "amendments": {
       "title": "Amendments to the agreement",

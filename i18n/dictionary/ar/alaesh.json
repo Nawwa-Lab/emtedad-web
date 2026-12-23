@@ -27,8 +27,7 @@
       "market": "السوق",
       "markets": {
         "namliya": "على نملية",
-        "khalis": "على خلي خالص",
-        "public": "عضو فريق ← جمهور"
+        "khalis": "على خلي خالص"
       },
       "searchPlaceholder": "ابحث في الطلبات…",
       "searchLabel": "بحث في الطلبات",
@@ -205,13 +204,23 @@
       "published": "اتنشر الطلب.",
       "updated": "اتحفظت التعديلات.",
       "validation": {
-        "timeframeInvalid": "اكتب تاريخًا صحيحًا"
+        "titleRequired": "العنوان مطلوب",
+        "titleMin": "العنوان لازم يكون ٣ حروف على الأقل",
+        "descriptionRequired": "الوصف مطلوب",
+        "descriptionMin": "الوصف لازم يكون ١٠ حروف على الأقل",
+        "categoryRequired": "التصنيف مطلوب",
+        "marketRequired": "اختار السوق",
+        "timeframeRequired": "التاريخ مطلوب",
+        "timeframeInvalid": "اكتب تاريخًا صحيحًا",
+        "timeframeToAfterFrom": "تاريخ النهاية لازم يكون بعد البداية",
+        "positiveNumber": "لازم يكون رقم أكبر من صفر"
       },
       "submitFailed": "مقدرناش نحفظ الطلب. جرّب تاني."
     },
     "feedback": {
       "replySent": "اتبعت ردّك.",
       "withdrawn": "اتسحب الطلب.",
+      "republished": "الطلب اتنشر تاني.",
       "converted": "تم اختيار المقدّم. الطلب اتحوّل لتبادل.",
       "actionFailed": "الإجراء فشل. جرّب تاني.",
       "loadFailed": "مقدرناش نحمّل الردود.",

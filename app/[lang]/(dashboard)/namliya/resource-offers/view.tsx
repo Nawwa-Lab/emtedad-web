@@ -1,8 +1,10 @@
 'use client'
 import { useState } from 'react'
 import { ServiceCard } from '@/components/ServicesCard'
+import { EmptyState } from '@/components/ui/empty-state'
 import type { ResourceOfferCard } from '@/services/namlya'
 import { Input } from '@/components/ui/input'
+import CirclesIcon from '@/icons/circles.svg'
 
 type Card = ResourceOfferCard & { offerId: string; initialSaved: boolean }
 
@@ -27,7 +29,7 @@ export default function NamliyaResourceOffersView({ cards }: { cards: Card[] }) 
       </div>
 
       {filteredCards.length === 0 ? (
-        <p className="text-center font-body font-bold text-ink py-10">لا توجد نتائج</p>
+        <EmptyState icon={CirclesIcon} title="لا توجد نتائج" description="جرّب كلمات بحث مختلفة" />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
           {filteredCards.map((card) => (

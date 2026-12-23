@@ -205,13 +205,23 @@
       "published": "The request was published.",
       "updated": "The changes were saved.",
       "validation": {
-        "timeframeInvalid": "Enter a valid date"
+        "titleRequired": "Title is required",
+        "titleMin": "Title must be at least 3 characters",
+        "descriptionRequired": "Description is required",
+        "descriptionMin": "Description must be at least 10 characters",
+        "categoryRequired": "Category is required",
+        "marketRequired": "Choose a market",
+        "timeframeRequired": "Date is required",
+        "timeframeInvalid": "Enter a valid date",
+        "timeframeToAfterFrom": "End date must be after start date",
+        "positiveNumber": "Must be a positive number"
       },
       "submitFailed": "Could not save the request. Try again."
     },
     "feedback": {
       "replySent": "Your reply was sent.",
       "withdrawn": "The request was withdrawn.",
+      "republished": "The request was republished.",
       "converted": "Provider selected. The request became an exchange.",
       "actionFailed": "The action failed. Try again.",
       "loadFailed": "Could not load replies.",

@@ -130,7 +130,13 @@ export function AlaeshRequestDetailView({
 
         <div className="mt-6 grid gap-3.5 min-[621px]:grid-cols-3">
           <Fact label={t('detail.value')} highlighted>
-            {n(value)} {global('currency')}
+            {value === 0 ? (
+              <span className="text-red">{global('free')}</span>
+            ) : (
+              <>
+                {n(value)} {global('currency')}
+              </>
+            )}
           </Fact>
           <Fact label={t('detail.timeframe')}>{timeframe}</Fact>
           <Fact label={t('detail.market')}>{t(`markets.${market}Short`)}</Fact>
@@ -142,13 +148,21 @@ export function AlaeshRequestDetailView({
           <span className="block font-body text-[15px] font-bold text-surface/90">
             {t('detail.value')}
           </span>
-          <strong className="mt-1 block font-display text-[56px]/[1.05] font-normal">
-            {n(value)}
-            <small className="ms-1.5 text-xl text-gold">{global('currency')}</small>
-          </strong>
-          <span className="mt-1.5 block font-body text-[12.5px] font-semibold text-surface/85">
-            {t('card.taxLong', { percent: n(14) })}
-          </span>
+          {value === 0 ? (
+            <strong className="mt-1 block font-display text-[56px]/[1.05] font-normal text-gold">
+              {global('free')}
+            </strong>
+          ) : (
+            <>
+              <strong className="mt-1 block font-display text-[56px]/[1.05] font-normal">
+                {n(value)}
+                <small className="ms-1.5 text-xl text-gold">{global('currency')}</small>
+              </strong>
+              <span className="mt-1.5 block font-body text-[12.5px] font-semibold text-surface/85">
+                {t('card.taxLong', { percent: n(14) })}
+              </span>
+            </>
+          )}
         </section>
 
         <section className="rounded-panel border-[3px] border-ink bg-surface px-6.5 py-6 shadow-[6px_6px_0] shadow-ink">

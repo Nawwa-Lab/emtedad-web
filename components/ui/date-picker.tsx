@@ -11,7 +11,7 @@ import * as React from 'react'
 export type DateRange = { from?: string; to?: string }
 
 const triggerClassName =
-  'flex w-full items-center gap-2 border-[2.5px] border-ink rounded-field bg-paper py-3.5 px-4.5 font-body font-semibold text-[17px] text-ink outline-none focus-visible:outline focus-visible:outline-auto aria-expanded:outline aria-expanded:outline-auto disabled:border-dashed disabled:cursor-not-allowed disabled:text-soft disabled:bg-paper-dark aria-invalid:border-red'
+  'flex w-full items-center gap-2 border-[2.5px] border-ink rounded-field bg-paper py-3.5 px-4.5 font-body font-semibold text-[17px] text-ink outline-none focus-visible:outline focus-visible:outline-auto aria-expanded:outline aria-expanded:outline-auto disabled:border-dashed disabled:cursor-not-allowed disabled:text-soft disabled:bg-paper-dark aria-invalid:border-red group-data-[invalid=true]/field:border-red-dark'
 
 const popupClassName =
   'z-50 rounded-field border-[2.5px] border-ink bg-paper shadow-[4px_4px_0] shadow-ink data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0'

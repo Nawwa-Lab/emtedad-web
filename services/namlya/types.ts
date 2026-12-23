@@ -265,7 +265,9 @@ function cardDetail(
 ): ServiceDetail {
   const ar = locale === 'ar'
   const currency = ar ? 'شهمهم' : 'SHM'
-  const price = offer.shahamhamValue != null ? formatNumber(offer.shahamhamValue, { locale }) : '٠'
+  const rawValue = offer.shahamhamValue ?? 0
+  const isFree = rawValue === 0
+  const price = isFree ? (ar ? 'مجانًا' : 'Free') : formatNumber(rawValue, { locale })
   const providerName = offer.provider?.name ?? '—'
 
   return {
@@ -273,7 +275,7 @@ function cardDetail(
     title: offer.title,
     desc: offer.description ?? '',
     cards: {
-      firstCard: { title: ar ? 'القيمة' : 'Value', price, currency },
+      firstCard: { title: ar ? 'القيمة' : 'Value', price, currency: isFree ? '' : currency },
       restCards: [
         {
           header: availabilityLabel,

@@ -9,6 +9,7 @@ export function createAlaeshRequestSchema(err: {
   marketRequired: string
   timeframeRequired: string
   timeframeInvalid: string
+  timeframeToAfterFrom: string
   positiveNumber: string
 }) {
   return z
@@ -35,6 +36,16 @@ export function createAlaeshRequestSchema(err: {
         } else if (Number.isNaN(new Date(value).getTime())) {
           context.addIssue({ code: 'custom', path: [field], message: err.timeframeInvalid })
         }
+      }
+
+      const from = values.timeframeFrom.trim()
+      const to = values.timeframeTo.trim()
+      if (from && to && from >= to) {
+        context.addIssue({
+          code: 'custom',
+          path: ['timeframeTo'],
+          message: err.timeframeToAfterFrom,
+        })
       }
     })
 }
