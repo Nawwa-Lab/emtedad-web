@@ -163,7 +163,7 @@ export function AlaeshRequestCard({
         ) : request.state === 'converted' && request.exchangeId ? (
           <>
             <Link
-              href={`/exchange/${request.exchangeId}/conversation`}
+              href={`/exchange/${request.exchangeId}/chat`}
               className={buttonVariants({ variant: 'outline', size: 'sm', effect: 'flat' })}
             >
               {t('actions.viewExchange')}

@@ -22,7 +22,7 @@ export function notificationTarget(
   if (exchangeId) {
     return item.type.startsWith('agreement.amendment.')
       ? `/exchange/${exchangeId}/agreement`
-      : `/exchange/${exchangeId}/conversation`
+      : `/exchange/${exchangeId}/chat`
   }
 
   return user?.role === 'community_member' || user?.activeContext === 'community'

@@ -211,7 +211,7 @@ export default function CreateRequestPage() {
                   <Link
                     href={
                       exchangeId
-                        ? `/exchange/${exchangeId}/conversation`
+                        ? `/exchange/${exchangeId}/chat`
                         : officeHref('/maktab/messages', user)
                     }
                     className={cn(buttonVariants({ variant: 'primary' }))}

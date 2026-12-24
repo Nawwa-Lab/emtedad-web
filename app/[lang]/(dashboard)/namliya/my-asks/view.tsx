@@ -64,7 +64,7 @@ export function MyAsksView({ asks }: { asks: AskCard[] }) {
     if (!ask) return
 
     if (key === 'openChat' && ask.exchangeId) {
-      router.push(`/exchange/${ask.exchangeId}/conversation`)
+      router.push(`/exchange/${ask.exchangeId}/chat`)
       return
     }
     if (key === 'withdraw') {
@@ -88,7 +88,7 @@ export function MyAsksView({ asks }: { asks: AskCard[] }) {
     }
     // markReceived, changeFollower → exchange conversation
     if (ask.exchangeId) {
-      router.push(`/exchange/${ask.exchangeId}/conversation`)
+      router.push(`/exchange/${ask.exchangeId}/chat`)
     }
   }
 

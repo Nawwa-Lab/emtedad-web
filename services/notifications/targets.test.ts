@@ -38,7 +38,7 @@ describe('notificationTarget', () => {
         }),
         admin,
       ),
-    ).toBe('/exchange/ex-1/conversation')
+    ).toBe('/exchange/ex-1/chat')
   })
 
   it('falls back to offers page when no exchangeId', () => {
@@ -72,8 +72,8 @@ describe('notificationTarget', () => {
       actionUrl: '/conversations/conversation-id',
       references: { exchangeId: 'exchange-id' },
     })
-    expect(notificationTarget(request, admin)).toBe('/exchange/exchange-id/conversation')
-    expect(notificationTarget(request, community)).toBe('/exchange/exchange-id/conversation')
+    expect(notificationTarget(request, admin)).toBe('/exchange/exchange-id/chat')
+    expect(notificationTarget(request, community)).toBe('/exchange/exchange-id/chat')
     expect(notificationTarget(request, worker)).toBe('/namliya/my-offers')
   })
 

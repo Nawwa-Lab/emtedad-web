@@ -46,7 +46,7 @@ export function Toaster({ dismissLabel }: { dismissLabel: string }) {
   return (
     <Toast.Provider toastManager={toast} timeout={4000} limit={3}>
       <Toast.Portal>
-        <Toast.Viewport className="pointer-events-none fixed inset-x-0 bottom-7 z-50 mx-auto h-40 w-[min(460px,92vw)]">
+        <Toast.Viewport className="pointer-events-none fixed inset-x-0 bottom-7 z-100 mx-auto h-40 w-[min(460px,92vw)]">
           <ToastList dismissLabel={dismissLabel} />
         </Toast.Viewport>
       </Toast.Portal>

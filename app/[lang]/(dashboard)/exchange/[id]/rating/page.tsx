@@ -1,32 +1,14 @@
-'use client'
-
-import { EmptyState } from '@/components/ui/empty-state'
 import { buttonVariants } from '@/components/ui/button'
+import { EmptyState } from '@/components/ui/empty-state'
 import { Link } from '@/i18n/navigation'
 import StarIcon from '@/icons/star.svg'
-import { ratingsApi } from '@/services/ratings/api'
-import { PROVIDER_CRITERIA, RECIPIENT_CRITERIA } from '@/services/ratings/types'
 import { ApiError } from '@/services/http/error'
-import { useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
-import { useExchange } from '../layout'
+import { ratingsServerApi } from '@/services/ratings/server'
+import { PROVIDER_CRITERIA, RECIPIENT_CRITERIA } from '@/services/ratings/types'
+import { getTranslations } from 'next-intl/server'
+import { unstable_rethrow } from 'next/navigation'
+import { getExchangeData } from '../_components/exchange-data'
 import { ExchangeRatingForm } from './rating-form'
-
-export type ExchangeRatingData = {
-  exchangeId: string
-  ratedRole: 'provider' | 'recipient'
-  counterpartyName: string
-  counterpartyHref: string
-  value: number
-  closedOn: string | null
-  criteria: readonly string[]
-}
-
-type State =
-  | { kind: 'loading' }
-  | { kind: 'form'; data: ExchangeRatingData }
-  | { kind: 'rated' }
-  | { kind: 'unavailable' }
 
 function resolveCounterparty(
   evaluatedEntityId: string,
@@ -49,54 +31,42 @@ function resolveCounterparty(
   return { name: '', href: `/organization/${evaluatedEntityId}` }
 }
 
-export default function ExchangeRatingPage() {
-  const { id, summary, exchange } = useExchange()
-  const t = useTranslations('exchangeRating')
-  const [state, setState] = useState<State>({ kind: 'loading' })
-
-  useEffect(() => {
-    if (!summary) return
-
-    ratingsApi
-      .validate(id)
-      .then((eligible) => {
-        const cp = resolveCounterparty(eligible.evaluatedEntityId, summary)
-        const ratedRole = eligible.direction === 'recipient_to_provider' ? 'provider' : 'recipient'
-        const closedOn =
-          exchange?.delivery.items.find((e) => e.kind === 'released')?.createdAt ?? null
-        setState({
-          kind: 'form',
-          data: {
-            exchangeId: id,
-            ratedRole,
-            counterpartyName: cp.name,
-            counterpartyHref: cp.href,
-            value: summary.shahamhamValue,
-            closedOn,
-            criteria: ratedRole === 'provider' ? PROVIDER_CRITERIA : RECIPIENT_CRITERIA,
-          },
-        })
-      })
-      .catch((err) => {
-        if (err instanceof ApiError && err.status === 409 && err.message.includes('already')) {
-          setState({ kind: 'rated' })
-        } else {
-          setState({ kind: 'unavailable' })
-        }
-      })
-  }, [id, summary, exchange])
-
+export default async function ExchangeRatingPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const [data, t] = await Promise.all([getExchangeData(id), getTranslations('exchangeRating')])
+  const summary = data?.summary
   if (!summary) return null
 
-  if (state.kind === 'loading') {
-    return <p className="py-12 text-center font-body text-[15px] text-soft">{t('loading')}</p>
-  }
+  const result = await ratingsServerApi
+    .validate(id)
+    .then((eligible) => ({ eligible, isRated: false }))
+    .catch((err) => {
+      unstable_rethrow(err)
+      const isRated =
+        err instanceof ApiError && err.status === 409 && err.message.includes('already')
+      return { eligible: null, isRated }
+    })
+  const { eligible, isRated } = result
 
-  if (state.kind === 'form') {
-    return <ExchangeRatingForm data={state.data} onSubmitted={() => setState({ kind: 'rated' })} />
+  if (eligible) {
+    const cp = resolveCounterparty(eligible.evaluatedEntityId, summary)
+    const ratedRole = eligible.direction === 'recipient_to_provider' ? 'provider' : 'recipient'
+    const closedOn =
+      data.exchange?.delivery.items.find((e) => e.kind === 'released')?.createdAt ?? null
+    return (
+      <ExchangeRatingForm
+        data={{
+          exchangeId: id,
+          ratedRole,
+          counterpartyName: cp.name,
+          counterpartyHref: cp.href,
+          value: summary.shahamhamValue,
+          closedOn,
+          criteria: ratedRole === 'provider' ? PROVIDER_CRITERIA : RECIPIENT_CRITERIA,
+        }}
+      />
+    )
   }
-
-  const isRated = state.kind === 'rated'
 
   return (
     <EmptyState
@@ -105,7 +75,7 @@ export default function ExchangeRatingPage() {
       description={isRated ? t('alreadyRated.body') : t('unavailable.body')}
       action={
         <Link
-          href={`/exchange/${id}/conversation`}
+          href={`/exchange/${id}/chat`}
           className={buttonVariants({ variant: 'outline', shape: 'round' })}
         >
           {t('backToExchange')}

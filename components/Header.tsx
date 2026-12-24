@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useParams, useSearchParams } from 'next/navigation'
 import { useCallback, useRef, useState } from 'react'
+import { MessagesBell } from './MessagesBell'
 import { NotificationBell } from './NotificationBell'
 import { Button, buttonVariants } from './ui/button'
 
@@ -199,6 +200,7 @@ export function Header() {
       ) : (
         <QuickAction />
       )}
+      <MessagesBell />
       <NotificationBell />
       <div className="flex items-center h-full gap-2.5">
         {showContextSwitch && (

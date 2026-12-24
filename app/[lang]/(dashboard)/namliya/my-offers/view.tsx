@@ -122,7 +122,7 @@ export default function NamliyaMyOffersView({
         router.push(`${base}/rating`)
         return
       }
-      router.push(`${base}/conversation`)
+      router.push(`${base}/chat`)
     }
   }
 

@@ -1,10 +1,14 @@
 'use client'
 
 import { useQueryClient } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { authKeys } from './keys'
 import { AUTH_SESSION_EVENT, type AuthSessionAction } from './session-events'
 import type { CurrentUserProfile } from './types'
+
+export type InboxMessage =
+  | { type: 'notification.created'; data: unknown; unreadCount?: number }
+  | { type: 'conversation.updated'; data: unknown }
 
 type SessionMessage =
   | { type: 'session.snapshot'; profile: CurrentUserProfile; expiresAt: string }
@@ -12,6 +16,7 @@ type SessionMessage =
   | { type: 'session.expired' }
   | { type: 'session.revoked'; reason: string }
   | { type: 'session.unavailable' }
+  | InboxMessage
 
 function socketUrl(configuredUrl: string) {
   if (configuredUrl) return configuredUrl
@@ -19,11 +24,19 @@ function socketUrl(configuredUrl: string) {
   return `${protocol}//${window.location.host}/api/v1/session/stream`
 }
 
-export function useSessionStream(configuredUrl: string, onSessionEnded: () => void) {
+export function useSessionStream(
+  configuredUrl: string,
+  onSessionEnded: () => void,
+  onInboxMessage?: (msg: InboxMessage) => void,
+) {
   const queryClient = useQueryClient()
   const [isLoading, setIsLoading] = useState(
     () => !queryClient.getQueryData(authKeys.currentUser()),
   )
+  const inboxRef = useRef(onInboxMessage)
+  useEffect(() => {
+    inboxRef.current = onInboxMessage
+  }, [onInboxMessage])
 
   useEffect(() => {
     let socket: WebSocket | undefined
@@ -123,6 +136,11 @@ export function useSessionStream(configuredUrl: string, onSessionEnded: () => vo
         void renew()
       } else if (message.type === 'session.revoked') {
         endSession(true)
+      } else if (
+        message.type === 'notification.created' ||
+        message.type === 'conversation.updated'
+      ) {
+        inboxRef.current?.(message)
       }
     }
 

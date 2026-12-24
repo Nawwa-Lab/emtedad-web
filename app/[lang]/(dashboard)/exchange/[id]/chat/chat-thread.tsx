@@ -2,32 +2,37 @@
 
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
+import { toast } from '@/components/ui/toast'
 import { useUser } from '@/contexts/UserContext'
+import { Link } from '@/i18n/navigation'
 import MessageIcon from '@/icons/message.svg'
 import { formatRelativeDate, formatTime } from '@/lib/utils'
 import { conversationsApi } from '@/services/conversations/api'
-import { Download } from 'lucide-react'
 import { useExchangeChat } from '@/services/conversations/use-exchange-chat'
 import type { MessageView, PageCursor } from '@/services/workspace/types'
 import { cn } from 'cn'
+import { Download } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useExchange } from '../layout'
 import { fileExtension, fileSize } from '../_components/helpers'
-import { Link } from '@/i18n/navigation'
-import { toast } from '@/components/ui/toast'
+import { useExchange } from '../_components/exchange-provider'
 
 const MAX_FILE_SIZE = 8 * 1024 * 1024
 
-export default function ConversationPage() {
+export function ChatThread({
+  initialMessages,
+  initialPage,
+}: {
+  initialMessages: MessageView[]
+  initialPage: PageCursor | null
+}) {
   const { id, summary, agreement, side } = useExchange()
   const t = useTranslations('messages')
   const locale = useLocale()
   const { user } = useUser()
 
-  const [messages, setMessages] = useState<MessageView[]>([])
-  const [page, setPage] = useState<PageCursor | null>(null)
-  const [loaded, setLoaded] = useState(false)
+  const [messages, setMessages] = useState<MessageView[]>(initialMessages)
+  const [page, setPage] = useState<PageCursor | null>(initialPage)
   const [message, setMessage] = useState('')
   const threadRef = useRef<HTMLDivElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -35,15 +40,6 @@ export default function ConversationPage() {
 
   useEffect(() => {
     if (!id) return
-    conversationsApi
-      .messages(id, { limit: 30 })
-      .then((res) => {
-        setMessages(res.data.items.slice().reverse())
-        setPage(res.data.page)
-      })
-      .catch(() => {})
-      .finally(() => setLoaded(true))
-
     // Poll for new messages every 5 seconds to catch file messages sent via REST API
     const interval = setInterval(() => {
       conversationsApi
@@ -187,7 +183,7 @@ export default function ConversationPage() {
             </Button>
           </div>
         )}
-        {loaded && allMessages.length === 0 && (
+        {allMessages.length === 0 && (
           <EmptyState
             icon={MessageIcon}
             title={t('noMessages')}

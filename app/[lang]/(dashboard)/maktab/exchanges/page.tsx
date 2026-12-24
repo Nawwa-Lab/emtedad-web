@@ -152,7 +152,7 @@ export default function ExchangesPage() {
           return op.exchangeId ? (
             <Link
               key={op.exchangeId}
-              href={`/exchange/${op.exchangeId}/conversation`}
+              href={`/exchange/${op.exchangeId}/chat`}
               className="rounded-panel border-3 border-ink bg-surface p-[20px_22px] no-underline shadow-[5px_5px_0] shadow-ink transition-[transform,box-shadow] duration-[140ms] hover:-translate-x-0.5 hover:-translate-y-[3px] hover:shadow-[8px_9px_0] hover:shadow-ink"
             >
               {card}

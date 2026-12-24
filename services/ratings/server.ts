@@ -6,6 +6,7 @@ import type {
   OrgDetailedRating,
   OrgSatisfactionBadge,
   RatingBreakdown,
+  RatingEligibility,
   RatingEntity,
   Review,
 } from './types'
@@ -25,6 +26,8 @@ export const ratingsServerApi = {
     serverRequest<Evaluation[]>(`${PREFIX}/exchange/${encodeURIComponent(id)}`),
 
   pending: () => serverRequest<Evaluation[]>(`${PREFIX}/pending`),
+  validate: (exchangeId: string) =>
+    serverRequest<RatingEligibility>(`${PREFIX}/validate/${encodeURIComponent(exchangeId)}`),
 
   orgSatisfaction: (orgId: string) =>
     serverRequest<OrgSatisfactionBadge>(

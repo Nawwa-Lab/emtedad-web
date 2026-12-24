@@ -1,7 +1,7 @@
 'use client'
 
 import { EmptyState } from '@/components/ui/empty-state'
-import { useUser } from '@/contexts/UserContext'
+import { INBOX_NOTIFICATION_CREATED, useUser } from '@/contexts/UserContext'
 import { useNotificationContent } from '@/hooks/useNotificationContent'
 import { useRouter } from '@/i18n/navigation'
 import LanternIcon from '@/icons/lantern.svg'
@@ -10,10 +10,11 @@ import {
   notificationTarget,
   type NotificationItem,
 } from '@/services/notifications'
+import { formatRelativeTime } from '@/lib/utils'
 import { cn } from 'cn'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 type Group = 'today' | 'yesterday' | 'week' | 'older'
 
@@ -29,13 +30,6 @@ function groupFor(value: string): Group {
   return 'older'
 }
 
-function relativeTime(value: string, locale: string) {
-  const elapsed = new Date(value).getTime() - Date.now()
-  const hours = Math.round(elapsed / 3_600_000)
-  if (Math.abs(hours) < 24) return new Intl.RelativeTimeFormat(locale).format(hours, 'hour')
-  return new Intl.RelativeTimeFormat(locale).format(Math.round(hours / 24), 'day')
-}
-
 export function NotificationsList({ initialItems }: { initialItems: NotificationItem[] }) {
   const t = useTranslations('notifications')
   const locale = useLocale()
@@ -43,6 +37,20 @@ export function NotificationsList({ initialItems }: { initialItems: Notification
   const { user } = useUser()
   const [items, setItems] = useState(initialItems)
   const copy = useNotificationContent()
+
+  useEffect(() => {
+    const handler = (event: Event) => {
+      const incoming = (event as CustomEvent).detail as NotificationItem | undefined
+      if (!incoming?.notificationId) return
+      setItems((current) =>
+        current.some((n) => n.notificationId === incoming.notificationId)
+          ? current
+          : [incoming, ...current],
+      )
+    }
+    window.addEventListener(INBOX_NOTIFICATION_CREATED, handler)
+    return () => window.removeEventListener(INBOX_NOTIFICATION_CREATED, handler)
+  }, [])
 
   const groups = useMemo(
     () =>
@@ -119,7 +127,7 @@ export function NotificationsList({ initialItems }: { initialItems: Notification
                       {content.body}
                     </span>
                     <time className="mt-2.5 block font-body text-[13.5px] font-semibold text-soft">
-                      {relativeTime(item.createdAt, locale)}
+                      {formatRelativeTime(item.createdAt, { locale })}
                     </time>
                   </span>
                   {!item.readAt && (

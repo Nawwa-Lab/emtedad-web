@@ -5,10 +5,10 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Card, CardContent } from '@/components/ui/card'
 import { useUser } from '@/contexts/UserContext'
 import { Link } from '@/i18n/navigation'
-import { officeHref } from '@/lib/utils/context'
 import { formatNumber } from '@/lib/utils'
-import type { ExchangeDetail, ExchangeSummary } from '@/services/exchanges/types'
+import { officeHref } from '@/lib/utils/context'
 import type { AgreementVersion } from '@/services/agreements/types'
+import type { ExchangeDetail, ExchangeSummary } from '@/services/exchanges/types'
 import { ChevronLeft } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 
@@ -98,12 +98,14 @@ export function ExchangeHeader({ summary, agreement }: Props) {
                 <span className="block font-body text-[12.5px] font-bold text-soft">
                   {t('facts.agreement')}
                 </span>
-                <span className="mt-1 block font-display text-[20px]/[1.25]">
+                <span className="mt-1 block font-display text-xl/tight">
                   <Link
                     href={`/exchange/${summary.exchangeId}/agreement`}
                     className="border-b-[2.5px] border-blue text-blue"
                   >
-                    {t('facts.agreementVersion', { version: agreement.version })}
+                    {t('facts.agreementVersion', {
+                      version: formatNumber(agreement.version, { locale }),
+                    })}
                   </Link>
                 </span>
               </span>

@@ -40,7 +40,7 @@ const tabClass =
   'cursor-pointer rounded-full border-[2.5px] border-ink px-5 py-2.5 font-display text-[17px]/[1] transition-[background-color] duration-[120ms]'
 
 function askHref(ask: PersonalAskView): string {
-  return `/exchange/${ask.exchangeId}/conversation`
+  return `/exchange/${ask.exchangeId}/chat`
 }
 
 export default function PersonalRequestsPage() {

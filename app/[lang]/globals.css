@@ -15,29 +15,20 @@
   --color-ink: #1a1714;
   --color-soft: #6b5e4e;
 
-  /* --color-ink: #211b12;
-  --color-ink-soft: #5d5342; */
-
   /* identity colors */
   --color-red: #d8442b;
   --color-red-dark: #bd3823;
   --color-blue: #1f4fa3;
   --color-gold: #f2c230;
   --color-tint: #f4d3cb;
+  --color-green: #2f8f57;
+  --color-green-tint: #d6ecdc;
 
   /* radius*/
 
   --radius-field: 12px;
   --radius-card: 16px;
   --radius-panel: 22px;
-
-  /* hairlines */
-  /**
-     * TODO: REMOVE AFTER DESIGN SYSTEM MIGRATION
-     * Sage is a soft, muted green color.
-     */
-  --color-line: rgba(33, 27, 18, 0.16);
-  --color-line-soft: rgba(33, 27, 18, 0.09);
 
   --animate-spin: spin 40s linear infinite;
   --animate-ring: ring 5s ease-in-out infinite;
@@ -71,7 +62,6 @@
 
 @theme inline {
   /* fonts*/
-
   --font-display: var(--lalezar-font), var(--rubik-font), sans-serif;
   --font-body: var(--rubik-font), system-ui, sans-serif;
 }

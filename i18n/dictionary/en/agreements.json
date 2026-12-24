@@ -112,6 +112,52 @@
         "text": "What you accepted was recorded in the active agreement right away. Any new amendment will appear here and you'll get a notification.",
         "button": "Open the active agreement"
       }
+    },
+    "proposal": {
+      "title": "Write the agreement",
+      "back": "Back to agreement",
+      "subtitle": "Change any term",
+      "why": {
+        "title": "Why are you changing it?",
+        "hint": "The change goes to the other party with the reason you write here."
+      },
+      "terms": {
+        "title": "Agreement terms"
+      },
+      "material": {
+        "title": "Material supervision"
+      },
+      "pricing": {
+        "title": "Pricing"
+      },
+      "rateLabel": "Hourly rate (1–5 Shahamham)",
+      "valueLabel": "Value in Shahamham",
+      "calc": "{hours} hours × {rate} Shahamham",
+      "vat": "+ 14% VAT on the exchange value",
+      "review": {
+        "title": "Agreement check",
+        "incomplete": "Complete these before you send the change.",
+        "clean": "Everything required is filled in, with no conflicts.",
+        "missing": "Missing",
+        "clash": "Conflict",
+        "items": {
+          "reason": "Write the reason for the change.",
+          "deliverables": "Set the deliverables.",
+          "quantity": "Set the quantity.",
+          "duration": "Set the duration.",
+          "hours": "Set the number of hours.",
+          "dates": "The end date is before the start date."
+        }
+      },
+      "summary": {
+        "title": "Change summary",
+        "changed": "Changed terms: {count}",
+        "none": "You haven’t changed any term yet."
+      },
+      "notice": {
+        "bold": "The change only takes effect once the other party accepts it.",
+        "body": "The active agreement stays as it is until they agree."
+      }
     }
   }
 }

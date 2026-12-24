@@ -3,6 +3,7 @@
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { toast } from '@/components/ui/toast'
+import { useRouter } from '@/i18n/navigation'
 import Star2Icon from '@/icons/star-2.svg'
 import { agreementsApi } from '@/services/agreements/api'
 import { AMENDMENT_FIELDS, type AmendmentField } from '@/services/agreements/types'
@@ -10,9 +11,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useState } from 'react'
 import { DiffBox } from '../_components/diff-box'
+import { useExchange } from '../_components/exchange-provider'
 import { formatTermValue } from '../_components/helpers'
-import { ProposeDialog } from '../_components/propose-dialog'
-import { useExchange } from '../layout'
 
 type DecisionState = Record<string, 'accept' | 'reject'>
 
@@ -21,8 +21,7 @@ export default function AgreementPage() {
   const t = useTranslations('messages')
   const ta = useTranslations('agreements')
   const locale = useLocale()
-  const [proposeOpen, setProposeOpen] = useState(false)
-  const [proposeMode, setProposeMode] = useState<'propose' | 'edit'>('propose')
+  const router = useRouter()
   const [withdrawing, setWithdrawing] = useState(false)
   const [decisions, setDecisions] = useState<DecisionState>({})
   const [submitting, setSubmitting] = useState(false)
@@ -83,15 +82,7 @@ export default function AgreementPage() {
     }
   }
 
-  const openPropose = () => {
-    setProposeMode('propose')
-    setProposeOpen(true)
-  }
-
-  const openEdit = () => {
-    setProposeMode('edit')
-    setProposeOpen(true)
-  }
+  const openProposal = () => router.push(`/exchange/${id}/agreement/proposal`)
 
   const loc = locale === 'ar' ? 'ar-EG' : 'en-US'
   const version = (agreement?.version ?? 1).toLocaleString(loc)
@@ -132,7 +123,7 @@ export default function AgreementPage() {
               {ta('editbar.subtitle', { version, date: confirmedDate })}
             </span>
           </span>
-          <Button variant="primary" shape="round" effect="3d" onClick={openPropose}>
+          <Button variant="primary" shape="round" effect="3d" onClick={openProposal}>
             {t('agreement.lockNotice.editButton')}
           </Button>
         </div>
@@ -171,7 +162,10 @@ export default function AgreementPage() {
                 : undefined
 
             return (
-              <div key={rowKey} className="border-b-[2.5px] border-dashed border-ink/25">
+              <div
+                key={rowKey}
+                className="border-b-[2.5px] border-dashed border-ink/25 last:border-b-0"
+              >
                 <div className="grid grid-cols-[172px_1fr] gap-4 py-[18px] last:border-b-0 max-[760px]:grid-cols-1 max-[760px]:gap-2">
                   <span className="font-display text-[19px]/[1.35]">
                     {t(`agreement.rows.${rowKey}`)}
@@ -227,7 +221,7 @@ export default function AgreementPage() {
                             shape="round"
                             effect="flat"
                             className="h-auto px-[18px] py-[9px] text-[14.5px]"
-                            onClick={openEdit}
+                            onClick={openProposal}
                           >
                             {ta('pending.editAction')}
                           </Button>
@@ -346,18 +340,15 @@ export default function AgreementPage() {
             </p>
           </div>
         )}
-
-        {/* Open bar */}
-        <div className="mt-5 flex flex-wrap items-center gap-4 rounded-card border-[3px] border-ink bg-blue px-[22px] py-[18px] text-surface">
-          <div className="min-w-[230px] flex-1">
-            <b className="block font-display text-[18px]">{ta('openbar.title')}</b>
-            <span className="mt-[5px] block font-body text-[16px]/[1.9] font-semibold">
-              {ta('openbar.body')}
-            </span>
-          </div>
+      </div>
+      {/* Open bar */}
+      <div className="mt-5 flex flex-wrap items-center gap-4 rounded-card border-[3px] border-ink bg-blue px-[22px] py-[18px] text-surface shadow-[6px_6px_0] shadow-ink">
+        <div className="min-w-[230px] flex-1">
+          <b className="block font-display text-[18px]">{ta('openbar.title')}</b>
+          <span className="mt-[5px] block font-body text-[16px]/[1.9] font-semibold">
+            {ta('openbar.body')}
+          </span>
         </div>
-
-        <ProposeDialog open={proposeOpen} onOpenChange={setProposeOpen} mode={proposeMode} />
       </div>
     </>
   )

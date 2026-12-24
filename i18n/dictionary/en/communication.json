@@ -40,7 +40,6 @@
   },
   "messages": {
     "title": "Messages",
-    "description": "{name} · {total} conversations · {unread} unread",
     "officeNavLabel": "Office sections",
     "officeNav": {
       "balances": "Balances",
@@ -53,11 +52,10 @@
       "title": "Messages are not a public chat.",
       "body": "Each conversation opens separately when a request is accepted, and is linked to a single exchange — so everything stays in place and can be retrieved from Etabat if needed."
     },
-    "sections": {
-      "namliya": "On Namliya",
-      "khalliKhales": "On Khalli Khales",
-      "namliyaCount": "3 conversations",
-      "khalliKhalesCount": "2 conversations"
+    "filters": {
+      "all": "All messages",
+      "namliya": "Namliya",
+      "khalli": "Khalli Khales"
     },
     "conversations": {
       "halqa": {
@@ -250,44 +248,6 @@
       "description": "The agreement is written from this conversation — either party can write the first version, and the other reviews and confirms it. Once confirmed, it becomes the official reference for the exchange, and you can amend it anytime with both parties' consent.",
       "button": "Write agreement",
       "hint": "Shahamham is only transferred after delivery approval — the agreement defines what will be delivered and when."
-    },
-    "contractForm": {
-      "title": "Write agreement",
-      "subtitle": "Fill in the terms you agreed on in the conversation. When you send it, Halqa will review and confirm — then it becomes the official reference for the exchange.",
-      "close": "Close",
-      "fields": {
-        "deliverables": "Deliverables",
-        "quantity": "Quantity",
-        "duration": "Duration",
-        "startDate": "Start date",
-        "endDate": "End date",
-        "value": "Value in Shahamham",
-        "specialTerms": "Special terms",
-        "specialTermsOptional": "(optional)"
-      },
-      "placeholders": {
-        "deliverables": "What exactly will be delivered? Example: 28-page designed workshop guide, print-ready with a digital version.",
-        "quantity": "One file + 6 icons",
-        "duration": "Three weeks from receipt of content",
-        "startDate": "September 1",
-        "endDate": "September 22",
-        "specialTerms": "Example: Two feedback rounds included, any additional round charged 5 Shahamham."
-      },
-      "vat": {
-        "label": "VAT",
-        "text": "+ 14% value-added tax on the exchange value — shown to both parties with the value."
-      },
-      "validation": {
-        "deliverablesRequired": "Deliverables are required",
-        "valueRequired": "Shahamham value is required",
-        "valuePositive": "Value must be a positive number",
-        "endAfterStart": "End date must be after start date"
-      },
-      "actions": {
-        "send": "Send agreement to Halqa",
-        "saveDraft": "Save draft",
-        "cancel": "Cancel"
-      }
     },
     "unavailableTitle": "This conversation is unavailable",
     "unavailableDescription": "It may have been removed, or you aren't part of it.",

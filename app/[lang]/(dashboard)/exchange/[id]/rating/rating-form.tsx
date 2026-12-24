@@ -18,9 +18,19 @@ import { ApiError } from '@/services/http/error'
 import { cn } from 'cn'
 import { ChevronLeft } from 'lucide-react'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
-import type { ExchangeRatingData } from './page'
+
+export type ExchangeRatingData = {
+  exchangeId: string
+  ratedRole: 'provider' | 'recipient'
+  counterpartyName: string
+  counterpartyHref: string
+  value: number
+  closedOn: string | null
+  criteria: readonly string[]
+}
 
 const seals: { key: BadgeLevel; icon: typeof StarIcon }[] = [
   { key: 'elite', icon: StarIcon },
@@ -37,13 +47,8 @@ const sheetTitleClass =
 const sheetIconClass = 'grid h-8.5 w-8 shrink-0 place-items-center overflow-hidden'
 const sheetSubClass = 'mt-2.25 mb-5 font-body text-[16px] font-medium leading-[1.95] text-soft'
 
-export function ExchangeRatingForm({
-  data,
-  onSubmitted,
-}: {
-  data: ExchangeRatingData
-  onSubmitted: () => void
-}) {
+export function ExchangeRatingForm({ data }: { data: ExchangeRatingData }) {
+  const router = useRouter()
   const t = useTranslations('exchangeRating')
   const tg = useTranslations('global')
   const locale = useLocale()
@@ -104,11 +109,11 @@ export function ExchangeRatingForm({
         review: review || undefined,
       })
       toast.add({ title: t('submitted') })
-      onSubmitted()
+      router.refresh()
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
         toast.add({ title: t('alreadyRated.title') })
-        onSubmitted()
+        router.refresh()
       } else {
         toast.add({ title: t('submitError') })
       }
@@ -120,7 +125,7 @@ export function ExchangeRatingForm({
   return (
     <div className="mx-auto max-w-245">
       <Link
-        href={`/exchange/${data.exchangeId}/conversation`}
+        href={`/exchange/${data.exchangeId}/chat`}
         className="mb-4 inline-flex items-center gap-2.5 font-body text-[15.5px] font-bold text-ink"
       >
         <span className="grid size-9.5 shrink-0 place-items-center rounded-full border-[2.5px] border-ink bg-surface p-2.25 text-ink shadow-[3px_3px_0] shadow-ink">
@@ -382,7 +387,7 @@ export function ExchangeRatingForm({
             {t('submit')}
           </Button>
           <Link
-            href={`/exchange/${data.exchangeId}/conversation`}
+            href={`/exchange/${data.exchangeId}/chat`}
             className="inline-flex items-center justify-center rounded-full border-[2.5px] border-ink bg-surface px-5.5 py-2.5 font-body text-[15px] font-bold text-ink hover:bg-gold"
           >
             {t('notNow')}

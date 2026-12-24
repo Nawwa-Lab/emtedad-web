@@ -231,7 +231,7 @@ export function WorkerOffice() {
               key={conv.conversationId}
               href={
                 conv.exchangeId
-                  ? `/exchange/${conv.exchangeId}/conversation`
+                  ? `/exchange/${conv.exchangeId}/chat`
                   : `/maktab/messages/${conv.conversationId}`
               }
               className={cn(

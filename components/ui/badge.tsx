@@ -11,6 +11,7 @@ const badgeVariants = cva(
       color: {
         red: 'bg-red text-surface',
         blue: 'bg-blue text-surface',
+        green: 'bg-green text-surface',
         gold: 'bg-gold text-ink',
         tint: 'bg-tint text-ink',
         paper: 'bg-paper text-ink',
