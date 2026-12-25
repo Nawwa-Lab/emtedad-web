@@ -2,7 +2,7 @@
 
 import DnaIcon from '@/icons/dna.svg'
 import CirclesIcon from '@/icons/circles.svg'
-import { formatNumber } from '@/lib/utils'
+import { DISPLAY_TIME_ZONE, formatNumber } from '@/lib/utils'
 import { khalliApi, type KhalliParticipantRow } from '@/services/khalli'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
@@ -80,6 +80,7 @@ export function ParticipantsView({
   const dateFormatter = new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-US', {
     day: 'numeric',
     month: 'short',
+    timeZone: DISPLAY_TIME_ZONE,
   })
 
   return (

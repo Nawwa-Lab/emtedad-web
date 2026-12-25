@@ -10,7 +10,8 @@ import CirclesIcon from '@/icons/circles.svg'
 import HandIcon from '@/icons/hand.svg'
 import KeyIcon from '@/icons/key.svg'
 import PlantIcon from '@/icons/plant.svg'
-import { formatNumber } from '@/lib/utils'
+import { useCurrentTime } from '@/hooks/useCurrentTime'
+import { formatDate, formatNumber } from '@/lib/utils'
 import { cn } from 'cn'
 import { ChevronLeft } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -47,10 +48,7 @@ export default function BalancesView({
   const t = useTranslations('maktabBalances')
   const locale = useLocale()
   const number = (value: number) => formatNumber(value, { locale })
-  const period = new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-US', {
-    month: 'long',
-    year: 'numeric',
-  }).format(new Date())
+  const period = formatDate(useCurrentTime(), { locale, day: undefined })
 
   const perMember = members.length > 0 ? Math.round(servicesCap / members.length) : 0
   const closest = members[0] ?? null

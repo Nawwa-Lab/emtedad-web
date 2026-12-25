@@ -1,6 +1,6 @@
 import type { ServiceDetail } from '@/components/CardDetail'
 import type { Rating } from '@/components/StatusBadge'
-import { formatNumber } from '@/lib/utils'
+import { DISPLAY_TIME_ZONE, formatNumber } from '@/lib/utils'
 
 export type KhalliDirection = 'public-to-org' | 'public-to-member' | 'org-to-public'
 export type KhalliOfferKind = 'human_service' | 'material_resource' | 'activity'
@@ -727,7 +727,12 @@ export function toActivityDetailView(
   const capacityText = p?.capacity != null ? formatNumber(p.capacity, { locale }) : '—'
   const availText = p?.availableSeats != null ? formatNumber(p.availableSeats, { locale }) : '—'
 
-  const dateOpts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' }
+  const dateOpts: Intl.DateTimeFormatOptions = {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: DISPLAY_TIME_ZONE,
+  }
   const dateLoc = locale === 'ar' ? 'ar-EG' : 'en-US'
   const startDate = offer.startsAt
     ? new Date(offer.startsAt).toLocaleDateString(dateLoc, dateOpts)
@@ -863,7 +868,15 @@ function registrationInfoRows(
     const date = new Date(reg.listing.startsAt)
     rows.push({
       kind: 'text',
-      segs: [{ text: date.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }) }],
+      segs: [
+        {
+          text: date.toLocaleDateString('ar-EG', {
+            day: 'numeric',
+            month: 'long',
+            timeZone: DISPLAY_TIME_ZONE,
+          }),
+        },
+      ],
     })
   }
   return rows
@@ -910,7 +923,11 @@ export function toRegistrationCard(
     const date = new Date(listing.startsAt)
     restCards.push({
       header: labels.date,
-      description: date.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' }),
+      description: date.toLocaleDateString('ar-EG', {
+        day: 'numeric',
+        month: 'long',
+        timeZone: DISPLAY_TIME_ZONE,
+      }),
     })
   }
   if (durationText) {
@@ -1169,6 +1186,7 @@ function registrationToHistoryItem(reg: KhalliRegistration, locale: string): His
   const date = completedAt.toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US', {
     day: 'numeric',
     month: 'long',
+    timeZone: DISPLAY_TIME_ZONE,
   })
   const val = reg.listing?.shahamhamValue
   const amount = val ? `−${formatNumber(val, { locale })}` : '−٠'
@@ -1191,6 +1209,7 @@ function exchangeToHistoryItem(ex: KhalliHistoryExchange, locale: string): Histo
   const date = completedAt.toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US', {
     day: 'numeric',
     month: 'long',
+    timeZone: DISPLAY_TIME_ZONE,
   })
   const rawVal =
     typeof ex.shahamhamValue === 'number'
@@ -1251,6 +1270,7 @@ export function toHistoryGroups(
     const monthLabel = item.sortDate.toLocaleDateString(locale === 'ar' ? 'ar-EG' : 'en-US', {
       month: 'long',
       year: 'numeric',
+      timeZone: DISPLAY_TIME_ZONE,
     })
     const existing = groupMap.get(monthLabel)
     if (existing) existing.push(item)

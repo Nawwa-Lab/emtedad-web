@@ -11,6 +11,7 @@ import HandIcon from '@/icons/hand.svg'
 import MessageIcon from '@/icons/message.svg'
 import { formatNumber } from '@/lib/utils/formatter'
 import { ApiError } from '@/services/http'
+import { orNull } from '@/services/http/or-null'
 import { memberApi } from '@/services/members'
 import { namlyaServerApi } from '@/services/namlya/server'
 import type { Badge } from '@/services/members/types'
@@ -78,15 +79,11 @@ export default async function MemberProfilePage({ params }: PageProps<'/[lang]/m
 
   let offerListings = organization ? [] : (offers?.items ?? []).map(toListing)
   if (organization) {
-    try {
-      const previews = await namlyaServerApi.profilePreviews(
-        organization.organizationId,
-        member.accountId,
-      )
-      offerListings = (previews.memberOffers?.items ?? []).map(toListing)
-    } catch {
-      // marketplace unavailable — show empty state
-    }
+    // Without the marketplace the profile still shows, with an empty offers section.
+    const previews = await orNull(
+      namlyaServerApi.profilePreviews(organization.organizationId, member.accountId),
+    )
+    offerListings = (previews?.memberOffers?.items ?? []).map(toListing)
   }
   const reviewItems = reviews?.items ?? []
   const reviewsTotal = reviews?.total ?? 0

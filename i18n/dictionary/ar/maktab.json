@@ -353,6 +353,7 @@
     }
   },
   "maktabTeam": {
+    "actionError": "حصل خطأ، حاول تاني.",
     "title": "إدارة الفريق",
     "description": "{organization} · {count} أعضاء",
     "navLabel": "أقسام إدارة الفريق",
@@ -417,6 +418,7 @@
     }
   },
   "maktabAdmins": {
+    "actionError": "حصل خطأ، حاول تاني.",
     "title": "مديرو المؤسسة",
     "description": "{organization} · {admins, plural, one {مدير واحد} two {مديران} few {{admins} مديرين} other {{admins} مدير}} من {members} أعضاء",
     "currentTitle": "المديرون الحاليون",

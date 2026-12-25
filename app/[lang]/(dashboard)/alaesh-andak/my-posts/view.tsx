@@ -10,6 +10,7 @@ import {
 import { toast } from '@/components/ui/toast'
 import LanternIcon from '@/icons/lantern.svg'
 import TargetIcon from '@/icons/target.svg'
+import { useCurrentTime } from '@/hooks/useCurrentTime'
 import { useRouter } from '@/i18n/navigation'
 import { formatNumber } from '@/lib/utils'
 import { alaeshApi, type AlaeshListing, type AlaeshResponder } from '@/services/alaesh'
@@ -30,6 +31,7 @@ type MarketFilter = Exclude<AlaeshMarket, 'public'> | 'all'
 export function MyPostsView({ listings }: { listings: AlaeshListing[] }) {
   const t = useTranslations('alaesh')
   const locale = useLocale()
+  const now = useCurrentTime()
   const router = useRouter()
   const [view, setView] = useState<RequestView>('open')
   const [market, setMarket] = useState<MarketFilter>('all')
@@ -47,7 +49,7 @@ export function MyPostsView({ listings }: { listings: AlaeshListing[] }) {
     toAlaeshCardData(listing, locale, {
       category: formatListingCategory(listing, (key) => t(key)),
       publishedLabel: t('card.publishedOn', {
-        date: formatListingPublished(listing, locale),
+        date: formatListingPublished(listing, locale, now),
       }),
       timeframeLabel: formatListingTimeframe(listing, locale),
     }),

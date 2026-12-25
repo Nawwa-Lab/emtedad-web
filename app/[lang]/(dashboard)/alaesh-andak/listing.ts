@@ -38,8 +38,8 @@ export function formatListingCategory(listing: AlaeshListing, translate: (key: s
   return listing.category
 }
 
-export function formatListingPublished(listing: AlaeshListing, locale: string) {
-  return formatRelativeDate(listing.createdAt, { locale, now: new Date() })
+export function formatListingPublished(listing: AlaeshListing, locale: string, now: Date) {
+  return formatRelativeDate(listing.createdAt, { locale, now })
 }
 
 export function toAlaeshCardData(

@@ -7,7 +7,7 @@ import { Link } from '@/i18n/navigation'
 import BalanceIcon from '@/icons/balance.svg'
 import CirclesIcon from '@/icons/circles.svg'
 import DnaIcon from '@/icons/dna.svg'
-import { formatNumber } from '@/lib/utils'
+import { DISPLAY_TIME_ZONE, formatNumber } from '@/lib/utils'
 import { cn } from 'cn'
 import { ChevronRight } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -54,6 +54,7 @@ export default function HakimaView({
   const formattedPeriod = new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-US', {
     month: 'long',
     year: 'numeric',
+    timeZone: DISPLAY_TIME_ZONE,
   }).format(new Date(period))
 
   return (

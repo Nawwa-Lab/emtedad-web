@@ -1,4 +1,5 @@
 import { namlyaServerApi } from '@/services/namlya/server'
+import { orNotFound } from '@/services/http/or-not-found'
 import { notFound } from 'next/navigation'
 import { EditOfferForm } from './form'
 
@@ -9,12 +10,7 @@ export default async function EditResourceOfferPage({
 }) {
   const { id } = await params
 
-  let detail
-  try {
-    detail = await namlyaServerApi.detail(id)
-  } catch {
-    notFound()
-  }
+  const detail = await orNotFound(namlyaServerApi.detail(id))
 
   if (!detail.data.canEdit) notFound()
 

@@ -357,6 +357,7 @@
     }
   },
   "maktabTeam": {
+    "actionError": "Something went wrong, please try again.",
     "title": "Team management",
     "description": "{organization} · {count} members",
     "navLabel": "Team management sections",
@@ -421,6 +422,7 @@
     }
   },
   "maktabAdmins": {
+    "actionError": "Something went wrong, please try again.",
     "title": "Organization admins",
     "description": "{organization} · {admins, plural, one {# admin} other {# admins}} out of {members} members",
     "currentTitle": "Current admins",

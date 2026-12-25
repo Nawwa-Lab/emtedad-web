@@ -1,12 +1,18 @@
 'use client'
 
-import { Calendar } from '@/components/ui/calendar'
 import { formatDate, fromISODate, toISODate } from '@/lib/utils'
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover'
 import { cn } from 'cn'
 import { CalendarIcon } from 'lucide-react'
 import { useLocale } from 'next-intl'
+import dynamic from 'next/dynamic'
 import * as React from 'react'
+
+// Loaded when a picker first opens; the placeholder keeps the popup at its final size.
+const Calendar = dynamic(() => import('./calendar').then((module) => module.Calendar), {
+  ssr: false,
+  loading: () => <div className="h-79 w-80.5" />,
+})
 
 export type DateRange = { from?: string; to?: string }
 
@@ -60,7 +66,7 @@ function DatePicker({
   const dir = locale === 'ar' ? 'rtl' : 'ltr'
   const [open, setOpen] = React.useState(false)
   const selected = fromISODate(value)
-  const label = selected ? formatDate(selected, { locale }) : placeholder
+  const label = selected ? formatDate(selected, { locale, timeZone: undefined }) : placeholder
 
   return (
     <PopoverPrimitive.Root
@@ -127,7 +133,9 @@ function DateRangePicker({
   const from = fromISODate(value?.from)
   const to = fromISODate(value?.to)
   const label = from
-    ? `${formatDate(from, { locale })}${to ? ` – ${formatDate(to, { locale })}` : ''}`
+    ? [from, to]
+        .flatMap((date) => (date ? formatDate(date, { locale, timeZone: undefined }) : []))
+        .join(' – ')
     : placeholder
 
   return (

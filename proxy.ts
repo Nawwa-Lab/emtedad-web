@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { routing } from './i18n/routing'
 import { getOpenFeatureClient } from './lib/openfeature'
 import { flagKeys } from './lib/openfeature/flags'
+import { refreshLapsedSession } from './lib/session-refresh'
 import { Locale } from './types'
 
 const locales = routing.locales as readonly string[]
@@ -15,6 +16,13 @@ function hasLocalePrefix(pathname: string): Locale | undefined {
 }
 
 export async function proxy(request: NextRequest) {
+  const sessionCookies = await refreshLapsedSession(request)
+  const response = await route(request)
+  for (const cookie of sessionCookies) response.headers.append('set-cookie', cookie)
+  return response
+}
+
+async function route(request: NextRequest) {
   const { pathname } = request.nextUrl
   const locale = hasLocalePrefix(pathname)
 

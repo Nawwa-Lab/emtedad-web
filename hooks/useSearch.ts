@@ -1,80 +1,68 @@
 'use client'
 
 import { searchApi } from '@/services/search/api'
-import type { SearchCounts, SearchResultItem } from '@/services/search/types'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import type { SearchCounts } from '@/services/search/types'
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
+import { useEffect, useRef } from 'react'
 
 const PAGE_SIZE = 20
+const EMPTY_COUNTS: SearchCounts = { namlya: 0, khalli: 0, requestBoard: 0 }
+
+const toApiFilter = (filter: string) => {
+  if (filter === 'all') return undefined
+  return filter === 'request-board' ? 'request_board' : filter
+}
 
 export function useSearch(term: string, filter: string) {
-  const [results, setResults] = useState<SearchResultItem[]>([])
-  const [loading, setLoading] = useState(true)
-  const [loadingMore, setLoadingMore] = useState(false)
-  const [hasMore, setHasMore] = useState(false)
-  const [counts, setCounts] = useState<SearchCounts>({ namlya: 0, khalli: 0, requestBoard: 0 })
-  const cursorRef = useRef<string | null>(null)
-  const busyRef = useRef(false)
+  const {
+    data,
+    isPending,
+    isPlaceholderData,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+    isFetchNextPageError,
+  } = useInfiniteQuery({
+    queryKey: ['search', term, filter],
+    queryFn: ({ pageParam, signal }) =>
+      searchApi.search({
+        q: term,
+        filter: toApiFilter(filter),
+        limit: PAGE_SIZE,
+        cursor: pageParam,
+        signal,
+      }),
+    initialPageParam: null as string | null,
+    getNextPageParam: (last) => (last.data?.page?.hasMore ? last.data.page.nextCursor : null),
+    // Keeps the filter counts on screen while the next filter loads.
+    placeholderData: keepPreviousData,
+  })
+
+  const results = data?.pages.flatMap((page) => page.data?.items ?? []) ?? []
   const sentinelRef = useRef<HTMLDivElement | null>(null)
-  const keyRef = useRef('')
+  const loading = isPending || isPlaceholderData
+  const canLoadMore = !loading && hasNextPage && !isFetchingNextPage && !isFetchNextPageError
 
-  const load = useCallback(
-    async (cursor?: string | null) => {
-      if (busyRef.current) return
-      busyRef.current = true
-      if (cursor) setLoadingMore(true)
-      try {
-        const apiFilter =
-          filter === 'request-board' ? 'request_board' : filter === 'all' ? undefined : filter
-        const res = await searchApi.search({
-          q: term,
-          filter: apiFilter,
-          limit: PAGE_SIZE,
-          cursor,
-        })
-        const page = res.data?.page
-        const items = res.data?.items ?? []
-        setResults((current) => (cursor ? [...current, ...items] : items))
-        setCounts(res.data?.counts ?? { namlya: 0, khalli: 0, requestBoard: 0 })
-        cursorRef.current = page?.nextCursor ?? null
-        setHasMore(Boolean(page?.hasMore && page?.nextCursor))
-      } catch {
-        // keep rendered results; sentinel stays for retry
-      } finally {
-        busyRef.current = false
-        setLoading(false)
-        setLoadingMore(false)
-      }
-    },
-    [term, filter],
-  )
-
-  useEffect(() => {
-    const key = `${term}::${filter}`
-    if (keyRef.current === key) return
-    keyRef.current = key
-    cursorRef.current = null
-    setLoading(true)
-    setResults([])
-    void load()
-  }, [term, filter, load])
-
-  const loadMore = useCallback(() => {
-    if (busyRef.current || !cursorRef.current) return
-    void load(cursorRef.current)
-  }, [load])
-
+  // Re-observing after each page also covers screens tall enough to keep the sentinel visible.
   useEffect(() => {
     const target = sentinelRef.current
-    if (!hasMore || !target) return
+    if (!canLoadMore || !target) return
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) loadMore()
+        if (entries.some((entry) => entry.isIntersecting)) void fetchNextPage()
       },
       { rootMargin: '200px 0px' },
     )
     observer.observe(target)
     return () => observer.disconnect()
-  }, [hasMore, loadMore])
+  }, [canLoadMore, fetchNextPage, results.length])
 
-  return { results, loading, loadingMore, hasMore, sentinelRef, counts }
+  return {
+    results,
+    loading,
+    loadingMore: isFetchingNextPage,
+    hasMore: hasNextPage,
+    sentinelRef,
+    counts: data?.pages.at(-1)?.data?.counts ?? EMPTY_COUNTS,
+  }
 }

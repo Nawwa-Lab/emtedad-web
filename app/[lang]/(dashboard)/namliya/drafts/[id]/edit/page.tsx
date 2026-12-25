@@ -1,16 +1,12 @@
 import { namlyaServerApi } from '@/services/namlya/server'
+import { orNotFound } from '@/services/http/or-not-found'
 import { notFound } from 'next/navigation'
 import { EditDraftResourceForm, EditDraftServiceForm } from './form'
 
 export default async function EditDraftPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
 
-  let draft
-  try {
-    draft = await namlyaServerApi.draftDetail(id)
-  } catch {
-    notFound()
-  }
+  const draft = await orNotFound(namlyaServerApi.draftDetail(id))
 
   if (!draft.canEdit) notFound()
 

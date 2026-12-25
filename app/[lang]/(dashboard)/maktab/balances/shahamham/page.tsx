@@ -1,3 +1,6 @@
+import { UnauthorizedDialog } from '@/components/UnauthorizedDialog'
+import { getCurrentUser } from '@/services/auth/server'
+import { orNull } from '@/services/http/or-null'
 import { workspaceServerApi } from '@/services/workspace/server'
 import type { ShahamhamMonthlyEarning, TeamMember } from '@/services/workspace/types'
 import ShahamhamView, { type ActivityMember, type ChartEntry, type DecayRow } from './view'
@@ -44,17 +47,17 @@ function toDecayRows(decay: {
 }
 
 export default async function ShahamhamBalancePage() {
-  const [officeRes, detailsRes] = await Promise.allSettled([
+  const { account } = await getCurrentUser()
+  if (account.role !== 'org_admin') return <UnauthorizedDialog />
+
+  const orgId = account.org?.organizationId
+  const [{ data: office }, { data: details }, teamRes] = await Promise.all([
     workspaceServerApi.getOffice('organization'),
     workspaceServerApi.getShahamhamDetails(),
+    orgId ? orNull(workspaceServerApi.getTeam(orgId)) : null,
   ])
 
-  const office = officeRes.status === 'fulfilled' ? officeRes.value.data : null
-  const orgId = office?.organization?.organizationId
-  const teamRes = orgId ? await workspaceServerApi.getTeam(orgId).catch(() => null) : null
-
   const bal = office?.balance
-  const details = detailsRes.status === 'fulfilled' ? detailsRes.value.data : null
 
   return (
     <ShahamhamView

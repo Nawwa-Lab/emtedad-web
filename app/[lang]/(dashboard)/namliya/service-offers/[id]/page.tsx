@@ -5,9 +5,9 @@ import { getDictionary } from '@/i18n/dictionary/get-dictionary'
 import { Link } from '@/i18n/navigation'
 import { toServiceDetailView } from '@/services/namlya'
 import { namlyaServerApi } from '@/services/namlya/server'
+import { orNotFound } from '@/services/http/or-not-found'
 import { ChevronLeft } from 'lucide-react'
 import { getLocale } from 'next-intl/server'
-import { notFound } from 'next/navigation'
 
 export default async function ServiceOfferPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -15,12 +15,7 @@ export default async function ServiceOfferPage({ params }: { params: Promise<{ i
   const locale = await getLocale()
   const service = dict.namliyaService
 
-  let detail
-  try {
-    detail = await namlyaServerApi.detail(id)
-  } catch {
-    notFound()
-  }
+  const detail = await orNotFound(namlyaServerApi.detail(id))
 
   const namliyaService = toServiceDetailView(detail.data, locale, dict.global.durationUnits)
 

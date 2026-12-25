@@ -2,6 +2,7 @@
 
 import { EmptyState } from '@/components/ui/empty-state'
 import { INBOX_NOTIFICATION_CREATED, useUser } from '@/contexts/UserContext'
+import { useCurrentTime } from '@/hooks/useCurrentTime'
 import { useNotificationContent } from '@/hooks/useNotificationContent'
 import { useRouter } from '@/i18n/navigation'
 import LanternIcon from '@/icons/lantern.svg'
@@ -10,20 +11,16 @@ import {
   notificationTarget,
   type NotificationItem,
 } from '@/services/notifications'
-import { formatRelativeTime } from '@/lib/utils'
+import { calendarDaysBetween, formatRelativeTime } from '@/lib/utils'
 import { cn } from 'cn'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 type Group = 'today' | 'yesterday' | 'week' | 'older'
 
-function groupFor(value: string): Group {
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-  const date = new Date(value)
-  date.setHours(0, 0, 0, 0)
-  const days = Math.floor((today.getTime() - date.getTime()) / 86_400_000)
+function groupFor(value: string, now: Date): Group {
+  const days = calendarDaysBetween(value, now)
   if (days <= 0) return 'today'
   if (days === 1) return 'yesterday'
   if (days < 7) return 'week'
@@ -35,6 +32,7 @@ export function NotificationsList({ initialItems }: { initialItems: Notification
   const locale = useLocale()
   const router = useRouter()
   const { user } = useUser()
+  const now = useCurrentTime()
   const [items, setItems] = useState(initialItems)
   const copy = useNotificationContent()
 
@@ -52,16 +50,12 @@ export function NotificationsList({ initialItems }: { initialItems: Notification
     return () => window.removeEventListener(INBOX_NOTIFICATION_CREATED, handler)
   }, [])
 
-  const groups = useMemo(
-    () =>
-      (['today', 'yesterday', 'week', 'older'] as const)
-        .map((key) => ({
-          key,
-          items: items.filter((item) => groupFor(item.createdAt) === key),
-        }))
-        .filter((group) => group.items.length),
-    [items],
-  )
+  const groups = (['today', 'yesterday', 'week', 'older'] as const)
+    .map((key) => ({
+      key,
+      items: items.filter((item) => groupFor(item.createdAt, now) === key),
+    }))
+    .filter((group) => group.items.length)
 
   const open = async (item: NotificationItem) => {
     const target = notificationTarget(item, user)
@@ -127,7 +121,7 @@ export function NotificationsList({ initialItems }: { initialItems: Notification
                       {content.body}
                     </span>
                     <time className="mt-2.5 block font-body text-[13.5px] font-semibold text-soft">
-                      {formatRelativeTime(item.createdAt, { locale })}
+                      {formatRelativeTime(item.createdAt, { locale, now })}
                     </time>
                   </span>
                   {!item.readAt && (

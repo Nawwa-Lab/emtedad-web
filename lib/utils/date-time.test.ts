@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { calendarDaysBetween } from './formatter'
 import { formatDate, formatRelativeTime, formatTime, fromISODate, toISODate } from './date-time'
 
 const now = new Date('2026-10-29T12:00:00.000Z')
@@ -70,5 +71,21 @@ describe('ISO date form helpers', () => {
     expect(fromISODate(undefined)).toBeUndefined()
     expect(fromISODate('')).toBeUndefined()
     expect(fromISODate('2026-13-40')).toBeUndefined()
+  })
+})
+
+describe('Egypt time', () => {
+  // 22:30 UTC on 1 March is already 2 March in Cairo.
+  const lateEvening = '2026-03-01T22:30:00.000Z'
+
+  it('shows the Egyptian calendar day around midnight', () => {
+    expect(formatDate(lateEvening, { locale: 'en' })).toBe('March 2, 2026')
+    expect(calendarDaysBetween(lateEvening, '2026-03-02T10:00:00.000Z')).toBe(0)
+    expect(calendarDaysBetween('2026-03-01T21:30:00.000Z', lateEvening)).toBe(1)
+  })
+
+  it('keeps form dates on the chosen calendar day', () => {
+    const chosen = fromISODate('2026-03-02')!
+    expect(formatDate(chosen, { locale: 'en', timeZone: undefined })).toBe('March 2, 2026')
   })
 })

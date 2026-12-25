@@ -5,6 +5,20 @@ type FormatRelativeDateOptions = { locale: string; now: Date }
 
 const DAY_IN_MS = 86_400_000
 
+/** Timestamps are shown in Egypt time, so the server and every browser print the same date. */
+export const DISPLAY_TIME_ZONE = 'Africa/Cairo'
+
+// The Swedish locale formats dates as `YYYY-MM-DD`.
+const calendarDay = new Intl.DateTimeFormat('sv-SE', { timeZone: DISPLAY_TIME_ZONE })
+
+/** Counts the calendar days from `value` to `now` in Egypt time. */
+export const calendarDaysBetween = (value: Date | string | number, now: Date | string): number =>
+  Math.round(
+    (Date.parse(calendarDay.format(new Date(now))) -
+      Date.parse(calendarDay.format(new Date(value)))) /
+      DAY_IN_MS,
+  )
+
 export const formatNumber = (
   value: number | string,
   { locale = DEFAULT_LOCALE, useGrouping = false, ...options }: FormatNumberOptions,
@@ -23,16 +37,14 @@ export const formatRelativeDate = (
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return ''
 
-  const startOfUtcDay = (current: Date) =>
-    Date.UTC(current.getUTCFullYear(), current.getUTCMonth(), current.getUTCDate())
-  const days = Math.max(0, Math.floor((startOfUtcDay(now) - startOfUtcDay(date)) / DAY_IN_MS))
+  const days = Math.max(0, calendarDaysBetween(date, now))
 
   if (days >= 365) {
     return new Intl.DateTimeFormat(locale.startsWith('ar') ? 'ar-EG' : 'en-US', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
-      timeZone: 'UTC',
+      timeZone: DISPLAY_TIME_ZONE,
     }).format(date)
   }
 

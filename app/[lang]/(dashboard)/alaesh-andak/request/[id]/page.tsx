@@ -1,6 +1,5 @@
 import { alaeshServerApi } from '@/services/alaesh/server'
-import { ApiError } from '@/services/http'
-import { notFound } from 'next/navigation'
+import { orNotFound } from '@/services/http/or-not-found'
 import { AlaeshRequestDetailView } from './view'
 
 export default async function AlaeshRequestDetailPage({
@@ -10,13 +9,7 @@ export default async function AlaeshRequestDetailPage({
 }) {
   const { id } = await params
 
-  let listing
-  try {
-    listing = (await alaeshServerApi.detail(id)).data
-  } catch (error) {
-    if (error instanceof ApiError && (error.status === 404 || error.status === 403)) notFound()
-    throw error
-  }
+  const listing = (await orNotFound(alaeshServerApi.detail(id))).data
 
   const responses = listing.own
     ? (await alaeshServerApi.responses(id, { limit: 50 })).data.items

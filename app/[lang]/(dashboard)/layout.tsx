@@ -2,14 +2,20 @@ import { Header } from '@/components/Header'
 import { SessionGate } from '@/components/SessionGate'
 import { SidebarNavMenu } from '@/components/SidebarNavMenu'
 import { ContextRouteGuard } from '@/components/ContextRouteGuard'
+import { getCurrentUser } from '@/services/auth/server'
+import { orNull } from '@/services/http/or-null'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getNow } from 'next-intl/server'
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const [messages, now] = await Promise.all([getMessages(), getNow()])
+  const [messages, now, profile] = await Promise.all([
+    getMessages(),
+    getNow(),
+    orNull(getCurrentUser()),
+  ])
   return (
     <NextIntlClientProvider messages={messages} now={now}>
-      <SessionGate>
+      <SessionGate account={profile?.account}>
         <ContextRouteGuard>
           <div className="flex h-dvh min-w-0 flex-1 flex-col min-[821px]:flex-row">
             <SidebarNavMenu />

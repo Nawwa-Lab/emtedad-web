@@ -75,6 +75,11 @@
     "description": "This page needs a permission your account doesn't have.",
     "goBack": "Go back"
   },
+  "loadError": {
+    "title": "We couldn't load this page",
+    "description": "Something went wrong while getting the data. Try again in a moment.",
+    "retry": "Try again"
+  },
   "notFound": {
     "eyebrow": "404 · Not found",
     "title": "We couldn't find what you're looking for",

@@ -6,6 +6,7 @@ import { EmptyState } from '@/components/ui/empty-state'
 import { useUser } from '@/contexts/UserContext'
 import { Link } from '@/i18n/navigation'
 import LanternIcon from '@/icons/lantern.svg'
+import { DISPLAY_TIME_ZONE } from '@/lib/utils'
 import { officeHref } from '@/lib/utils/context'
 import { useAnnouncementQuery } from '@/services/notifications'
 import { useLocale, useTranslations } from 'next-intl'
@@ -54,9 +55,10 @@ export default function AnnouncementDetailPage({
             <h2 className="font-display text-[25px]/[1.3]">{announcement.title}</h2>
             <time className="mt-2 block font-body text-[13.5px] font-semibold text-soft">
               {announcement.publishedAt &&
-                new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(
-                  new Date(announcement.publishedAt),
-                )}
+                new Intl.DateTimeFormat(locale, {
+                  dateStyle: 'medium',
+                  timeZone: DISPLAY_TIME_ZONE,
+                }).format(new Date(announcement.publishedAt))}
             </time>
             <p className="mt-4 font-body text-[16.5px]/[1.95] font-medium whitespace-pre-line text-ink/80">
               {announcement.body}

@@ -9,7 +9,8 @@ import BalanceIcon from '@/icons/balance.svg'
 import DnaIcon from '@/icons/dna.svg'
 import PlantIcon from '@/icons/plant.svg'
 import WaveIcon from '@/icons/wave.svg'
-import { formatNumber } from '@/lib/utils'
+import { useCurrentTime } from '@/hooks/useCurrentTime'
+import { formatDate, formatNumber } from '@/lib/utils'
 import { cn } from 'cn'
 import { ChevronRight } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -61,9 +62,7 @@ function MonthChart({ entries }: { entries: ChartEntry[] }) {
   }, [])
 
   const monthName = (month: string) =>
-    new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-US', { month: 'long' }).format(
-      new Date(month),
-    )
+    formatDate(month, { locale, day: undefined, year: undefined })
 
   if (entries.length === 0) return null
 
@@ -113,12 +112,9 @@ export default function ShahamhamView({
   const locale = useLocale()
   const number = (value: number) => formatNumber(value, { locale })
 
-  const monthYear = (value: string | Date) =>
-    new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-US', {
-      month: 'long',
-      year: 'numeric',
-    }).format(typeof value === 'string' ? new Date(value) : value)
+  const monthYear = (value: string | Date) => formatDate(value, { locale, day: undefined })
 
+  const now = useCurrentTime()
   const completed = activityMembers.filter((m) => m.hours !== null && m.hours > 0).length
   const total = activityMembers.length
 
@@ -140,7 +136,7 @@ export default function ShahamhamView({
             {t('title')}
           </h1>
           <p className="pb-2.5 font-body text-[17px] font-medium text-soft">
-            {t('description', { organization, period: monthYear(new Date()) })}
+            {t('description', { organization, period: monthYear(now) })}
           </p>
         </header>
 
@@ -161,10 +157,7 @@ export default function ShahamhamView({
                 ? t('summary.lastMovement', {
                     amount: number(lastTransaction.amount),
                     organization: lastTransaction.counterpartyName,
-                    when: new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-US', {
-                      day: 'numeric',
-                      month: 'long',
-                    }).format(new Date(lastTransaction.date)),
+                    when: formatDate(lastTransaction.date, { locale, year: undefined }),
                   })
                 : t('summary.noMovement')}
             </span>

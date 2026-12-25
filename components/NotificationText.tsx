@@ -3,13 +3,14 @@ import { Link } from '@/i18n/navigation'
 import { officeHref } from '@/lib/utils/context'
 import { formatNumber } from '@/lib/utils/index'
 import { useLocale, useTranslations } from 'next-intl'
-import { useUser } from '@/contexts/UserContext'
+import { useUnreadCounts, useUser } from '@/contexts/UserContext'
 
 export function NotificationText({ notificationsCount }: { notificationsCount?: number }) {
   const tSidebar = useTranslations('sidebar')
   const locale = useLocale()
-  const { user, unreadNotificationsCount } = useUser()
-  const count = notificationsCount ?? unreadNotificationsCount
+  const { user } = useUser()
+  const { notifications } = useUnreadCounts()
+  const count = notificationsCount ?? notifications
 
   return (
     <Link

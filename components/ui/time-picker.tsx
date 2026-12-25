@@ -44,7 +44,7 @@ function TimePicker({
   const locale = useLocale()
   const [open, setOpen] = React.useState(false)
   const selected = toDate(value)
-  const label = selected ? formatTime(selected, { locale }) : placeholder
+  const label = selected ? formatTime(selected, { locale, timeZone: undefined }) : placeholder
 
   return (
     <PopoverPrimitive.Root

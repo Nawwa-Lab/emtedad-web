@@ -4,9 +4,10 @@ import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
 import { toast } from '@/components/ui/toast'
 import { useUser } from '@/contexts/UserContext'
+import { useCurrentTime } from '@/hooks/useCurrentTime'
 import { Link } from '@/i18n/navigation'
 import MessageIcon from '@/icons/message.svg'
-import { formatRelativeDate, formatTime } from '@/lib/utils'
+import { calendarDaysBetween, formatRelativeDate, formatTime } from '@/lib/utils'
 import { conversationsApi } from '@/services/conversations/api'
 import { useExchangeChat } from '@/services/conversations/use-exchange-chat'
 import type { MessageView, PageCursor } from '@/services/workspace/types'
@@ -30,6 +31,7 @@ export function ChatThread({
   const t = useTranslations('messages')
   const locale = useLocale()
   const { user } = useUser()
+  const now = useCurrentTime()
 
   const [messages, setMessages] = useState<MessageView[]>(initialMessages)
   const [page, setPage] = useState<PageCursor | null>(initialPage)
@@ -195,12 +197,11 @@ export function ChatThread({
           const prevMsg = i > 0 ? allMessages[i - 1] : null
           const showDaySep =
             msg.sentAt &&
-            (!prevMsg?.sentAt ||
-              new Date(msg.sentAt).toDateString() !== new Date(prevMsg.sentAt).toDateString())
+            (!prevMsg?.sentAt || calendarDaysBetween(prevMsg.sentAt, msg.sentAt) !== 0)
           const daySepEl = showDaySep ? (
             <div className="my-[18px] flex items-center gap-3.5 font-body text-[14px] font-bold text-soft">
               <span className="h-[2.5px] flex-1 rounded-full bg-ink/20" />
-              {formatRelativeDate(msg.sentAt!, { locale, now: new Date() })}
+              {formatRelativeDate(msg.sentAt!, { locale, now })}
               <span className="h-[2.5px] flex-1 rounded-full bg-ink/20" />
             </div>
           ) : null

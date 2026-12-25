@@ -15,7 +15,7 @@ import { toast } from '@/components/ui/toast'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Link } from '@/i18n/navigation'
 import BuildingIcon from '@/icons/building.svg'
-import { formatNumber } from '@/lib/utils'
+import { DISPLAY_TIME_ZONE, formatNumber } from '@/lib/utils'
 import { workspaceApi } from '@/services/workspace/api'
 import type { ManagedOrganization } from '@/services/workspace/types'
 import { cn } from 'cn'
@@ -53,6 +53,7 @@ export function OrganizationsList({ initialItems }: { initialItems: ManagedOrgan
       day: 'numeric',
       month: 'long',
       year: includeYear ? 'numeric' : undefined,
+      timeZone: DISPLAY_TIME_ZONE,
     }).format(new Date(value))
 
   const [suspendTarget, setSuspendTarget] = useState<ManagedOrganization | null>(null)

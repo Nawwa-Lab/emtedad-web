@@ -1,3 +1,6 @@
+import { UnauthorizedDialog } from '@/components/UnauthorizedDialog'
+import { getCurrentUser } from '@/services/auth/server'
+import { orNull } from '@/services/http/or-null'
 import { workspaceServerApi } from '@/services/workspace/server'
 import type { TeamMember } from '@/services/workspace/types'
 import BalancesView, { type MemberCap } from './view'
@@ -15,10 +18,14 @@ function toMemberCaps(members: TeamMember[], perMemberCap: number): MemberCap[] 
 }
 
 export default async function BalancesPage() {
-  const officeRes = await workspaceServerApi.getOffice('organization').catch(() => null)
-  const office = officeRes?.data ?? null
-  const orgId = office?.organization?.organizationId
-  const teamRes = orgId ? await workspaceServerApi.getTeam(orgId).catch(() => null) : null
+  const { account } = await getCurrentUser()
+  if (account.role !== 'org_admin') return <UnauthorizedDialog />
+
+  const orgId = account.org?.organizationId
+  const [{ data: office }, teamRes] = await Promise.all([
+    workspaceServerApi.getOffice('organization'),
+    orgId ? orNull(workspaceServerApi.getTeam(orgId)) : null,
+  ])
   const teamItems = teamRes?.data.items ?? []
 
   const bal = office?.balance

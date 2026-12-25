@@ -20,12 +20,15 @@ const conversationUnreadKey = ['conversations', 'unread-total'] as const
 interface UserContextValue {
   user: User | null
   isLoading: boolean
-  unreadNotificationsCount: number
-  unreadMessagesCount: number
   sessionWsUrl: string
 }
 
-const UserContext = createContext<UserContextValue | null>(null)
+export const UserContext = createContext<UserContextValue | null>(null)
+
+/** Kept apart from the user so a new message re-renders only the components showing a count. */
+const UnreadCountsContext = createContext({ notifications: 0, messages: 0 })
+
+export const useUnreadCounts = () => useContext(UnreadCountsContext)
 
 export function useUser(): UserContextValue {
   const context = useContext(UserContext)
@@ -91,18 +94,17 @@ export function UserProvider({
     enabled: Boolean(user) && !isLoading,
   })
 
-  const value = useMemo(
-    () => ({
-      user,
-      isLoading,
-      unreadNotificationsCount: user ? (unreadNotifications?.data.count ?? 0) : 0,
-      unreadMessagesCount: user ? (unreadMessages ?? 0) : 0,
-      sessionWsUrl,
-    }),
-    [isLoading, unreadNotifications?.data.count, unreadMessages, user, sessionWsUrl],
-  )
+  const value = useMemo(() => ({ user, isLoading, sessionWsUrl }), [isLoading, user, sessionWsUrl])
 
-  return <UserContext.Provider value={value}>{children}</UserContext.Provider>
+  const notifications = user ? (unreadNotifications?.data.count ?? 0) : 0
+  const messages = user ? (unreadMessages ?? 0) : 0
+  const unreadCounts = useMemo(() => ({ notifications, messages }), [notifications, messages])
+
+  return (
+    <UserContext.Provider value={value}>
+      <UnreadCountsContext.Provider value={unreadCounts}>{children}</UnreadCountsContext.Provider>
+    </UserContext.Provider>
+  )
 }
 
 function toUser(profile: CurrentUserProfile | undefined): User | null {

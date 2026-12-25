@@ -1,7 +1,6 @@
 import { redirect } from '@/i18n/navigation'
 import { canSwitchContext, getReturnTo } from '@/lib/utils/context'
-import type { CurrentUserProfile } from '@/services/auth/types'
-import { serverRequest } from '@/services/http/server'
+import { getCurrentUser } from '@/services/auth/server'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { ContextSelectionForm } from './context-selection-form'
 
@@ -12,7 +11,7 @@ export default async function ContextSelectionPage({
 }) {
   const [{ redirect: returnTo }, { account }, locale, t] = await Promise.all([
     searchParams,
-    serverRequest<CurrentUserProfile>('/api/v1/users/me'),
+    getCurrentUser(),
     getLocale(),
     getTranslations('contextSelection'),
   ])

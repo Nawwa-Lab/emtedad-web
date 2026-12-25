@@ -1,6 +1,5 @@
 import { Link } from '@/i18n/navigation'
-import type { CurrentUserProfile } from '@/services/auth/types'
-import { serverRequest } from '@/services/http/server'
+import { getCurrentUser } from '@/services/auth/server'
 import { memberApi } from '@/services/members'
 import { ChevronLeft } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
@@ -8,7 +7,7 @@ import { EditProfileForm } from './edit-profile-form'
 
 export default async function EditProfilePage() {
   const t = await getTranslations('editProfile')
-  const { account } = await serverRequest<CurrentUserProfile>('/api/v1/users/me')
+  const { account } = await getCurrentUser()
   const { data } = await memberApi.getPublicProfile(account.uuid)
 
   return (

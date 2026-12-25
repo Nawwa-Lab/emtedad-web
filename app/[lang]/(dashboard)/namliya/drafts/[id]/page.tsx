@@ -4,9 +4,9 @@ import { getDictionary } from '@/i18n/dictionary/get-dictionary'
 import { Link } from '@/i18n/navigation'
 import { toDraftDetailView } from '@/services/namlya'
 import { namlyaServerApi } from '@/services/namlya/server'
+import { orNotFound } from '@/services/http/or-not-found'
 import { ChevronLeft } from 'lucide-react'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { notFound } from 'next/navigation'
 
 export default async function DraftDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const [{ id }, t, locale, dict] = await Promise.all([
@@ -17,12 +17,7 @@ export default async function DraftDetailPage({ params }: { params: Promise<{ id
   ])
   const durationUnitLabels = dict.global.durationUnits
 
-  let draft
-  try {
-    draft = await namlyaServerApi.draftDetail(id)
-  } catch {
-    notFound()
-  }
+  const draft = await orNotFound(namlyaServerApi.draftDetail(id))
 
   const view = toDraftDetailView(draft, locale, durationUnitLabels)
   const isResource = draft.category === 'material_resource'

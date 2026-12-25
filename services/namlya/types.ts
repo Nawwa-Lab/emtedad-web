@@ -1,6 +1,6 @@
 import type { ServiceDetail } from '@/components/CardDetail'
 import type { ExchangeStatus } from '@/services/exchanges/types'
-import { formatNumber } from '@/lib/utils'
+import { DISPLAY_TIME_ZONE, formatNumber } from '@/lib/utils'
 import type { ReactNode } from 'react'
 
 export type DurationUnitLabels = Partial<Record<'hours' | 'days' | 'sessions', string>>
@@ -479,6 +479,7 @@ export function toMyOffer(
       return new Date(iso).toLocaleDateString(ar ? 'ar-EG' : 'en-US', {
         day: 'numeric',
         month: 'long',
+        timeZone: DISPLAY_TIME_ZONE,
       })
     } catch {
       return ''
@@ -746,6 +747,7 @@ export function toAskCard(ask: NamlyaAsk, locale = 'ar'): AskCard {
         return new Date(iso).toLocaleDateString(ar ? 'ar-EG' : 'en-US', {
           day: 'numeric',
           month: 'long',
+          timeZone: DISPLAY_TIME_ZONE,
         })
       } catch {
         return ''

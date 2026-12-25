@@ -1,6 +1,6 @@
 import { DEFAULT_LOCALE } from '@/types/constants'
 
-import { formatNumber, formatRelativeDate } from './formatter'
+import { DISPLAY_TIME_ZONE, formatNumber, formatRelativeDate } from './formatter'
 
 type DateInput = Date | string | number
 
@@ -42,7 +42,8 @@ const toValidDate = (value: DateInput): Date | null => {
  * Formats a date value for the active UI locale.
  *
  * Uses `ar-EG` for Arabic locales (Arabic numerals and month names) and `en-US`
- * otherwise. Returns an empty string for invalid dates.
+ * otherwise. Uses Egypt time; pass `timeZone: undefined` for local calendar dates from
+ * {@link fromISODate}. Returns an empty string for invalid dates.
  *
  * @param value - The date to format, as a `Date`, ISO string, or timestamp.
  * @param options - Intl date options plus an optional `locale` override.
@@ -59,6 +60,7 @@ export function formatDate(
     day: 'numeric',
     month: 'long',
     year: 'numeric',
+    timeZone: DISPLAY_TIME_ZONE,
     ...options,
   }).format(date)
 }
@@ -67,6 +69,7 @@ export function formatDate(
  * Formats a time value for the active UI locale.
  *
  * Defaults to a 12-hour clock with hour and minute, matching message timestamps.
+ * Uses Egypt time; pass `timeZone: undefined` for local form values.
  * Returns an empty string for invalid dates.
  *
  * @param value - The time to format, as a `Date`, ISO string, or timestamp.
@@ -83,6 +86,7 @@ export function formatTime(
   return new Intl.DateTimeFormat(resolveIntlLocale(locale), {
     hour: 'numeric',
     minute: '2-digit',
+    timeZone: DISPLAY_TIME_ZONE,
     ...options,
   }).format(date)
 }

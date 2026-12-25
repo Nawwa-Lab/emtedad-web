@@ -10,7 +10,7 @@ import hand from '@/icons/hand.svg'
 import { getTranslations, getLocale } from 'next-intl/server'
 import { getDictionary } from '@/i18n/dictionary/get-dictionary'
 import { namlyaServerApi } from '@/services/namlya/server'
-import { notFound } from 'next/navigation'
+import { orNotFound } from '@/services/http/or-not-found'
 
 export default async function ResourceOfferPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -19,12 +19,7 @@ export default async function ResourceOfferPage({ params }: { params: Promise<{ 
   const dict = await getDictionary()
   const durationUnitLabels = dict.global.durationUnits
 
-  let detail
-  try {
-    detail = await namlyaServerApi.detail(id)
-  } catch {
-    notFound()
-  }
+  const detail = await orNotFound(namlyaServerApi.detail(id))
   const namliyaResource = toResourceDetailView(detail.data, locale, durationUnitLabels)
 
   return (

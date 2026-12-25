@@ -10,6 +10,7 @@ import {
 import CirclesIcon from '@/icons/circles.svg'
 import LanternIcon from '@/icons/lantern.svg'
 import TargetIcon from '@/icons/target.svg'
+import { useCurrentTime } from '@/hooks/useCurrentTime'
 import { useRouter } from '@/i18n/navigation'
 import { formatNumber } from '@/lib/utils'
 import type { AlaeshListing } from '@/services/alaesh'
@@ -29,6 +30,7 @@ const markets: AlaeshMarket[] = ['namliya', 'khalis']
 export function BrowseView({ listings }: { listings: AlaeshListing[] }) {
   const t = useTranslations('alaesh')
   const locale = useLocale()
+  const now = useCurrentTime()
   const router = useRouter()
   const [market, setMarket] = useState<AlaeshMarket>('namliya')
   const [query, setQuery] = useState('')
@@ -40,7 +42,7 @@ export function BrowseView({ listings }: { listings: AlaeshListing[] }) {
     toAlaeshCardData(listing, locale, {
       category: formatListingCategory(listing, (key) => t(key)),
       publishedLabel: t('card.publishedOn', {
-        date: formatListingPublished(listing, locale),
+        date: formatListingPublished(listing, locale, now),
       }),
       timeframeLabel: formatListingTimeframe(listing, locale),
     }),

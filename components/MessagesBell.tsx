@@ -5,31 +5,32 @@ import { formatNumber } from '@/lib/utils/index'
 import { cn } from 'cn'
 import { MessageSquareIcon } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { Button } from './ui/button'
-import { useUser } from '@/contexts/UserContext'
+import { Badge } from './ui/badge'
+import { buttonVariants } from './ui/button'
+import { useUnreadCounts, useUser } from '@/contexts/UserContext'
 
 export function MessagesBell() {
   const tSidebar = useTranslations('sidebar')
   const locale = useLocale()
-  const { user, unreadMessagesCount } = useUser()
+  const { user } = useUser()
+  const { messages: count } = useUnreadCounts()
 
   return (
     <Link
       href={officeHref('/maktab/messages', user)}
       aria-label={tSidebar('messages')}
-      className={cn(unreadMessagesCount > 0 && 'origin-top animate-ring')}
+      className={cn(
+        buttonVariants({ size: 'icon', variant: 'outline', effect: 'flat' }),
+        'bg-paper size-11.5',
+        count > 0 && 'origin-top animate-ring',
+      )}
     >
-      <Button
-        size="icon"
-        variant="outline"
-        shape="round"
-        effect="flat"
-        className="bg-paper size-11.5"
-        aria-label={tSidebar('messages')}
-        count={unreadMessagesCount ? formatNumber(unreadMessagesCount, { locale }) : undefined}
-      >
-        <MessageSquareIcon className="w-auto stroke-ink size-5 stroke-2" />
-      </Button>
+      <MessageSquareIcon className="w-auto stroke-ink size-5 stroke-2" />
+      {count > 0 && (
+        <Badge size="mini" color="red" className="pointer-events-none absolute -top-2 -inset-s-2">
+          {formatNumber(count, { locale })}
+        </Badge>
+      )}
     </Link>
   )
 }

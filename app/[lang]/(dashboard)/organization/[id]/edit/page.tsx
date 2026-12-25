@@ -1,6 +1,5 @@
 import { Link } from '@/i18n/navigation'
-import type { CurrentUserProfile } from '@/services/auth/types'
-import { serverRequest } from '@/services/http/server'
+import { getCurrentUser } from '@/services/auth/server'
 import { organizationApi } from '@/services/organizations'
 import { ChevronLeft } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
@@ -12,7 +11,7 @@ export default async function EditOrganizationPage({
 }: PageProps<'/[lang]/organization/[id]'>) {
   const { id } = await params
   const t = await getTranslations('editOrganization')
-  const { account } = await serverRequest<CurrentUserProfile>('/api/v1/users/me')
+  const { account } = await getCurrentUser()
 
   const isOrgAdmin = account.role === 'org_admin' && account.org?.organizationId === id
   const isEmtedadAdmin = account.role === 'emtedad_admin'

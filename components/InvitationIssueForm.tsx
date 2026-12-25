@@ -18,6 +18,7 @@ import {
   type InviteIssuanceValues,
 } from '@/types/schemas/invite-issuance-schema'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { DISPLAY_TIME_ZONE } from '@/lib/utils'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useMemo, useState } from 'react'
@@ -75,9 +76,10 @@ export function InvitationIssueForm({
   }
 
   if (result) {
-    const expiry = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(
-      new Date(result.expiresAt),
-    )
+    const expiry = new Intl.DateTimeFormat(locale, {
+      dateStyle: 'medium',
+      timeZone: DISPLAY_TIME_ZONE,
+    }).format(new Date(result.expiresAt))
     return (
       <Card className="flex min-h-105 flex-col items-center justify-center p-8 text-center">
         <Image

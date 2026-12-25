@@ -1,32 +1,30 @@
 'use client'
 import { useUser } from '@/contexts/UserContext'
 import { workspaceApi } from '@/services/workspace/api'
-import { useEffect, useState, useTransition } from 'react'
+import type { TeamResponse } from '@/services/workspace/types'
+import { useQuery } from '@tanstack/react-query'
 
 export type MemberOption = { value: string; label: string }
 
+const NO_MEMBERS: MemberOption[] = []
+
+const toOptions = (team: TeamResponse): MemberOption[] =>
+  (team.data?.items ?? []).map((member) => {
+    const name = member.name ?? member.accountId
+    const label = member.headline ? `${name} — ${member.headline}` : name
+    return { value: member.accountId, label }
+  })
+
+/** If the list fails to load it stays empty, and forms still work without picking a member. */
 export function useTeamMembers(): { members: MemberOption[]; loading: boolean } {
   const { user } = useUser()
   const orgId = user?.org?.organizationId
-  const [members, setMembers] = useState<MemberOption[]>([])
-  const [isPending, startTransition] = useTransition()
+  const { data = NO_MEMBERS, isLoading } = useQuery({
+    queryKey: ['organizations', orgId, 'team'],
+    queryFn: () => workspaceApi.getTeam(orgId!),
+    enabled: Boolean(orgId),
+    select: toOptions,
+  })
 
-  useEffect(() => {
-    if (!orgId) return
-    startTransition(async () => {
-      try {
-        const res = await workspaceApi.getTeam(orgId)
-        const items = (res.data?.items ?? []).map((m) => {
-          const name = m.name ?? m.accountId
-          const label = m.headline ? `${name} — ${m.headline}` : name
-          return { value: m.accountId, label }
-        })
-        setMembers(items)
-      } catch {
-        // keep empty — form still works, user just can't pick a member
-      }
-    })
-  }, [orgId])
-
-  return { members, loading: isPending }
+  return { members: data, loading: isLoading }
 }

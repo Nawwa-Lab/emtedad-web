@@ -18,6 +18,7 @@ import CirclesIcon from '@/icons/circles.svg'
 import { workspaceApi } from '@/services/workspace/api'
 import type { ManagedMember } from '@/services/workspace/types'
 import { cn } from 'cn'
+import { DISPLAY_TIME_ZONE } from '@/lib/utils'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 
@@ -78,6 +79,7 @@ export function MembersList({ initialItems }: { initialItems: ManagedMember[] })
       day: 'numeric',
       month: 'long',
       year: includeYear ? 'numeric' : undefined,
+      timeZone: DISPLAY_TIME_ZONE,
     }).format(new Date(value))
 
   const [suspendTarget, setSuspendTarget] = useState<ManagedMember | null>(null)

@@ -1,5 +1,5 @@
 import { alaeshServerApi } from '@/services/alaesh/server'
-import { ApiError } from '@/services/http'
+import { orNotFound } from '@/services/http/or-not-found'
 import { AlaeshRequestForm } from '@/components/AlaeshRequestForm'
 import { notFound } from 'next/navigation'
 
@@ -11,13 +11,7 @@ export default async function CreateAlaeshRequestPage({
   const { id } = await searchParams
   if (!id) return <AlaeshRequestForm />
 
-  let listing
-  try {
-    listing = (await alaeshServerApi.detail(String(id))).data
-  } catch (error) {
-    if (error instanceof ApiError && (error.status === 404 || error.status === 403)) notFound()
-    throw error
-  }
+  const listing = (await orNotFound(alaeshServerApi.detail(String(id)))).data
 
   if (!listing.own) notFound()
   return <AlaeshRequestForm listing={listing} />

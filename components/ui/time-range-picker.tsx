@@ -49,8 +49,8 @@ function TimeRangePicker({
 
   const fromDate = toDate(value?.from)
   const toDateValue = toDate(value?.to)
-  const fromLabel = fromDate ? formatTime(fromDate, { locale }) : ''
-  const toLabel = toDateValue ? formatTime(toDateValue, { locale }) : ''
+  const fromLabel = fromDate ? formatTime(fromDate, { locale, timeZone: undefined }) : ''
+  const toLabel = toDateValue ? formatTime(toDateValue, { locale, timeZone: undefined }) : ''
   const label = fromLabel ? `${fromLabel}${toLabel ? ` — ${toLabel}` : ''}` : placeholder
 
   return (

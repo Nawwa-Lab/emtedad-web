@@ -1,10 +1,15 @@
+import { UnauthorizedDialog } from '@/components/UnauthorizedDialog'
+import { getCurrentUser } from '@/services/auth/server'
 import { workspaceServerApi } from '@/services/workspace/server'
 import { hakimaDetails } from './data'
 import HakimaView from './view'
 
 export default async function HakimaBalancePage() {
-  const officeRes = await workspaceServerApi.getOffice('organization').catch(() => null)
-  const organization = officeRes?.data?.organization?.name ?? ''
+  const { account } = await getCurrentUser()
+  if (account.role !== 'org_admin') return <UnauthorizedDialog />
+
+  const { data: office } = await workspaceServerApi.getOffice('organization')
+  const organization = office?.organization?.name ?? ''
 
   return (
     <HakimaView

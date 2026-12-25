@@ -4,6 +4,7 @@ import { ExchangeStatusBadge } from '@/components/ExchangeStatusBadge'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { EmptyState } from '@/components/ui/empty-state'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { useCurrentTime } from '@/hooks/useCurrentTime'
 import { useConversations } from '@/hooks/useConversations'
 import { Link } from '@/i18n/navigation'
 import MessageIcon from '@/icons/message.svg'
@@ -33,6 +34,7 @@ function unreadIn(list: ConversationCardView[]) {
 function ConversationCard({ conv }: { conv: ConversationCardView }) {
   const t = useTranslations('messages')
   const locale = useLocale()
+  const now = useCurrentTime()
   const unread = (conv.unreadCount ?? 0) > 0
 
   return (
@@ -68,7 +70,7 @@ function ConversationCard({ conv }: { conv: ConversationCardView }) {
           </div>
           {conv.lastMessageAt && (
             <span className="ms-auto whitespace-nowrap font-body text-[13.5px] font-semibold text-soft">
-              {formatRelativeTime(conv.lastMessageAt, { locale })}
+              {formatRelativeTime(conv.lastMessageAt, { locale, now })}
             </span>
           )}
         </div>

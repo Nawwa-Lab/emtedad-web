@@ -12,7 +12,13 @@ export async function serverRequest<T>(path: string, options: RequestOptions = {
   const headers = new Headers(initialHeaders)
   const cookieStore = await cookies()
 
-  if (cookieStore.size) headers.set('cookie', cookieStore.toString())
+  // A refresh token works once and rendering cannot save its replacement; proxy.ts renews sessions.
+  const cookie = cookieStore
+    .getAll()
+    .filter(({ name }) => !name.endsWith('_refresh'))
+    .map(({ name, value }) => `${name}=${encodeURIComponent(value)}`)
+    .join('; ')
+  if (cookie) headers.set('cookie', cookie)
 
   try {
     return await requestFromUrl<T>(`${getApiBaseUrl()}${createUrl(path, query)}`, {

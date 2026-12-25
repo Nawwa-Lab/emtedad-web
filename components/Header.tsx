@@ -12,10 +12,10 @@ import type { SearchResultItem } from '@/services/search/types'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useParams, useSearchParams } from 'next/navigation'
-import { useCallback, useRef, useState } from 'react'
+import { Fragment, useCallback, useRef, useState } from 'react'
 import { MessagesBell } from './MessagesBell'
 import { NotificationBell } from './NotificationBell'
-import { Button, buttonVariants } from './ui/button'
+import { buttonVariants } from './ui/button'
 
 export function Header() {
   const t = useTranslations('header')
@@ -131,9 +131,8 @@ export function Header() {
               </div>
             ) : (
               suggestions.map((item, index) => (
-                <>
+                <Fragment key={item.id}>
                   <button
-                    key={item.id}
                     type="button"
                     role="option"
                     aria-selected={false}
@@ -175,7 +174,7 @@ export function Header() {
                       </Link>
                     </>
                   )}
-                </>
+                </Fragment>
               ))
             )}
           </div>
@@ -209,16 +208,16 @@ export function Header() {
             <span className="whitespace-nowrap text-ink">
               {user.activeContext === 'org' ? t('contextLabel') : t('communityContextLabel')}
             </span>
-            <Link href={`/context-selection?redirect=${encodeURIComponent(returnTo)}`}>
-              <Button
-                variant="outline"
-                effect="flat"
-                size="sm"
-                shape="round"
-                className="bg-surface hover:bg-red hover:text-surface"
-              >
-                {t('switchContext')}
-              </Button>
+            <Link
+              href={`/context-selection?redirect=${encodeURIComponent(returnTo)}`}
+              className={buttonVariants({
+                variant: 'outline',
+                effect: 'flat',
+                size: 'sm',
+                className: 'bg-surface hover:bg-red hover:text-surface',
+              })}
+            >
+              {t('switchContext')}
             </Link>
           </span>
         )}

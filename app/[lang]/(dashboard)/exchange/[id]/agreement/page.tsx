@@ -7,6 +7,7 @@ import { useRouter } from '@/i18n/navigation'
 import Star2Icon from '@/icons/star-2.svg'
 import { agreementsApi } from '@/services/agreements/api'
 import { AMENDMENT_FIELDS, type AmendmentField } from '@/services/agreements/types'
+import { formatDate } from '@/lib/utils'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useState } from 'react'
@@ -87,7 +88,7 @@ export default function AgreementPage() {
   const loc = locale === 'ar' ? 'ar-EG' : 'en-US'
   const version = (agreement?.version ?? 1).toLocaleString(loc)
   const confirmedDate = agreement?.createdAt
-    ? new Date(agreement.createdAt).toLocaleDateString(loc, { day: 'numeric', month: 'long' })
+    ? formatDate(agreement.createdAt, { locale, year: undefined })
     : ''
 
   const kind = exchange?.kind ?? summary?.exchangeType
