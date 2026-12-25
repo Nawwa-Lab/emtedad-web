@@ -4,9 +4,10 @@ import { lalezarFont, rubikFont } from '@/lib/fonts'
 import { QueryProvider } from '@/services/query'
 import type { Locale } from '@/types'
 import { DirectionProvider } from '@base-ui/react'
+import { pick } from 'lodash'
 import type { Metadata, Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
-import { getTranslations } from 'next-intl/server'
+import { getMessages, getTranslations } from 'next-intl/server'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -33,9 +34,9 @@ export default async function RootLayout({
 }) {
   const { lang } = await params
   const dir = (lang as Locale) === 'ar' ? 'rtl' : 'ltr'
-  const [toastT, loaderT] = await Promise.all([
+  const [toastT, messages] = await Promise.all([
     getTranslations({ locale: lang, namespace: 'systemStates.toast' }),
-    getTranslations({ locale: lang, namespace: 'global.loading' }),
+    getMessages({ locale: lang }),
   ])
   const sessionWsUrl = process.env.SESSION_WS_URL ?? ''
   return (
@@ -45,14 +46,9 @@ export default async function RootLayout({
       >
         <QueryProvider>
           <DirectionProvider direction={dir}>
-            <NextIntlClientProvider>
-              <UserProvider
-                loaderDescription={loaderT('description')}
-                locale={lang}
-                sessionWsUrl={sessionWsUrl}
-              >
-                {children}
-              </UserProvider>
+            {/* Route groups provide their own messages; only not-found.tsx renders directly here. */}
+            <NextIntlClientProvider messages={pick(messages, ['notFound'])}>
+              <UserProvider sessionWsUrl={sessionWsUrl}>{children}</UserProvider>
             </NextIntlClientProvider>
           </DirectionProvider>
         </QueryProvider>

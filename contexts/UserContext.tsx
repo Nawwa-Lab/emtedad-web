@@ -1,6 +1,5 @@
 'use client'
 
-import { Loader } from '@/components/ui/loader'
 import { useRouter } from '@/i18n/navigation'
 import { type CurrentUserProfile, useCurrentUserQuery } from '@/services/auth'
 import { type InboxMessage, useSessionStream } from '@/services/auth/session-stream'
@@ -12,8 +11,6 @@ import { type ReactNode, createContext, useCallback, useContext, useMemo } from 
 export type Role = CurrentUserProfile['account']['role']
 export type ActiveContext = CurrentUserProfile['account']['activeContext']
 export type User = CurrentUserProfile['account']
-
-export const canSwitchContext = (role: Role) => role === 'org_admin' || role === 'team_worker'
 
 export const INBOX_NOTIFICATION_CREATED = 'inbox:notification-created'
 export const INBOX_CONVERSATION_UPDATED = 'inbox:conversation-updated'
@@ -40,12 +37,9 @@ export function useUser(): UserContextValue {
 
 export function UserProvider({
   children,
-  loaderDescription,
   sessionWsUrl,
 }: {
   children: ReactNode
-  loaderDescription: string
-  locale: string
   sessionWsUrl: string
 }) {
   const { data } = useCurrentUserQuery()
@@ -107,14 +101,6 @@ export function UserProvider({
     }),
     [isLoading, unreadNotifications?.data.count, unreadMessages, user, sessionWsUrl],
   )
-
-  if (isLoading) {
-    return (
-      <UserContext.Provider value={value}>
-        <Loader description={loaderDescription} />
-      </UserContext.Provider>
-    )
-  }
 
   return <UserContext.Provider value={value}>{children}</UserContext.Provider>
 }

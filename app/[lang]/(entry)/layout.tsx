@@ -1,13 +1,23 @@
 import Logo from '@/icons/star.svg'
+import { pick } from 'lodash'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import Image from 'next/image'
+
+const namespaces = [
+  'login',
+  'forgetPassword',
+  'resetPassword',
+  'inviteSignup',
+  'contextSelection',
+  'global',
+] as const
 
 export default async function EntryLayout({ children }: { children: React.ReactNode }) {
   const messages = await getMessages()
 
   return (
-    <NextIntlClientProvider messages={messages}>
+    <NextIntlClientProvider messages={pick(messages, namespaces)}>
       <main className="relative min-h-screen flex flex-col items-center justify-start pt-14 pb-12 px-5">
         <div
           aria-hidden="true"

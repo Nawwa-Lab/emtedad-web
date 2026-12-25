@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isPathAllowedInContext, officeHref } from './context'
+import { getReturnTo, isPathAllowedInContext, officeHref } from './context'
 
 describe('context routes', () => {
   it('keeps shared routes and rejects routes from the other context', () => {
@@ -16,6 +16,25 @@ describe('context routes', () => {
       expect(isPathAllowedInContext(path, 'community')).toBe(false)
     }
     expect(isPathAllowedInContext('/maktab', 'community')).toBe(true)
+  })
+})
+
+describe('getReturnTo', () => {
+  it('keeps same-site paths', () => {
+    expect(getReturnTo('/genny/browse?page=2#top')).toBe('/genny/browse?page=2#top')
+  })
+
+  it('rejects other sites, loops and malformed values', () => {
+    const rejected = [
+      '//evil.test',
+      '/\\evil.test',
+      '/\\',
+      'https://evil.test',
+      '/context-selection',
+    ]
+    for (const value of [...rejected, ['/a', '/b'], undefined]) {
+      expect(getReturnTo(value)).toBeNull()
+    }
   })
 })
 
